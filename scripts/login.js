@@ -122,10 +122,10 @@ async function checkLogin() {
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
 
-        // Start to show news
+        // Start to show items
         const URL = (objUsers.serverStatus === 1)
-          ? 'http://ingegilje.no/order.html'
-          : 'http://localhost:8080/order.html';
+          ? 'http://ingegilje.no/showitems.html'
+          : 'http://localhost:8080/showitems.html';
         window.location.href = URL;
         return true;
       }

@@ -4,10 +4,10 @@
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
-const objPodShop = new PodShop('podshop');
+const objItems = new Item('item');
 
-const enableChanges = (objNews.securityLevel > 5);
-const applicationName = "news";
+const enableChanges = (objItems.securityLevel > 5);
+const applicationName = "item";
 
 // Exit application if no activity for 1 hour
 exitIfNoActivity();
@@ -20,31 +20,31 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objNews.condominiumId === 0) || (objNews.user === null)) {
+    if ((objItems.condominiumId === 0) || (objItems.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8080/login.html';
       window.location.href = URL;
     } else {
 
       // Show vertical menu
-      const html = objNews.showMenu(objNews.securityLevel);
+      const html = objItems.showMenu(objItems.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objNews.condominiumId, resident, objNews.nineNine);
-      await objNews.loadNewsTable(objNews.condominiumId, objNews.nineNine);
+      await objUsers.loadUsersTable(objItems.condominiumId, resident, objItems.nineNine);
+      await objItems.loadItemsTable(objItems.condominiumId, objItems.nineNine);
 
-      let newsId = 0;
-      if (objNews.arrayNews.length > 0) newsId = objNews.arrayNews[0].newsId;
+      let itemId = 0;
+      if (objItems.arrayItems.length > 0) itemId = objItems.arrayItems[0].itemId;
 
       // Show filter
-      showFilter(newsId);
+      showFilter(itemId);
 
-      // Show news
-      showNews(newsId);
+      // Show items
+      showItems(itemId);
 
       // Events
       events();
@@ -55,38 +55,28 @@ async function main() {
   }
 }
 
-// Events for news
+// Events for items
 async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterNewsId')) {
+    if (event.target.classList.contains('filterItemId')) {
 
-      const newsId = Number(document.querySelector('.filterNewsId').value);
-      showNews(newsId);
+      const itemId = Number(document.querySelector('.filterItemId').value);
+      showItems(itemId);
     };
   });
 
-  // update/insert a news row
+  // update/insert a items row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('update')) {
 
-      // Update a news row
-      const newsId = document.querySelector('.filterNewsId').value;
-      updateNewsRow(newsId);
+      // Update a items row
+      const itemId = document.querySelector('.filterItemId').value;
+      updateItemsRow(itemId);
     };
   });
 
-  /*
-  // Delete news row
-  document.addEventListener('click', async (event) => {
-    if (event.target.classList.contains('delete')) {
-
-      let newsId = Number(document.querySelector('.filterNewsId').value);
-      await deleteNewsRow(newsId);
-    };
-  });
-  */
 // Show delete dialog
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('delete')) {
@@ -95,19 +85,19 @@ async function events() {
     };
   });
 
-  // OK to delete a news row
+  // OK to delete a items row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('okButton')) {
 
-       let newsId = Number(document.querySelector('.filterNewsId').value);
-      await deleteNewsRow(newsId);
+       let itemId = Number(document.querySelector('.filterItemId').value);
+      await deleteItemRow(itemId);
       //document.querySelector('.showDialog').style.display = "none";
        const dialog = document.querySelector('.dialog');
       dialog.close();
     };
   });
 
-  // Not OK to delete a news row
+  // Not OK to delete a items row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('cancelButton')) {
 
@@ -117,11 +107,11 @@ async function events() {
     };
   });
 
-  // insert a new news row
+  // insert a new items row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('insert')) {
 
-      // Insert new news row
+      // Insert new items row
       resetValues();
     };
   });
@@ -130,7 +120,7 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('logOut')) {
 
-      let url = (objNews.serverStatus === 1)
+      let url = (objItems.serverStatus === 1)
         ? 'http://ingegilje.no/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
@@ -140,45 +130,45 @@ async function events() {
 }
 
 // Show filter
-function showFilter(newsId) {
+function showFilter(itemId) {
 
   // Start filter
-  let html = startBoxFilter("Nyheter");
+  let html = startBoxFilter("Varer");
 
-  // Show news
-  html += objNews.showSelectedNewsNew('filterNewsId', newsId, '', '', enableChanges);
+  // Show items
+  html += objItems.showSelectedItemsNew('filterItemId', itemId, '', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
   document.querySelector(".showFilter").innerHTML = html;
 }
 
-// Show news
-function showNews(newsId) {
+// Show items
+function showItems(itemId) {
 
-  // row number news array
-  const rowNumberNews = objNews.arrayNews.findIndex(news => news.newsId === newsId);
+  // row number items array
+  const rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
 
-  let html = startGrid('Nyheter');
+  let html = startGrid('Varer');
 
-  // news date
-  let newsDate = objNews.arrayNews[rowNumberNews]?.date ?? 0;
-  newsDate = formatNumberToISODate(newsDate);
-  html += inputDate('newsDate', 'Dato', newsDate, enableChanges);
+  // items date
+  let itemsdate = objItems.arrayItems[rowNumberItems]?.date ?? 0;
+  itemsdate = formatNumberToISODate(itemsdate);
+  html += inputDate('itemsdate', 'Dato', itemsdate, enableChanges);
   html += "<div></div>";
   //html += "<div></div>";
 
   // userId
-  const userId = objNews.arrayNews[rowNumberNews]?.userId ?? 0;
+  const userId = objItems.arrayItems[rowNumberItems]?.userId ?? 0;
   html += objUsers.showSelectedUsersNew('userId', 'Forfatter', userId, 'Velg Forfatter', '', true);
   html += "<div></div>";
 
   // title
-  const title = objNews.arrayNews[rowNumberNews]?.title ?? '';
+  const title = objItems.arrayItems[rowNumberItems]?.title ?? '';
   html += inputGridWideText('title', "Tittel", title, 45, 1);
 
   // content
-  const content = objNews.arrayNews[rowNumberNews]?.content ?? '';
+  const content = objItems.arrayItems[rowNumberItems]?.content ?? '';
   html += inputGridWideText('content', "Innhold", content, 250, 10);
 
   html += endGrid();
@@ -198,28 +188,28 @@ function showNews(newsId) {
     html += endButtons();
   }
 
-  document.querySelector('.showNews').innerHTML = html;
+  document.querySelector('.showItems').innerHTML = html;
 }
 
-// Update a news row
-async function updateNewsRow(newsId) {
+// Update a items row
+async function updateItemsRow(itemId) {
 
-  if (newsId === '') newsId = -1
-  newsId = Number(newsId);
-  const validNewsId = validateIntervalNew('newsId', 'Ugyldig Leilighet', newsId, 0, objNews.nineNine);
+  if (itemId === '') itemId = -1
+  itemId = Number(itemId);
+  const validItemId = validateIntervalNew('itemId', 'Ugyldig Leilighet', itemId, 0, objItems.nineNine);
 
   // validate title
   const title = document.querySelector('.title').value.trim();
   const validTitle = validateText('title', 'Ugyldig Tittel', title, 3, 45);
 
   // validate date
-  let date = document.querySelector('.newsDate').value;
-  date = Number(objNews.formatDateToNumber(date));
+  let date = document.querySelector('.itemsdate').value;
+  date = Number(objItems.formatDateToNumber(date));
   const validDate = validateIntervalNew('date', 'Ugyldig Dato', date, 20200101, 20291231);
 
   // validate userId  
   const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig forfatter', userId, 1, objNews.nineNine);
+  const validUserId = validateIntervalNew('userId', 'Ugyldig forfatter', userId, 1, objItems.nineNine);
 
   // clean content
   let content = document.querySelector('.content').value.trim();
@@ -230,21 +220,21 @@ async function updateNewsRow(newsId) {
 
     document.querySelector('.showMessage').style.display = "none";
 
-    // Check if the news row exist
-    const rowNumberNews = objNews.arrayNews.findIndex(news => news.newsId === newsId);
-    if (rowNumberNews !== -1) {
+    // Check if the items row exist
+    const rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
+    if (rowNumberItems !== -1) {
 
-      // update the news row
-      await objNews.updateNewsTable(newsId, objNews.user, date, userId, title, content, '');
+      // update the items row
+      await objItems.updateItemsTable(itemId, objItems.user, date, userId, title, content, '');
     } else {
 
-      // Insert a news row
-      await objNews.insertNewsTable(objNews.condominiumId, objNews.user, date, userId, title, content, '');
-      await objNews.getHighestNewsId(objNews.condominiumId);
-      newsId = objNews.arrayNews.at(-1)?.newsId ?? 0;
+      // Insert a items row
+      await objItems.insertItemsTable(objItems.condominiumId, objItems.user, date, userId, title, content, '');
+      await objItems.getHighestItemsId(objItems.condominiumId);
+      itemId = objItems.arrayItems.at(-1)?.itemId ?? 0;
     }
 
-    await objNews.loadNewsTable(objNews.condominiumId, objNews.nineNine);
+    await objItems.loadItemsTable(objItems.condominiumId, objItems.nineNine);
 
     removeMessage();
 
@@ -253,21 +243,21 @@ async function updateNewsRow(newsId) {
     }
 
     // Show filter
-    showFilter(newsId);
+    showFilter(itemId);
 
-    // Show news
-    showNews(newsId);
+    // Show items
+    showItems(itemId);
   }
 }
 
-// Reset all values for news
+// Reset all values for items
 function resetValues() {
 
-  document.querySelector('.filterNewsId').value = '';
+  document.querySelector('.filterItemId').value = '';
 
-  // news date
-  const newsDate = getCurrentISODate();
-  document.querySelector('.newsDate').value = newsDate;
+  // items date
+  const itemsdate = getCurrentISODate();
+  document.querySelector('.itemsdate').value = itemsdate;
 
   // title
   document.querySelector('.title').value = '';
@@ -278,7 +268,7 @@ function resetValues() {
   // userId
   document.querySelector('.userId').value = '';
 
-  document.querySelector('.filterNewsId').disabled = true;
+  document.querySelector('.filterItemId').disabled = true;
 
   // Buttons
   if (enableChanges) {
@@ -287,27 +277,27 @@ function resetValues() {
   }
 }
 
-// Delete a news row
-async function deleteNewsRow(newsId) {
+// Delete a items row
+async function deleteItemRow(itemId) {
 
-  // Check if news row exist
-  newsRowNumber = objNews.arrayNews.findIndex(news => news.newsId === newsId);
-  if (newsRowNumber !== -1) {
+  // Check if items row exist
+  rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
+  if (rowNumberItems !== -1) {
 
-    // delete news row
-    await objNews.deleteNewsTable(newsId, objNews.user);
-    await objNews.getHighestNewsId(objNews.condominiumId);
+    // delete items row
+    await objItems.deleteItemsTable(itemId, objItems.user);
+    await objItems.getHighestItemsId(objItems.condominiumId);
 
     // Check for empty array
-    newsId = 0;
-    if (objNews.arrayNews.length > 0) newsId = objNews.arrayNews[0].newsId;
+    itemId = 0;
+    if (objItems.arrayItems.length > 0) itemId = objItems.arrayItems[0].itemId;
   }
 
-  await objNews.loadNewsTable(objNews.condominiumId);
+  await objItems.loadItemsTable(objItems.condominiumId);
 
   // Show filter
-  showFilter(newsId);
+  showFilter(itemId);
 
-  // Show news
-  showNews(newsId);
+  // Show items
+  showItems(itemId);
 }

@@ -699,7 +699,6 @@ async function main() {
     });
 
     // Requests for bank accounts
-    //app.post("/bankaccounts", async (req, res) => {
     routePath = "";
     if (serverStatus === 1) routePath = "/api/bankaccounts";
     if (serverStatus === 2) routePath = "/bankaccounts";
@@ -712,7 +711,6 @@ async function main() {
 
         case 'select': {
           const condominiumId = Number(req.body.condominiumId);
-          //const bankAccountId = Number(req.body.bankAccountId);
 
           try {
 
@@ -722,9 +720,6 @@ async function main() {
             AND deleted <> 'Y'
             ORDER BY bankAccountId;
             `;
-            //if (bankAccountId !== nineNine) SQLquery += `AND bankAccountId = ${bankAccountId} `;
-            //SQLquery += `
-            //ORDER BY bankAccountId;`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -2882,10 +2877,10 @@ async function main() {
     }
   });
 
-  // Requests for news table
+  // Requests for item table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/news";
-  if (serverStatus === 2) routePath = "/news";
+  if (serverStatus === 1) routePath = "/api/items";
+  if (serverStatus === 2) routePath = "/items";
   app.post(routePath, async (req, res) => {
 
     const action = req.body.action;
@@ -2900,7 +2895,7 @@ async function main() {
           const condominiumId = req.body.condominiumId;
 
           let SQLquery = `
-          SELECT * FROM news
+          SELECT * FROM items
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'
           ORDER BY date DESC;
@@ -2920,17 +2915,17 @@ async function main() {
         break;
       }
 
-      case 'highestNewsId': {
+      case 'highestItemId': {
 
         const condominiumId = Number(req.body.condominiumId);
 
         try {
 
           let SQLquery = `
-            SELECT * FROM news
+            SELECT * FROM items
             WHERE condominiumId = ${condominiumId}
             AND deleted <> 'Y'
-            ORDER BY newsId DESC
+            ORDER BY itemId DESC
             LIMIT 1;`;
 
           console.log('SQLquery :', SQLquery);
@@ -2949,7 +2944,7 @@ async function main() {
       case 'update': {
 
         try {
-          const newsId = req.body.newsId;
+          const itemId = req.body.itemId;
           const user = req.body.user;
           const date = req.body.date;
           const title = req.body.title;
@@ -2959,7 +2954,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE news
+            UPDATE item
             SET
               user = '${user}',
               deleted = 'N',
@@ -2969,7 +2964,7 @@ async function main() {
               title = '${title}',
               content = '${content}',
               image = '${image}'
-            WHERE newsId = ${newsId};`;
+            WHERE itemId = ${itemId};`;
 
           console.log('SQLquery: ', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);
@@ -2999,7 +2994,7 @@ async function main() {
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO news(
+            INSERT INTO item(
               deleted,
               condominiumId,
               user,
@@ -3038,17 +3033,17 @@ async function main() {
 
         try {
 
-          const newsId = req.body.newsId;
+          const itemId = req.body.itemId;
           const user = req.body.user;
 
           // Delete table
           const SQLquery = `
-            UPDATE news
+            UPDATE item
             SET
               deleted = 'Y',
               user = '${user}',
               lastUpdate = '${lastUpdate}'
-            WHERE newsId = ${newsId};`;
+            WHERE itemId = ${itemId};`;
 
           console.log('SQLquery :', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);

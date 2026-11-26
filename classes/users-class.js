@@ -343,7 +343,7 @@ class Users extends PodShop {
       <option value="0" 
         selected
       >
-        Ingen nyheter
+        Ingen brukere
       </option>`;
       selectedValue = true;
     }

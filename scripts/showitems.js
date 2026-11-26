@@ -1,13 +1,13 @@
 // PodShop
-// News 
+// Items 
 
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
-const objPodShop = new PodShop('podshop');
+const objItems = new Items('items');
 
-const enableChanges = (objNews.securityLevel > 5);
-const applicationName = "shownews";
+const enableChanges = (objItems.securityLevel > 5);
+const applicationName = "showitems";
 
 // Exit application if no activity for 1 hour
 exitIfNoActivity();
@@ -20,29 +20,29 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objNews.condominiumId === 0) || (objNews.user === null)) {
+    if ((objItems.condominiumId === 0) || (objItems.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8080/login.html';
       window.location.href = URL;
     } else {
 
       // Show vertical menu
-      const html = objNews.showMenu(objNews.securityLevel);
+      const html = objItems.showMenu(objItems.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      // Load users and news tables
+      // Load users and items tables
       const resident = 'Y';
-      await objUsers.loadUsersTable(objNews.condominiumId, resident, objNews.nineNine);
-      await objNews.loadNewsTable(objNews.condominiumId, objNews.nineNine);
+      await objUsers.loadUsersTable(objItems.condominiumId, resident, objItems.nineNine);
+      await objItems.loadItemsTable(objItems.condominiumId, objItems.nineNine);
 
-      let newsId = 0;
-      if (objNews.arrayNews.length > 0) newsId = objNews.arrayNews.at(-1)?.newsId ?? 0;
+      let itemId = 0;
+      if (objItems.arrayItems.length > 0) itemId = objItems.arrayItems.at(-1)?.itemId ?? 0;
 
-      // Show news
-      showNews();
+      // Show items
+      showItems();
 
       // Events
       events();
@@ -53,12 +53,12 @@ async function main() {
   }
 }
 
-// Events for news
+// Events for items
 async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterNewsId')) {
+    if (event.target.classList.contains('filterItemsId')) {
     };
   });
 
@@ -66,7 +66,7 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('logOut')) {
 
-      let url = (objNews.serverStatus === 1)
+      let url = (objItems.serverStatus === 1)
         ? 'http://ingegilje.no/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
@@ -75,26 +75,26 @@ async function events() {
   });
 }
 
-// Show news
-function showNews() {
+// Show items
+function showItems() {
 
   let html = `
   <div 
-    class="news-container"
+    class="items-container"
   >
     <div
-      class="news-card"
+      class="items-card"
     >
   `;
 
-  if (objNews.arrayNews.length > 0) {
-    for (const news of objNews.arrayNews) {
+  if (objItems.arrayItems.length > 0) {
+    for (const items of objItems.arrayItems) {
 
-      let date = news.date;
+      let date = items.date;
       date = formatNumberToNorDate(date);
 
       // user name
-      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === news.userId);
+      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === items.userId);
       /*
       const userName = (rowNumberUser !== -1)
         ? `${objUsers.arrayUsers[rowNumberUser].firstName} ${objUsers.arrayUsers[rowNumberUser].lastName}`
@@ -104,22 +104,22 @@ function showNews() {
 
       html += `
       <div 
-        class="news-content"
+        class="items-content"
       >
         <h1
-          class="news-title"
+          class="items-title"
         >
-          ${news.title}
+          ${items.title}
         </h1>
         <div
-          class="news-meta"
+          class="items-meta"
         >
           ${date} • av ${userName}
         </div>
         <p 
-          class="news-text"
+          class="items-text"
         >
-          ${news.content}
+          ${items.content}
         </p>
       </div>`;
 
@@ -128,6 +128,6 @@ function showNews() {
         </div>
       </div>`;
 
-    document.querySelector('.showNews').innerHTML = html;
+    document.querySelector('.showItems').innerHTML = html;
   }
 }

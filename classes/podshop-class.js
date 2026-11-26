@@ -38,23 +38,23 @@ class PodShop {
   securityLevel = Number(sessionStorage.getItem("securityLevel"));
   userId = Number(sessionStorage.getItem("userId"));
 
-  // array of horizontal news menu
-  arrayMenuNews = [
+  // array of horizontal items menu
+  arrayMenuItems = [
     {
-      applicationName: 'order.html',
-      className: "shownews",
-      text: "Vis Nyheter",
+      applicationName: 'showitems.html',
+      className: "showItems",
+      text: "Vis Varer",
       securityLevel: 1
     },
     {
-      applicationName: 'news.html',
-      className: "news",
-      text: "Rediger Nyheter",
+      applicationName: 'item.html',
+      className: "item",
+      text: "Rediger Vare",
       securityLevel: 6
     },
     {
-      applicationName: 'news.html',
-      className: "news",
+      applicationName: 'showitems.html',
+      className: "items",
       text: "Menyvalg",
       securityLevel: 1
     },
@@ -805,7 +805,7 @@ class PodShop {
       >
     `;
 
-    html += this.showVerticalMenu('news', this.arrayMenuNews, "Nyheter", securityLevel);
+    html += this.showVerticalMenu('items', this.arrayMenuItems, "Varer", securityLevel);
     html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
     html += this.showVerticalMenu('condominium', this.arrayMenuCondominium, "Sameie", securityLevel);
     html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
@@ -1140,7 +1140,7 @@ function showTextArea(label, className, value, maxlength, enableChanges, rows = 
     </label>
     <textarea 
       rows="${rows}"
-      class="${className} news-text"
+      class="${className} items-text"
       maxlength="${maxlength}"
       style="border-radius: 20px;"
     >${value}</textarea>
@@ -1608,7 +1608,7 @@ function exitIfNoActivity() {
 
     const URL = (this.serverStatus === 1)
       ? 'http://ingegilje.no/login.html'
-      : 'http://localhost/login.html';
+      : 'http://localhost:8080/login.html';
     window.location.href = URL;
 
     //window.location.href =

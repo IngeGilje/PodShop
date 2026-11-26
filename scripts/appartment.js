@@ -24,7 +24,7 @@ async function main() {
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8080/login.html';
       window.location.href = URL;
     } else {
 

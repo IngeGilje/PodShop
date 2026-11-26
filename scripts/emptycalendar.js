@@ -32,7 +32,7 @@ async function main() {
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
         ? 'http://ingegilje.no/login.html'
-        : 'http://localhost/login.html';
+        : 'http://localhost:8080/login.html';
       window.location.href = URL;
     } else {
 
@@ -88,11 +88,11 @@ async function events() {
     };
   });
 
-  // insert a new news row
+  // insert a new items row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('insert')) {
 
-      // Insert new news row
+      // Insert new items row
       resetValues();
     };
   });
