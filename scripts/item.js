@@ -1,10 +1,10 @@
 // PodShop
-// maintain podshop
+// maintain item
 
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
-const objItems = new Item('item');
+const objItems = new Items('items');
 
 const enableChanges = (objItems.securityLevel > 5);
 const applicationName = "item";
@@ -156,20 +156,19 @@ function showItems(itemId) {
   itemsdate = formatNumberToISODate(itemsdate);
   html += inputDate('itemsdate', 'Dato', itemsdate, enableChanges);
   html += "<div></div>";
-  //html += "<div></div>";
 
   // userId
   const userId = objItems.arrayItems[rowNumberItems]?.userId ?? 0;
   html += objUsers.showSelectedUsersNew('userId', 'Forfatter', userId, 'Velg Forfatter', '', true);
   html += "<div></div>";
 
-  // title
-  const title = objItems.arrayItems[rowNumberItems]?.title ?? '';
-  html += inputGridWideText('title', "Tittel", title, 45, 1);
+  // heading
+  const heading = objItems.arrayItems[rowNumberItems]?.heading ?? '';
+  html += inputGridWideText('heading', "Overskrift", heading, 45, 1);
 
-  // content
-  const content = objItems.arrayItems[rowNumberItems]?.content ?? '';
-  html += inputGridWideText('content', "Innhold", content, 250, 10);
+  // description
+  const description = objItems.arrayItems[rowNumberItems]?.description ?? '';
+  html += inputGridWideText('description', "Innhold", description, 250, 10);
 
   html += endGrid();
 
@@ -188,7 +187,7 @@ function showItems(itemId) {
     html += endButtons();
   }
 
-  document.querySelector('.showItems').innerHTML = html;
+  document.querySelector('.showItem').innerHTML = html;
 }
 
 // Update a items row
@@ -198,9 +197,9 @@ async function updateItemsRow(itemId) {
   itemId = Number(itemId);
   const validItemId = validateIntervalNew('itemId', 'Ugyldig Leilighet', itemId, 0, objItems.nineNine);
 
-  // validate title
-  const title = document.querySelector('.title').value.trim();
-  const validTitle = validateText('title', 'Ugyldig Tittel', title, 3, 45);
+  // validate heading
+  const heading = document.querySelector('.heading').value.trim();
+  const validHeading = validateText('heading', 'Ugyldig Overskrift', heading, 3, 45);
 
   // validate date
   let date = document.querySelector('.itemsdate').value;
@@ -209,14 +208,14 @@ async function updateItemsRow(itemId) {
 
   // validate userId  
   const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig forfatter', userId, 1, objItems.nineNine);
+  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objItems.nineNine);
 
-  // clean content
-  let content = document.querySelector('.content').value.trim();
-  //content = content.replace(/<[^>]*>?/gm, "");
-  const validContent = validateText('content', 'Ugyldig innhold', content, 3, 512);
+  // clean description
+  let description = document.querySelector('.description').value.trim();
+  //description = description.replace(/<[^>]*>?/gm, "");
+  const validContent = validateText('description', 'Ugyldig innhold', description, 3, 512);
 
-  if (validTitle && validDate && validUserId && validContent) {
+  if (validHeading && validDate && validUserId && validContent) {
 
     document.querySelector('.showMessage').style.display = "none";
 
@@ -225,11 +224,11 @@ async function updateItemsRow(itemId) {
     if (rowNumberItems !== -1) {
 
       // update the items row
-      await objItems.updateItemsTable(itemId, objItems.user, date, userId, title, content, '');
+      await objItems.updateItemsTable(itemId, objItems.user, date, userId, heading, description, '');
     } else {
 
       // Insert a items row
-      await objItems.insertItemsTable(objItems.condominiumId, objItems.user, date, userId, title, content, '');
+      await objItems.insertItemsTable(objItems.condominiumId, objItems.user, date, userId, heading, description, '');
       await objItems.getHighestItemsId(objItems.condominiumId);
       itemId = objItems.arrayItems.at(-1)?.itemId ?? 0;
     }
@@ -259,11 +258,11 @@ function resetValues() {
   const itemsdate = getCurrentISODate();
   document.querySelector('.itemsdate').value = itemsdate;
 
-  // title
-  document.querySelector('.title').value = '';
+  // heading
+  document.querySelector('.heading').value = '';
 
-  //  content
-  document.querySelector('.content').value = '';
+  //  description
+  document.querySelector('.description').value = '';
 
   // userId
   document.querySelector('.userId').value = '';

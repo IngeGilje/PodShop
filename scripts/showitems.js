@@ -49,7 +49,7 @@ async function main() {
     }
   } else {
 
-        showMessage('Server er ikke startet.'); 
+    showMessage('Server er ikke startet.');
   }
 }
 
@@ -95,21 +95,16 @@ function showItems() {
 
       // user name
       const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === items.userId);
-      /*
-      const userName = (rowNumberUser !== -1)
-        ? `${objUsers.arrayUsers[rowNumberUser].firstName} ${objUsers.arrayUsers[rowNumberUser].lastName}`
-        : 'Ukjent';
-      */
-     const userName = objUsers.arrayUsers[rowNumberUser]?.userName ?? 'Ukjent';
+      const userName = objUsers.arrayUsers[rowNumberUser]?.userName ?? 'Ukjent';
 
       html += `
       <div 
-        class="items-content"
+        class="items-description"
       >
         <h1
-          class="items-title"
+          class="items-heading"
         >
-          ${items.title}
+          ${items.heading}
         </h1>
         <div
           class="items-meta"
@@ -119,7 +114,7 @@ function showItems() {
         <p 
           class="items-text"
         >
-          ${items.content}
+          ${items.description}
         </p>
       </div>`;
 

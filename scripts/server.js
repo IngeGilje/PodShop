@@ -2350,7 +2350,7 @@ async function main() {
 
         const fileName = req.body.fileName;
         const data = await fs.readFile(fileName, "utf8");
-        res.json({ content: data });
+        res.json({ description: data });
       } catch (err) {
 
         res.status(500).json({ error: err.message });
@@ -2877,7 +2877,7 @@ async function main() {
     }
   });
 
-  // Requests for item table
+  // Requests for items table
   routePath = "";
   if (serverStatus === 1) routePath = "/api/items";
   if (serverStatus === 2) routePath = "/items";
@@ -2898,7 +2898,7 @@ async function main() {
           SELECT * FROM items
           WHERE condominiumId = ${condominiumId}
           AND deleted <> 'Y'
-          ORDER BY date DESC;
+          ORDER BY itemId DESC;
           `;
 
           console.log('SQLquery :', SQLquery);
@@ -2947,23 +2947,23 @@ async function main() {
           const itemId = req.body.itemId;
           const user = req.body.user;
           const date = req.body.date;
-          const title = req.body.title;
-          const image = req.body.image;
-          const content = req.body.content;
+          const heading = req.body.heading;
+          const imageFile = req.body.imageFile;
+          const description = req.body.description;
           const userId = req.body.userId;
 
           // Update row
           const SQLquery = `
-            UPDATE item
+            UPDATE items
             SET
               user = '${user}',
               deleted = 'N',
               lastUpdate = '${lastUpdate}',
               date = ${date},
               userId = ${userId},
-              title = '${title}',
-              content = '${content}',
-              image = '${image}'
+              heading = '${heading}',
+              description = '${description}',
+              imageFile = '${imageFile}'
             WHERE itemId = ${itemId};`;
 
           console.log('SQLquery: ', SQLquery);
@@ -2988,32 +2988,32 @@ async function main() {
 
           const date = req.body.date;
           const userId = req.body.userId;
-          const title = req.body.title;
-          const content = req.body.content;
-          const image = req.body.image;
+          const heading = req.body.heading;
+          const description = req.body.description;
+          const imageFile = req.body.imageFile;
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO item(
+            INSERT INTO items(
               deleted,
               condominiumId,
               user,
               lastUpdate,
               date,
-              title,
+              heading,
               userId,
-              content,
-              image
+              description,
+              imageFile
             ) VALUES(
               'N',
               ${condominiumId},
               '${user}',
               '${lastUpdate}',
               ${date},
-              '${title}',
+              '${heading}',
               ${userId},
-              '${content}',
-              '${image}');
+              '${description}',
+              '${imageFile}');
           `;
 
           console.log('SQLquery:', SQLquery);
@@ -3038,7 +3038,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-            UPDATE item
+            UPDATE items
             SET
               deleted = 'Y',
               user = '${user}',
@@ -3070,37 +3070,6 @@ async function main() {
     const lastUpdate = today.toISOString();
 
     switch (action) {
-
-      /*
-      case 'select': {
-
-        try {
-
-          const condominiumId = req.body.condominiumId;
-          const date = req.body.date;
-          const orderBy = req.body.orderBy;
-
-          let SQLquery = `
-          SELECT * FROM emptycalendars
-          WHERE condominiumId = ${condominiumId}
-          AND deleted <> 'Y'`;
-
-          if (orderBy) SQLquery += ` ORDER BY ${orderBy};`;
-          if (!orderBy) SQLquery += ` ORDER BY date ASC;`;
-
-          console.log('SQLquery: ', SQLquery);
-          const [rows] = await mySqlDB.query(SQLquery);
-
-          // Send a JSON response to the client containing the data
-          res.json(rows);
-        } catch (err) {
-
-          console.log(`Database error in ${routePath}:`, err.message);
-          res.status(500).json({ error: err.message });
-        }
-        break;
-      }
-      */
 
       case 'select': {
 

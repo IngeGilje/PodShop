@@ -109,7 +109,7 @@ function showItems() {
         <h1
           class="items-title"
         >
-          ${items.title}
+          ${items.heading}
         </h1>
         <div
           class="items-meta"

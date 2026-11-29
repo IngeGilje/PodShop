@@ -761,3 +761,250 @@ dialog.centered-dialog:not([open]) {
 .field-position-menu {
   margin-left: 0;
 }
+
+/* PodShop product page — scoped to avoid affecting existing pages */
+.shop-page {
+  --ink: #172622;
+  --muted: #65736e;
+  --accent: #17634e;
+  --line: #dfe6e2;
+  --bg: #f5f7f5;
+}
+
+.shop-page * {
+  box-sizing: border-box;
+}
+
+.shop-page {
+  margin: 0;
+  font: 16px/1.65 system-ui,sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.shop-page header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-page .top {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop-page .brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.shop-page .cart {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.shop-page main {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.shop-page .eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.shop-page .product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px #1726220b;
+}
+
+.shop-page .photo {
+  background: #e9eeeb;
+  min-height: 440px;
+  position: relative;
+}
+
+.shop-page .photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+
+.shop-page .details {
+  padding: 48px;
+}
+
+.shop-page h1 {
+  font-size: clamp(30px,4vw,44px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 12px 0 18px;
+}
+
+.shop-page .description {
+  color: var(--muted);
+}
+
+.shop-page .price {
+  font-size: 32px;
+  font-weight: 750;
+  margin: 24px 0 0;
+}
+
+.shop-page .tax {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shop-page .quantity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.shop-page .stepper {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.shop-page .stepper button {
+  padding: 0;
+  min-height: 42px;
+  border-radius: 0;
+  border: 0;
+  background: white;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.shop-page .stepper output {
+  min-width: 36px;
+  text-align: center;
+}
+
+.shop-page .actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 0;
+  gap: 12px;
+}
+
+.shop-page .actions a,
+.shop-page .actions button {
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+  padding: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.shop-page .primary {
+  background: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+}
+
+.shop-page .secondary {
+  color: var(--accent);
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.shop-page .primary:hover {
+  color: white;
+  background: #104b3b;
+}
+
+.shop-page .secondary:hover,
+.shop-page .stepper button:hover {
+  background: #eef5f1;
+}
+
+.shop-page a:focus-visible,
+.shop-page button:focus-visible {
+  outline: 3px solid #72b99e;
+  outline-offset: 3px;
+}
+
+.shop-page .total {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.shop-page .status {
+  min-height: 26px;
+  color: var(--accent);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.shop-page .info {
+  margin-top: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 32px;
+  scroll-margin-top: 20px;
+}
+
+.shop-page .info h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.shop-page footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 24px;
+}
+
+@media (max-width:720px) {
+  .shop-page main {
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .shop-page .product {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-page .photo {
+    min-height: 320px;
+  }
+
+  .shop-page .details {
+    padding: 26px;
+  }
+
+  .shop-page .top {
+    padding: 16px;
+  }
+
+  .shop-page .info {
+    padding: 22px;
+  }
+}

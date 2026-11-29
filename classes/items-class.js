@@ -68,7 +68,7 @@ class Items extends PodShop {
           value=${items.itemId}
           ${(items.itemId === itemId) ? 'selected' : ''}
         >
-          ${items.title.slice(0,15)}
+          ${items.heading.slice(0,15)}
         </option>`;
         if (items.itemId === itemId) selectedValue = true;
       });
@@ -136,7 +136,7 @@ class Items extends PodShop {
           value=${items.itemId}
           ${(items.itemId === itemId) ? 'selected' : ''}
         >
-          ${items.title.trim()}
+          ${items.heading.trim()}
         </option>`;
         if (items.itemId === itemId) selectedValue = true;
       });
@@ -262,7 +262,7 @@ class Items extends PodShop {
   }
 
   // update item row in items table
-  async updateItemsTable(itemId, user, date, userId, title, content, image) {
+  async updateItemsTable(itemId, user, date, userId, heading, description, imageFile) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/items'
@@ -281,9 +281,9 @@ class Items extends PodShop {
           user: user,
           date: date,
           userId: userId,
-          title: title,
-          content: content,
-          image: image
+          heading: heading,
+          description: description,
+          imageFile: imageFile
         })
       });
       if (!response.ok) throw new Error("Network error (items)");
@@ -294,7 +294,7 @@ class Items extends PodShop {
   }
 
   // insert item row in items table
-  async insertItemsTable(condominiumId, user, date, userId, title, content, image) {
+  async insertItemsTable(condominiumId, user, date, userId, heading, description, imageFile) {
     const URL = (this.serverStatus === 1)
       ? '/api/items'
       : 'http://localhost:3001/items';
@@ -311,9 +311,9 @@ class Items extends PodShop {
           user: user,
           date: date,
           userId: userId,
-          title: title,
-          content: content,
-          image: image
+          heading: heading,
+          description: description,
+          imageFile: imageFile
         })
       });
       if (!response.ok) throw new Error("Network error (items)");

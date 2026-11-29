@@ -806,13 +806,13 @@ class PodShop {
     `;
 
     html += this.showVerticalMenu('items', this.arrayMenuItems, "Varer", securityLevel);
-    html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
-    html += this.showVerticalMenu('condominium', this.arrayMenuCondominium, "Sameie", securityLevel);
-    html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
-    html += this.showVerticalMenu('transaction', this.arrayMenuAccounting, "Transaksjoner", securityLevel);
-    html += this.showVerticalMenu('due', this.arrayMenuDue, "Forfall", securityLevel);
-    html += this.showVerticalMenu('project', this.arrayMenuProject, "Prosjekt", securityLevel);
-    html += this.showVerticalMenu('project', this.arrayMenuBudget, "Budsjett", securityLevel);
+    //html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
+    //html += this.showVerticalMenu('condominium', this.arrayMenuCondominium, "Sameie", securityLevel);
+    //html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
+    //html += this.showVerticalMenu('transaction', this.arrayMenuAccounting, "Transaksjoner", securityLevel);
+    //html += this.showVerticalMenu('due', this.arrayMenuDue, "Forfall", securityLevel);
+    //html += this.showVerticalMenu('project', this.arrayMenuProject, "Prosjekt", securityLevel);
+    //html += this.showVerticalMenu('project', this.arrayMenuBudget, "Budsjett", securityLevel);
     html += this.showVerticalMenu('logIn', this.arrayLogIn, "Logg Ut", securityLevel);
 
     html += `
