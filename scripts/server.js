@@ -62,7 +62,6 @@ app.post(routePath, async (req, res) => {
       username: req.session.username,
       securityLevel: req.session.securityLevel,
       userId: req.session.userId,
-      condominiumId: req.session.condominiumId
     });
   } else {
     res.status(401).json({ error: "No session data found" });
@@ -240,14 +239,14 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
           //const fixedCost = req.body.fixedCost;
 
           try {
 
             let SQLquery = `
             SELECT * FROM accounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'`;
             //if (fixedCost === 'Y' || fixedCost === 'N') SQLquery += ` AND fixedCost = '${fixedCost}'`;
             SQLquery += ` ORDER BY name ASC, accountId ASC;`;
@@ -267,13 +266,13 @@ async function main() {
 
         case 'highestAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM accounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY accountId DESC
             LIMIT 1;`;
@@ -324,7 +323,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
             const accountName = req.body.accountName;
             const fixedCost = req.body.fixedCost;
@@ -334,7 +333,7 @@ async function main() {
               `
                 INSERT INTO accounts (
                   deleted,
-                  condominiumId,
+                  podShopId,
                   user,
                   lastUpdate,
                   name,
@@ -342,7 +341,7 @@ async function main() {
                 ) 
                 VALUES (
                   'N',
-                  ${condominiumId},
+                  ${podShopId},
                   '${user}',
                   '${lastUpdate}',
                   '${accountName}',
@@ -406,7 +405,7 @@ async function main() {
 
         case 'select': {
 
-          //const condominiumId = Number(req.body.condominiumId);
+          //const podShopId = Number(req.body.podShopId);
           //const resident = req.body.resident;
           //const userId = req.body.userId;
           try {
@@ -415,7 +414,7 @@ async function main() {
             SELECT * FROM users
               WHERE deleted <> 'Y'`;
 
-            //if (Number(condominiumId) !== nineNine) SQLquery += ` AND condominiumId = ${condominiumId}`;
+            //if (Number(podShopId) !== nineNine) SQLquery += ` AND podShopId = ${podShopId}`;
             //if (resident === 'Y' || resident === 'N') SQLquery += ` AND resident = '${resident}'`;
             //if (Number(userId) !== nineNine) SQLquery += ` AND userId = ${userId}`;
             SQLquery += ` ORDER BY firstName`;
@@ -435,13 +434,13 @@ async function main() {
 
         case 'highestUserId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM users
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY userId DESC
             LIMIT 1;`;
@@ -485,7 +484,7 @@ async function main() {
             const resident = req.body.resident;
             const userId = req.body.userId;
             const user = req.body.user;
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const email = req.body.email;
             const appartmentId = Number(req.body.appartmentId);
             const firstName = req.body.firstName;
@@ -497,7 +496,7 @@ async function main() {
             SET
               resident = '${resident}',
               user = '${user}',
-              condominiumId = '${condominiumId}',
+              podShopId = '${podShopId}',
               lastUpdate = '${lastUpdate}',
               email = '${email}',
               appartmentId = ${appartmentId},
@@ -573,7 +572,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const resident = req.body.resident;
             const user = req.body.user;
 
@@ -590,7 +589,7 @@ async function main() {
             INSERT INTO users(
             deleted,
             resident,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             email,
@@ -604,7 +603,7 @@ async function main() {
           VALUES(
             'N',
             '${resident}',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             '${email}',
@@ -710,13 +709,13 @@ async function main() {
       switch (action) {
 
         case 'select': {
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM bankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId;
             `;
@@ -736,13 +735,13 @@ async function main() {
 
         case 'highestBankAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM bankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY bankAccountId DESC
             LIMIT 1;`;
@@ -803,7 +802,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
 
             const bankAccount = req.body.bankAccount;
@@ -817,7 +816,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO bankaccounts(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               bankAccount,
@@ -828,7 +827,7 @@ async function main() {
               closingBalanceDate
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               '${bankAccount}',
@@ -905,7 +904,7 @@ async function main() {
             const SQLquery = `
             SELECT * FROM condominiums
             WHERE deleted <> 'Y'
-            ORDER BY condominiumId;`;
+            ORDER BY podShopId;`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -920,17 +919,17 @@ async function main() {
           break;
         }
 
-        case 'highestCondominiumId': {
+        case 'highestpodShopId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM condominiums
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
-            ORDER BY condominiumId DESC
+            ORDER BY podShopId DESC
             LIMIT 1;`;
 
             console.log('SQLquery :', SQLquery);
@@ -950,7 +949,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
 
             const name = req.body.name;
@@ -987,7 +986,7 @@ async function main() {
               importPath = '${importPath}',
               fromMonth = ${fromMonth},
               toMonth = ${toMonth}
-            WHERE condominiumId = ${condominiumId};`;
+            WHERE podShopId = ${podShopId};`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -1083,7 +1082,7 @@ async function main() {
 
             const user = req.body.user;
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
 
             // Delete table
             const SQLquery = `
@@ -1092,7 +1091,7 @@ async function main() {
               deleted = 'Y',
               user = '${user}',
               lastUpdate = '${lastUpdate}'
-            WHERE condominiumId = ${condominiumId};`;
+            WHERE podShopId = ${podShopId};`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -1124,13 +1123,13 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const year = Number(req.body.year);
             const accountId = Number(req.body.accountId);
 
             let SQLquery = `
               SELECT * FROM budgets
-              WHERE condominiumId = ${condominiumId}
+              WHERE podShopId = ${podShopId}
               AND deleted <> 'Y'`;
 
             if (year !== nineNine) {
@@ -1161,13 +1160,13 @@ async function main() {
 
         case 'highestBudgetId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM budgets
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY budgetId DESC
             LIMIT 1;`;
@@ -1226,7 +1225,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
 
             const accountId = req.body.accountId;
@@ -1238,7 +1237,7 @@ async function main() {
             const SQLquery = `
               INSERT INTO budgets(
                 deleted,
-                condominiumId,
+                podShopId,
                 user,
                 lastUpdate,
                 accountId,
@@ -1247,7 +1246,7 @@ async function main() {
                 text
               ) VALUES(
                 'N',
-                ${condominiumId},
+                ${podShopId},
                 '${user}',
                 '${lastUpdate}',
                 ${accountId},
@@ -1314,11 +1313,11 @@ async function main() {
         case 'select': {
 
           try {
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
 
             let SQLquery = `
             SELECT * FROM dues
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY appartmentId, date DESC;
             `;
@@ -1338,13 +1337,13 @@ async function main() {
 
         case 'highestDueId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM dues
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY dueId DESC
             LIMIT 1;`;
@@ -1408,7 +1407,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
             const appartmentId = Number(req.body.appartmentId);
             const accountId = req.body.accountId;
@@ -1422,7 +1421,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO dues(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               appartmentId,
@@ -1434,7 +1433,7 @@ async function main() {
               text
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -1504,11 +1503,11 @@ async function main() {
 
           try {
 
-            const condominiumId = Number(req.body.condominiumId);
+            const podShopId = Number(req.body.podShopId);
 
             let SQLquery = `
             SELECT * FROM appartments
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'`;
             //if (appartmentId !== nineNine) SQLquery += ` AND appartmentId = ${appartmentId}`;
             SQLquery += ` ORDER BY appartmentId;`;
@@ -1529,13 +1528,13 @@ async function main() {
 
         case 'highestCondoId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM appartments
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY appartmentId DESC
             LIMIT 1;`;
@@ -1597,7 +1596,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
             const name = req.body.name;
             const street = req.body.street;
@@ -1610,7 +1609,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO appartments(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               name,
@@ -1621,7 +1620,7 @@ async function main() {
               squareMeters
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               '${name}',
@@ -1691,7 +1690,7 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
           const userId = Number(req.body.userId);
           const accountId = Number(req.body.accountId);
 
@@ -1699,7 +1698,7 @@ async function main() {
 
             let SQLquery = `
             SELECT * FROM userbankaccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
               AND deleted <> 'Y'`;
             if (userId !== nineNine) SQLquery += ` AND userId = ${userId} `;
             if (accountId !== nineNine) SQLquery += ` AND accountId = ${accountId} `;
@@ -1720,13 +1719,13 @@ async function main() {
 
         case 'highestUserBankAccountId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM userBankAccounts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY userBankAccountId DESC
             LIMIT 1;`;
@@ -1782,7 +1781,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
             const userId = req.body.userId;
             const accountId = req.body.accountId;
@@ -1793,7 +1792,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO userBankAccounts(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               userId,
@@ -1801,7 +1800,7 @@ async function main() {
               bankAccount
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               ${userId},
@@ -1871,14 +1870,14 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             const SQLquery =
               `
           SELECT * FROM suppliers
-                WHERE condominiumId = ${condominiumId}
+                WHERE podShopId = ${podShopId}
                   AND deleted <> 'Y'
                 ORDER BY supplierId;
           `;
@@ -1898,13 +1897,13 @@ async function main() {
 
         case 'highestSupplierId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM suppliers
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY supplierId DESC
             LIMIT 1;`;
@@ -1982,7 +1981,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
             const email = req.body.email;
             const name = req.body.name;
@@ -2003,7 +2002,7 @@ async function main() {
               `
                 INSERT INTO suppliers(
             deleted,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             name,
@@ -2021,7 +2020,7 @@ async function main() {
             textAccountId
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             '${name}',
@@ -2102,7 +2101,7 @@ async function main() {
         case 'select': {
 
           const orderBy = req.body.orderBy;
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
           const deleted = req.body.deleted;
           const appartmentId = Number(req.body.appartmentId);
           const accountId = Number(req.body.accountId);
@@ -2115,7 +2114,7 @@ async function main() {
 
             let SQLquery = `
             SELECT * FROM transactions 
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             `;
             if (deleted === 'Y') SQLquery += ` AND deleted = 'Y'`;
             if (deleted === 'N') SQLquery += ` AND deleted = 'N'`;
@@ -2157,13 +2156,13 @@ async function main() {
 
         case 'select': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM transactions 
-            WHERE condominiumId = ${condominiumId};
+            WHERE podShopId = ${podShopId};
             `;
 
             console.log('SQLquery: ', SQLquery);
@@ -2181,13 +2180,13 @@ async function main() {
 
         case 'highestTransactionId': {
 
-          const condominiumId = Number(req.body.condominiumId);
+          const podShopId = Number(req.body.podShopId);
 
           try {
 
             let SQLquery = `
             SELECT * FROM transactions
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY transactionId DESC
             LIMIT 1;`;
@@ -2254,7 +2253,7 @@ async function main() {
 
           try {
 
-            const condominiumId = req.body.condominiumId;
+            const podShopId = req.body.podShopId;
             const user = req.body.user;
 
             const appartmentId = Number(req.body.appartmentId);
@@ -2270,7 +2269,7 @@ async function main() {
             const SQLquery = `
             INSERT INTO transactions(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               appartmentId,
@@ -2283,7 +2282,7 @@ async function main() {
               text
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -2377,11 +2376,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
           SELECT * FROM remoteheatings
-          WHERE condominiumId = ${condominiumId} 
+          WHERE podShopId = ${podShopId} 
           AND deleted <> 'Y'
           ORDER BY date DESC;
           `;
@@ -2401,13 +2400,13 @@ async function main() {
 
       case 'highestRemoteHeatingId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM remoteheatings
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY remoteHeatingId DESC
             LIMIT 1;`;
@@ -2469,7 +2468,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const kilowattHour = req.body.kilowattHour;
@@ -2480,7 +2479,7 @@ async function main() {
           const SQLquery = `
           INSERT INTO remoteheatings(
             deleted,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             appartmentId,
@@ -2490,7 +2489,7 @@ async function main() {
             text
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             ${appartmentId},
@@ -2560,11 +2559,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
           SELECT * FROM remoteheatingprices
-          WHERE condominiumId = ${condominiumId} 
+          WHERE podShopId = ${podShopId} 
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
 
@@ -2583,13 +2582,13 @@ async function main() {
 
       case 'highestRemoteHeatingPriceId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
           SELECT * FROM remoteheatingprices
-          WHERE condominiumId = ${condominiumId}
+          WHERE podShopId = ${podShopId}
           AND deleted <> 'Y'
           ORDER BY remoteHeatingPriceId DESC
           LIMIT 1;`;
@@ -2645,7 +2644,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const year = req.body.year;
           const priceKilowattHour = req.body.priceKilowattHour;
 
@@ -2653,14 +2652,14 @@ async function main() {
           const SQLquery = `
           INSERT INTO remoteheatingprices(
             deleted,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             year,
             priceKilowattHour
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             ${year},
@@ -2723,11 +2722,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
           SELECT * FROM commoncosts
-          WHERE condominiumId = ${condominiumId}
+          WHERE podShopId = ${podShopId}
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
 
@@ -2745,15 +2744,15 @@ async function main() {
       }
 
       case 'highestCommonCostId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM commoncosts
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
-            ORDER BY condominiumId DESC
+            ORDER BY podShopId DESC
             LIMIT 1;`;
 
           console.log('SQLquery :', SQLquery);
@@ -2809,7 +2808,7 @@ async function main() {
         try {
 
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const year = req.body.year;
           const commonCostSquareMeter = req.body.commonCostSquareMeter;
           const fixedCostCondo = req.body.fixedCostCondo;
@@ -2818,7 +2817,7 @@ async function main() {
           const SQLquery = `
           INSERT INTO commoncosts(
             deleted,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             year,
@@ -2826,7 +2825,7 @@ async function main() {
             fixedCostCondo
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             ${year},
@@ -2857,7 +2856,7 @@ async function main() {
           const SQLquery = `
           UPDATE commoncosts
           SET
-          deleted = 'Y',
+            deleted = 'Y',
             user = '${user}',
             lastUpdate = '${lastUpdate}'
           WHERE commonCostId = ${commonCostId}; `;
@@ -2877,28 +2876,27 @@ async function main() {
     }
   });
 
-  // Requests for items table
+  // Requests for articles table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/items";
-  if (serverStatus === 2) routePath = "/items";
+  if (serverStatus === 1) routePath = "/api/articles";
+  if (serverStatus === 2) routePath = "/articles";
   app.post(routePath, async (req, res) => {
 
     const action = req.body.action;
     const lastUpdate = today.toISOString();
-
     switch (action) {
 
       case 'select': {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
-          SELECT * FROM items
-          WHERE condominiumId = ${condominiumId}
+          SELECT * FROM articles
+          WHERE podShopId = ${podShopId}
           AND deleted <> 'Y'
-          ORDER BY itemId DESC;
+          ORDER BY articleId DESC;
           `;
 
           console.log('SQLquery :', SQLquery);
@@ -2915,17 +2913,17 @@ async function main() {
         break;
       }
 
-      case 'highestItemId': {
+      case 'highestArticleId': {
 
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
-            SELECT * FROM items
-            WHERE condominiumId = ${condominiumId}
+            SELECT * FROM articles
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
-            ORDER BY itemId DESC
+            ORDER BY articleId DESC
             LIMIT 1;`;
 
           console.log('SQLquery :', SQLquery);
@@ -2944,27 +2942,25 @@ async function main() {
       case 'update': {
 
         try {
-          const itemId = req.body.itemId;
+          const articleId = req.body.articleId;
           const user = req.body.user;
-          const date = req.body.date;
-          const heading = req.body.heading;
-          const imageFile = req.body.imageFile;
+          const header = req.body.header;
+          const image = req.body.image;
           const description = req.body.description;
           const userId = req.body.userId;
 
           // Update row
           const SQLquery = `
-            UPDATE items
+            UPDATE articles
             SET
               user = '${user}',
               deleted = 'N',
               lastUpdate = '${lastUpdate}',
-              date = ${date},
               userId = ${userId},
-              heading = '${heading}',
+              header = '${header}',
               description = '${description}',
-              imageFile = '${imageFile}'
-            WHERE itemId = ${itemId};`;
+              image = '${image}'
+            WHERE articleId = ${articleId};`;
 
           console.log('SQLquery: ', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);
@@ -2983,37 +2979,33 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const user = req.body.user;
-
-          const date = req.body.date;
           const userId = req.body.userId;
-          const heading = req.body.heading;
+          const header = req.body.header;
           const description = req.body.description;
-          const imageFile = req.body.imageFile;
+          const image = req.body.image;
 
           // Insert new row
           const SQLquery = `
-            INSERT INTO items(
+            INSERT INTO articles(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
-              date,
-              heading,
+              header,
               userId,
               description,
-              imageFile
+              image
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
-              ${date},
-              '${heading}',
+              '${header}',
               ${userId},
               '${description}',
-              '${imageFile}');
+              '${image}');
           `;
 
           console.log('SQLquery:', SQLquery);
@@ -3033,17 +3025,17 @@ async function main() {
 
         try {
 
-          const itemId = req.body.itemId;
+          const articleId = req.body.articleId;
           const user = req.body.user;
 
           // Delete table
           const SQLquery = `
-            UPDATE items
+            UPDATE articles
             SET
               deleted = 'Y',
               user = '${user}',
               lastUpdate = '${lastUpdate}'
-            WHERE itemId = ${itemId};`;
+            WHERE articleId = ${articleId};`;
 
           console.log('SQLquery :', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);
@@ -3075,11 +3067,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
           SELECT * FROM emptycalendars
-          WHERE condominiumId = ${condominiumId}
+          WHERE podShopId = ${podShopId}
           AND deleted <> 'Y'`;
 
           console.log('SQLquery: ', SQLquery);
@@ -3096,13 +3088,13 @@ async function main() {
       }
 
       case 'highestEmptyCalendarId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
             SELECT * FROM emptycalendars
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY emptyCalendarId DESC
             LIMIT 1;`;
@@ -3166,7 +3158,7 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const user = req.body.user;
           const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
@@ -3180,7 +3172,7 @@ async function main() {
           const SQLquery = `
             INSERT INTO emptycalendars(
               deleted,
-              condominiumId,
+              podShopId,
               user,
               lastUpdate,
               appartmentId,
@@ -3193,7 +3185,7 @@ async function main() {
 
             ) VALUES(
               'N',
-              ${condominiumId},
+              ${podShopId},
               '${user}',
               '${lastUpdate}',
               ${appartmentId},
@@ -3272,11 +3264,11 @@ async function main() {
 
         try {
 
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
 
           let SQLquery = `
           SELECT * FROM projects
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY name ASC; `;
 
@@ -3294,13 +3286,13 @@ async function main() {
       }
 
       case 'highestProjectId': {
-        const condominiumId = Number(req.body.condominiumId);
+        const podShopId = Number(req.body.podShopId);
 
         try {
 
           let SQLquery = `
           SELECT * FROM projects
-            WHERE condominiumId = ${condominiumId}
+            WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY projectId DESC
             LIMIT 1; `;
@@ -3358,7 +3350,7 @@ async function main() {
 
           const projectId = req.body.projectId;
           const user = req.body.user;
-          const condominiumId = req.body.condominiumId;
+          const podShopId = req.body.podShopId;
           const accountId = Number(req.body.accountId);
           const name = req.body.name;
           const amount = req.body.amount;
@@ -3367,7 +3359,7 @@ async function main() {
           const SQLquery = `
             INSERT INTO projects(
             deleted,
-            condominiumId,
+            podShopId,
             user,
             lastUpdate,
             name,
@@ -3375,7 +3367,7 @@ async function main() {
             amount
           ) VALUES(
             'N',
-            ${condominiumId},
+            ${podShopId},
             '${user}',
             '${lastUpdate}',
             '${name}',

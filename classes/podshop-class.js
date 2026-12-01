@@ -33,28 +33,28 @@ class PodShop {
   minusNineNine = -999999998;
 
   // User info
-  condominiumId = Number(sessionStorage.getItem("condominiumId"));
+  podShopId = Number(sessionStorage.getItem("podShopId"));
   user = sessionStorage.getItem("user");
   securityLevel = Number(sessionStorage.getItem("securityLevel"));
   userId = Number(sessionStorage.getItem("userId"));
 
-  // array of horizontal items menu
+  // array of horizontal articles menu
   arrayMenuItems = [
     {
-      applicationName: 'showitems.html',
-      className: "showItems",
-      text: "Vis Varer",
+      applicationName: 'podshop.html',
+      className: "podshop",
+      text: "Vis Artikler",
       securityLevel: 1
     },
     {
-      applicationName: 'item.html',
-      className: "item",
+      applicationName: 'article.html',
+      className: "article",
       text: "Rediger Vare",
       securityLevel: 6
     },
     {
-      applicationName: 'showitems.html',
-      className: "items",
+      applicationName: 'podshop.html',
+      className: "articles",
       text: "Menyvalg",
       securityLevel: 1
     },
@@ -805,7 +805,7 @@ class PodShop {
       >
     `;
 
-    html += this.showVerticalMenu('items', this.arrayMenuItems, "Varer", securityLevel);
+    html += this.showVerticalMenu('articles', this.arrayMenuItems, "Artikler", securityLevel);
     //html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
     //html += this.showVerticalMenu('condominium', this.arrayMenuCondominium, "Sameie", securityLevel);
     //html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
@@ -823,7 +823,6 @@ class PodShop {
 
     return html;
   }
-
 
   // Show vertical menu
   showVerticalMenu(className, arrayMenu, label, securityLevel) {
@@ -873,34 +872,6 @@ class PodShop {
 
 }
 
-// input number
-function inputNumber(className, label, value, enableChanges) {
-
-  html = `
-    <!-- start inputNumber --> 
-    <div
-     class="field"
-    >
-      <label
-        for="${className}"
-      >
-        ${label}
-      </label>
-      <input 
-        type="number"
-        class="${className}"
-        id="${className}"
-        value="${value}"
-        ${(enableChanges) ? '' : 'readonly'}
-      >
-    </div>
-    <!-- end inputNumber --> 
-    `;
-
-  return html
-}
-
-
 // show text
 function showText(value) {
 
@@ -935,24 +906,6 @@ function inputTextTabel(className, value, enableChanges) {
   return html
 }
 
-/*
-// Show text in table
-function showTableText(className, value) {
-
-  return `
-  <!-- start showTableText -->
-  <td>
-    <input
-      class="${className} center one-line input"
-      type="text"
-      value="${value}"
-      readonly
-    >
-  </td>
-  <!-- end showTableText -->
-  `;
-}
-*/
 function showTableText(className, value) {
 
   return `
@@ -1103,74 +1056,11 @@ function showSelectedMonthsNew(className, label, selectedMonth, enableChanges) {
   return html;
 }
 
-/*
-// Show input
-function editTableCell(className, value, maxlength, enableChanges, colspan = 1, rowspan = 1) {
-
-  return `
-    <!-- start editTableCell -->
-    <td 
-      class="center one-line" 
-      colspan="${colspan}" 
-      rowspan="${rowspan}"
-    >
-      <input
-        class="${className} center one-line input"
-        type="text"
-        maxlength="${maxlength}"
-        ${(typeof value) ? `value="${value}"` : `value="${value.trim()}"`}
-        ${(enableChanges) ? '' : 'readonly'}
-      >
-    </td>
-    <!-- end editTableCell -->
-    `;
-}
-*/
-
-/*
-// Show textarea
-function showTextArea(label, className, value, maxlength, enableChanges, rows = 1) {
-
-  return `
-  <div 
-    class="field field-position" 
-  >
-    <label>
-      ${label}
-    </label>
-    <textarea 
-      rows="${rows}"
-      class="${className} items-text"
-      maxlength="${maxlength}"
-      style="border-radius: 20px;"
-    >${value}</textarea>
-  </div>`;
-}
-*/
-
 // Remove message
 function removeMessage() {
 
   document.querySelector(".showMessage").style.display = "none";
 }
-
-/*
-// Show message
-function showMessage(message) {
-
-  let html = "<!-- start showMessage -->";
-
-  html += startLineFilter('message');
-
-  // Show message
-  html += showText(message);
-
-  // End filter
-  html += endLineFilter();
-  html += "<!-- end showMessage -->"
-  document.querySelector('.showMessage').innerHTML = html;
-}
-*/
 
 // Show selected numbers (from number - to number)
 function showSelectedNumbers(className, label, selectedNumber, fromNumber, toNumber, enableChanges) {
@@ -1238,33 +1128,11 @@ function formatNumberToISODate(date) {
   return `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6,)}`;
 }
 
-/*
-// start line (<div>)
-function startLine() {
-  return `
-  <!-- start startLine -->
-    <div 
-      class="line"
-    >
-  <!-- end startLine -->
-  `;
-}
-*/
-
 // empty line
 function emptyLine() {
 
   return `<p>&nbsp;</p>`;
 }
-
-/*
-// Change frame title
-function setFrameTitle(className, label) {
-
-  const frameElement = document.querySelector(`.${className}`);
-  frameElement.style.setProperty("--title", `"${label}"`);
-}
-*/
 
 // Show button
 function showButtonNew(className, text) {
@@ -1343,18 +1211,6 @@ function formatNumberToNorDate(date) {
   return (formatedDate.includes('..')) ? '' : formatedDate;
 }
 
-/*
-// Check if class is defined
-function isClassDefined(className) {
-
-  const element = document.querySelector(`.${className} `);      // Select the element
-  if (element !== null) {
-    return (element.classList.contains(`${className} `)) ? true : false;
-  } else {
-    return false;
-  }
-}
-*/
 // Check if class is defined
 function isClassDefined(className) {
   for (let sheet of document.styleSheets) {
@@ -1373,7 +1229,6 @@ function isClassDefined(className) {
   }
   return false;
 }
-
 
 function findNameOfMonth(month) {
 
@@ -1659,30 +1514,6 @@ function endBoxFilter() {
   `;
 }
 
-/*
-// Input wide text in a grid
-function inputGridWideText(className, label, text, maxLength, rows) {
-
-  return `
-    <div class="text-field">
-      <label 
-        for="${className}"
-      >
-        ${label}
-      </label>
-
-      <textarea
-        id="${className}"
-        class="${className}"
-        name="${className}"
-        rows="${rows}"
-        maxlength="${maxLength}"
-      >${text}</textarea>
-  </div>
-  `;
-}
-*/
-
 // Input wide text in a grid
 function inputGridWideText(className, label, text, maxLength, rows) {
 
@@ -1765,46 +1596,6 @@ function tableHeader(...texts) {
   return html;
 }
 
-/*
-// start table
-function startTable(header, underHeader) {
-
-  const html = `
-    <!-- start startTable -->
-    <div 
-      class="phone-page"
-    >
-      <section
-        class="phone-card"
-        aria-labelledby="phone-title"
-      >
-
-        <header
-          class="phone-heading"
-        >
-          <h1
-            id="phone-title"
-          >
-            ${header}
-          </h1>
-          <p>
-            ${underHeader}
-          </p>
-        </header>
-
-        <div
-          class="phone-scroll"
-          role="region"
-          aria-label="${underHeader}"
-          tabindex="0"
-        >
-        <table class="transaction-table">
-    <!-- end startTable -->
-  `;
-  return html;
-}
-*/
-
 // start table
 function startTable(header, underHeader) {
 
@@ -1818,7 +1609,7 @@ function startTable(header, underHeader) {
         aria-labelledby="phone-title"
       >
         <header
-          class="phone-heading"
+          class="phone-header"
         >
           <h1
             class="card-title"

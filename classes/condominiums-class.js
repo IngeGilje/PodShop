@@ -5,25 +5,25 @@ class Condominiums extends PodShop {
   arrayCondominiums = Array;
 
   // Find selected condominium id
-  getSelectedCondominiumId(columnName) {
+  getSelectedpodShopId(columnName) {
 
-    let condominiumId = 0;
+    let podShopId = 0;
 
     // Check if HTML class exist
     const className = `select-${this.applicationName}-${columnName}`;
     if (isClassDefined(className)) {
 
-      condominiumId = Number(document.querySelector(`.${className}`).value);
-      condominiumId = (condominiumId === 0)
-        ? this.arrayCondominiums.at(-1)?.condominiumId ?? 0
-        : condominiumId;
+      podShopId = Number(document.querySelector(`.${className}`).value);
+      podShopId = (podShopId === 0)
+        ? this.arrayCondominiums.at(-1)?.podShopId ?? 0
+        : podShopId;
     } else {
 
       // Get last id in last object in condominium array
-      condominiumId = this.arrayCondominiums.at(-1)?.condominiumId ?? 0;
+      podShopId = this.arrayCondominiums.at(-1)?.podShopId ?? 0;
     }
 
-    return condominiumId;
+    return podShopId;
   }
 
   // Show condominiums table with alternative select options
@@ -52,7 +52,7 @@ class Condominiums extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestCondominiumId(condominiumId) {
+  async getHighestpodShopId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/condominiums'
       : 'http://localhost:3001/condominiums';
@@ -64,8 +64,8 @@ class Condominiums extends PodShop {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: 'highestCondominiumId',
-          condominiumId: condominiumId
+          action: 'highestpodShopId',
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (condominiums)");
@@ -76,7 +76,7 @@ class Condominiums extends PodShop {
   }
 
   // update condominium row in condominiums table
-  async updateCondominiumsTable(user, condominiumId, name, street, address2,
+  async updateCondominiumsTable(user, podShopId, name, street, address2,
     postalCode, city, phone, email, incomeRemoteHeatingAccountId,
     paymentRemoteHeatingAccountId, commonCostAccountId,
     organizationNumber, importPath, fromMonth, toMonth) {
@@ -95,7 +95,7 @@ class Condominiums extends PodShop {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           name: name,
           street: street,
           address2: address2,
@@ -159,13 +159,13 @@ class Condominiums extends PodShop {
     }
   }
   // delete condominium row
-  async deleteCondominiumsTable(condominiumId, user) {
+  async deleteCondominiumsTable(podShopId, user) {
 
     const URL = (this.serverStatus === 1) ? '/api/condominiums' : 'http://localhost:3001/condominiums';
     try {
 
       // POST request
-      //const response = await fetch(`${URL}:3000/condominiums?action=delete&condominiumId=${condominiumId}&user=${user}`);
+      //const response = await fetch(`${URL}:3000/condominiums?action=delete&podShopId=${podShopId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -173,7 +173,7 @@ class Condominiums extends PodShop {
         },
         body: JSON.stringify({
           action: 'delete',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user
         })
       });
@@ -185,7 +185,7 @@ class Condominiums extends PodShop {
   }
 
   // Show all selected condominiums
-  showSelectedCondominiums(className, style, condominiumId, selectNone, selectAll, enableChanges) {
+  showSelectedCondominiums(className, style, podShopId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -205,12 +205,12 @@ class Condominiums extends PodShop {
 
         html += `
         <option 
-          value=${condominium.condominiumId}
-          ${(condominium.condominiumId === condominiumId) ? 'selected' : ''}
+          value=${condominium.podShopId}
+          ${(condominium.podShopId === podShopId) ? 'selected' : ''}
         >
           ${condominium.name}
         </option>`;
-        if (condominium.condominiumId === condominiumId) selectedValue = true;
+        if (condominium.podShopId === podShopId) selectedValue = true;
       });
     } else {
 
@@ -256,7 +256,7 @@ class Condominiums extends PodShop {
   }
 
   // Show condominiums
-  showSelectedCondominiumsNew(className, label, condominiumId, selectNone, selectAll, enableChanges) {
+  showSelectedCondominiumsNew(className, label, podShopId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -281,12 +281,12 @@ class Condominiums extends PodShop {
 
         html += `
         <option 
-          value=${condominium.condominiumId}
-          ${(condominium.condominiumId === condominiumId) ? 'selected' : ''}
+          value=${condominium.podShopId}
+          ${(condominium.podShopId === podShopId) ? 'selected' : ''}
         >
           ${condominium.name.trim()}
         </option>`;
-        if (condominium.condominiumId === condominiumId) selectedValue = true;
+        if (condominium.podShopId === podShopId) selectedValue = true;
       });
     } else {
 

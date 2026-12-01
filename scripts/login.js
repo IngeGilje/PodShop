@@ -12,9 +12,9 @@ async function main() {
   // Check if server is running
   if (await objUsers.checkServer()) {
 
-    const condominiumId = objUsers.nineNine;
+    const podShopId = objUsers.nineNine;
     const resident = 'Y';
-    await objUsers.loadUsersTable(condominiumId, resident, objUsers.nineNine);
+    await objUsers.loadUsersTable(podShopId, resident, objUsers.nineNine);
     await objUsers.loadUsersTable(objUsers.nineNine);
 
     // Show login
@@ -116,16 +116,16 @@ async function checkLogin() {
       if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
 
         // The sessionStorage object stores data for only one session
-        window.sessionStorage.setItem("condominiumId", objUsers.arrayUsers[rowNumberUser].condominiumId);
-        //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].condominiumId);
+        window.sessionStorage.setItem("podShopId", objUsers.arrayUsers[rowNumberUser].podShopId);
+        //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].podShopId);
         window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
 
-        // Start to show items
+        // Start to show articles
         const URL = (objUsers.serverStatus === 1)
-          ? 'http://ingegilje.no/showitems.html'
-          : 'http://localhost:8080/showitems.html';
+          ? 'http://ingegilje.no/article.html'
+          : 'http://localhost:8080/article.html';
         window.location.href = URL;
         return true;
       }

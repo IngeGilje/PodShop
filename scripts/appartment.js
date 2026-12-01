@@ -19,7 +19,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAppartments.condominiumId === 0) || (objAppartments.user === null)) {
+    if ((objAppartments.podShopId === 0) || (objAppartments.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,8 +33,8 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objAppartments.condominiumId, resident, objAppartments.nineNine);
-      await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+      await objUsers.loadUsersTable(objAppartments.podShopId, resident, objAppartments.nineNine);
+      await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
 
       //let appartmentId = 0;
       //if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments.at(-1)?.appartmentId;
@@ -189,7 +189,6 @@ function showAppartment(appartmentId) {
   // address 2
   const address2 = objAppartments.arrayAppartments[rowNumberAppartments]?.address2 ?? '';
   html += inputText('address2', 'Addresse 2', address2, 45, enableChanges);
-  //html += "<div></div>";
 
   // post code
   const postalCode = objAppartments.arrayAppartments[rowNumberAppartments]?.postalCode ?? '';
@@ -198,14 +197,12 @@ function showAppartment(appartmentId) {
   // City
   const city = objAppartments.arrayAppartments[rowNumberAppartments]?.city ?? '';
   html += inputText('city', 'Poststed', city, 45, enableChanges);
-  //html += "<div></div>";
 
   // squareMeters
   let squareMeters = objAppartments.arrayAppartments[rowNumberAppartments]?.squareMeters ?? '';
   squareMeters = formatNumberToNorAmount(squareMeters);
   html += inputText('squareMeters', 'Areal i m2', squareMeters, 11, enableChanges);
   html += "<div></div>";
-  //html += "<div></div>";
 
   html += endGrid();
 
@@ -266,12 +263,12 @@ async function updateAppartmentRow(appartmentId) {
     } else {
 
       // Insert the appartment row in appartment table
-      await objAppartments.insertAppartmentTable(objAppartments.condominiumId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
-      await objAppartments.getHighestAppartmentd(objAppartments.condominiumId);
+      await objAppartments.insertAppartmentTable(objAppartments.podShopId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
+      await objAppartments.getHighestAppartmentd(objAppartments.podShopId);
       appartmentId = objAppartments.arrayAppartments[0].appartmentId;
     }
 
-    await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+    await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
 
     removeMessage();
 
@@ -326,14 +323,14 @@ async function deleteAppartmentRow(appartmentId) {
 
     // delete appartment row
     await objAppartments.deleteAppartmentTable(appartmentId, objAppartments.user);
-    await objAppartments.getHighestAppartmentd(objAppartments.condominiumId);
+    await objAppartments.getHighestAppartmentd(objAppartments.podShopId);
 
     // Check for empty array
     appartmentId = 0;
     if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments[0].appartmentId;
   }
 
-  await objAppartments.loadAppartmentsTable(objAppartments.condominiumId);
+  await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
 
   // Show filter
   showFilter(appartmentId);

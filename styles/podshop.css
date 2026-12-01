@@ -325,17 +325,17 @@ th {
   overflow: hidden;
 }
 
-.phone-heading {
+.phone-header {
   padding: 24px;
   border-bottom: 1px solid #e8edf3;
 }
 
-.phone-heading h1 {
+.phone-header h1 {
   margin: 0;
   font-size: 22px;
 }
 
-.phone-heading p {
+.phone-header p {
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 14px;
@@ -426,42 +426,42 @@ th {
   color: #0f766e;
 }
 
-/* Items */
-.Items-container {
+/* Articles */
+.Articles-container {
   max-width: 900px;
   margin: 40px auto;
   padding: 20px;
 }
 
-.items-card {
+.articles-card {
   overflow: hidden;
   background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-.items-image img {
+.articles-article img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.items-content {
+.articles-content {
   padding: 20px;
 }
 
-.items-title {
+.articles-title {
   margin: 0 0 10px;
   font-size: 1.8rem;
 }
 
-.items-meta {
+.articles-meta {
   margin-bottom: 15px;
   color: var(--muted);
   font-size: .9rem;
 }
 
-.items-text {
+.articles-text {
   width: 100%;
   line-height: 1.6;
   white-space: pre-line;
@@ -668,7 +668,7 @@ iframe {
     margin-left: 0;
   }
 
-  .items-title {
+  .articles-title {
     font-size: 1.4rem;
   }
 }

@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objBudgets.condominiumId === 0) || (objBudgets.user === null)) {
+    if ((objBudgets.podShopId === 0) || (objBudgets.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -34,15 +34,15 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objBudgets.condominiumId, resident, objBudgets.nineNine);
+      await objUsers.loadUsersTable(objBudgets.podShopId, resident, objBudgets.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objBudgets.condominiumId);
+      await objAccounts.loadAccountsTable(objBudgets.podShopId);
 
       // Show filter
       showFilter();
 
       const year = Number(document.querySelector('.filterYear').value);
-      await objBudgets.loadBudgetsTable(objBudgets.condominiumId, year, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.podShopId, year, objBudgets.nineNine);
 
       // Show budgets
       showBudgets();
@@ -64,7 +64,7 @@ async function events() {
     if (event.target.classList.contains('filterYear')) {
 
       const year = Number(document.querySelector('.filterYear').value);
-      await objBudgets.loadBudgetsTable(objBudgets.condominiumId, year, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.podShopId, year, objBudgets.nineNine);
 
       showBudgets();
     };

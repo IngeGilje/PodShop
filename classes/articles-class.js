@@ -1,41 +1,41 @@
 // PodShop
-class Items extends PodShop {
+class Articles extends PodShop {
 
-  // Items
-  arrayItems;
+  // Articles
+  arrayArticles = [];
 
-  // Find selected itemId
+  // Find selected articleId
   getSelectedorderId(className) {
 
-    let itemId = 0;
+    let articleId = 0;
 
     // Check if HTML class exist
     if (isClassDefined(className)) {
 
-      itemId = Number(document.querySelector(`.${className}`).value);
-      itemId = (itemId === 0) 
-      ? this.arrayItems.at(-1)?.itemId ?? 0 
-      : itemId;
+      articleId = Number(document.querySelector(`.${className}`).value);
+      articleId = (articleId === 0) 
+      ? this.arrayArticles.at(-1)?.articleId ?? 0 
+      : articleId;
     } else {
 
-      // Get last id in last object in arrayItems
-      itemId = (this.arrayItems.length > 0)
-        ? this.arrayItems.at(-1)?.itemId ?? 0
+      // Get last id in last object in arrayArticles
+      articleId = (this.arrayArticles.length > 0)
+        ? this.arrayArticles.at(-1)?.articleId ?? 0
         : 0;
     }
 
-    return itemId;
+    return articleId;
   }
 
-  // Select itemId
-  selectItemId(itemId, className) {
+  // Select articleId
+  selectArticleId(articleId, className) {
 
-    // Check if itemId exist
-    const rowNumberItems = this.arrayItems.findIndex(Items=> items.itemId === itemId);
-    if (rowNumberItems !== -1) {
+    // Check if articleId exist
+    const rowNumberArticles = this.arrayArticles.findIndex(Articles=> articles.articleId === articleId);
+    if (rowNumberArticles !== -1) {
 
       document.querySelector(`.select-${className}`).value =
-        itemId;
+        articleId;
       return true;
     } else {
 
@@ -43,8 +43,8 @@ class Items extends PodShop {
     }
   }
 
-  // Show selected items
-  showSelectedItems(className, style, itemId, selectNone, selectAll, enableChanges) {
+  // Show selected articles
+  showSelectedArticles(className, style, articleId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -58,19 +58,18 @@ class Items extends PodShop {
         ${(enableChanges) ? '' : 'disabled'}
       >`;
 
-
-    // Check if arrayItems is empty
-    if (this.arrayItems.length > 0) {
-      this.arrayItems.forEach((items) => {
+    // Check if arrayArticles is empty
+    if (this.arrayArticles.length > 0) {
+      this.arrayArticles.forEach((articles) => {
 
         html += `
         <option 
-          value=${items.itemId}
-          ${(items.itemId === itemId) ? 'selected' : ''}
+          value=${articles.articleId}
+          ${(articles.articleId === articleId) ? 'selected' : ''}
         >
-          ${items.heading.slice(0,15)}
+          ${articles.header.slice(0,15)}
         </option>`;
-        if (items.itemId === itemId) selectedValue = true;
+        if (articles.articleId === articleId) selectedValue = true;
       });
     } else {
 
@@ -78,13 +77,13 @@ class Items extends PodShop {
       <option value="0" 
         selected
       >
-        Ingen varer
+        Ingen artikler
       </option>`;
       selectedValue = true;
     }
 
     // Select all
-    if (selectAll && (this.arrayItems.length > 0)) {
+    if (selectAll && (this.arrayArticles.length > 0)) {
 
       html += `
       <option 
@@ -97,7 +96,7 @@ class Items extends PodShop {
     }
 
     // Select none
-    if (selectNone && (this.arrayItems.length > 0)) {
+    if (selectNone && (this.arrayArticles.length > 0)) {
       html += `
       <option 
         value=0
@@ -115,46 +114,46 @@ class Items extends PodShop {
     return html;
   }
 
-  // Show items
-  showSelectedItemsNew(className, itemId, selectNone, selectAll, enableChanges) {
+  // Show articles
+  showSelectedArticlesNew(className, articleId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedItemsNew -->
+    <!-- start showSelectedArticlesNew -->
     <select 
       class="${className}"
       ${(enableChanges) ? '' : 'readonly'}
     >`;
 
-    // Check if arrayItems is empty
-    if (this.arrayItems.length > 0) {
-      this.arrayItems.forEach((items) => {
+    // Check if arrayArticles is empty
+    if (this.arrayArticles.length > 0) {
+      this.arrayArticles.forEach((articles) => {
 
         html += `
         <option 
-          value=${items.itemId}
-          ${(items.itemId === itemId) ? 'selected' : ''}
+          value=${articles.articleId}
+          ${(articles.articleId === articleId) ? 'selected' : ''}
         >
-          ${items.heading.trim()}
+          ${articles.header.trim()}
         </option>`;
-        if (items.itemId === itemId) selectedValue = true;
+        if (articles.articleId === articleId) selectedValue = true;
       });
     } else {
 
-      // No items
+      // No articles
       html += `
       <option 
         value="0" 
          ${(selectedValue) ? '' : 'selected'} 
       >
-        Ingen Varer
+        Ingen Artikler
       </option>`;
       if (!selectedValue) selectedValue = true;
     }
 
     // Select all
-    if (selectAll && (this.arrayItems.length > 0)) {
+    if (selectAll && (this.arrayArticles.length > 0)) {
 
       html += `
       <option 
@@ -167,7 +166,7 @@ class Items extends PodShop {
     }
 
     // Select none
-    if (selectNone && (this.arrayItems.length > 0)) {
+    if (selectNone && (this.arrayArticles.length > 0)) {
       html += `
       <option 
         value=0
@@ -180,19 +179,19 @@ class Items extends PodShop {
 
     html += `
     </select>
-    <!-- end showSelectedItemsNew -->
+    <!-- end showSelectedArticlesNew -->
     `;
 
     return html;
   }
   
-  // get Items
-  async loadItemsTable(condominiumId, itemId) {
+  // get Articles
+  async loadArticlesTable(podShopId, articleId) {
 
-    // Get Items
+    // Get Articles
     const URL = (this.serverStatus === 1)
-      ? '/api/items'
-      : 'http://localhost:3001/items';
+      ? '/api/articles'
+      : 'http://localhost:3001/articles';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -202,22 +201,22 @@ class Items extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
-          itemId: itemId
+          podShopId: podShopId,
+          articleId: articleId
         })
       });
-      if (!response.ok) throw new Error("Network error (items)");
-      this.arrayItems = await response.json();
+      if (!response.ok) throw new Error("Network error (articles)");
+      this.arrayArticles = await response.json();
     } catch (error) {
-      console.log("Error loading items:", error);
+      console.log("Error loading articles:", error);
     }
   }
 
   // Get the highest ID in the table
-  async getHighestorderId(condominiumId) {
+  async getHighestorderId(podShopId) {
     const URL = (this.serverStatus === 1)
-      ? '/api/items'
-      : 'http://localhost:3001/items';
+      ? '/api/articles'
+      : 'http://localhost:3001/articles';
     try {
 
        const response = await fetch(URL, {
@@ -226,8 +225,8 @@ class Items extends PodShop {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: 'highestItemId',
-          condominiumId: condominiumId
+          action: 'highestArticleId',
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -238,10 +237,10 @@ class Items extends PodShop {
   }
   
   // Get the highest ID in the table
-  async getHighestorderId(condominiumId) {
+  async getHighestorderId(podShopId) {
     const URL = (this.serverStatus === 1)
-      ? '/api/items'
-      : 'http://localhost:3001/items';
+      ? '/api/articles'
+      : 'http://localhost:3001/articles';
     try {
 
        const response = await fetch(URL, {
@@ -250,23 +249,23 @@ class Items extends PodShop {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: 'highestItemId',
-          condominiumId: condominiumId
+          action: 'highestArticleId',
+          podShopId: podShopId
         })
       });
-      if (!response.ok) throw new Error("Network error (items)");
-      this.arrayItems = await response.json();
+      if (!response.ok) throw new Error("Network error (articles)");
+      this.arrayArticles = await response.json();
     } catch (error) {
-      console.log("Error selecting items:", error);
+      console.log("Error selecting articles:", error);
     }
   }
 
-  // update item row in items table
-  async updateItemsTable(itemId, user, date, userId, heading, description, imageFile) {
+  // update article row in articles table
+  async updateArticlesTable(articleId, user, userId, header, description, image) {
 
     const URL = (this.serverStatus === 1)
-      ? '/api/items'
-      : 'http://localhost:3001/items';
+      ? '/api/articles'
+      : 'http://localhost:3001/articles';
     try {
 
       // POST request
@@ -277,27 +276,26 @@ class Items extends PodShop {
         },
         body: JSON.stringify({
           action: 'update',
-          itemId: itemId,
+          articleId: articleId,
           user: user,
-          date: date,
           userId: userId,
-          heading: heading,
+          header: header,
           description: description,
-          imageFile: imageFile
+          image: image
         })
       });
-      if (!response.ok) throw new Error("Network error (items)");
-      this.arrayItems = await response.json();
+      if (!response.ok) throw new Error("Network error (articles)");
+      this.arrayArticles = await response.json();
     } catch (error) {
-      console.log("Error updating items:", error);
+      console.log("Error updating articles:", error);
     }
   }
 
-  // insert item row in items table
-  async insertItemsTable(condominiumId, user, date, userId, heading, description, imageFile) {
+  // insert article row in articles table
+  async insertArticlesTable(podShopId, user, userId, header, description, image) {
     const URL = (this.serverStatus === 1)
-      ? '/api/items'
-      : 'http://localhost:3001/items';
+      ? '/api/articles'
+      : 'http://localhost:3001/articles';
     try {
       // POST request
       const response = await fetch(URL, {
@@ -307,28 +305,28 @@ class Items extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           date: date,
           userId: userId,
-          heading: heading,
+          header: header,
           description: description,
-          imageFile: imageFile
+          image: image
         })
       });
-      if (!response.ok) throw new Error("Network error (items)");
-      this.arrayItems = await response.json();
+      if (!response.ok) throw new Error("Network error (articles)");
+      this.arrayArticles = await response.json();
     } catch (error) {
-      console.log("Error inserting items:", error);
+      console.log("Error inserting articles:", error);
     }
   }
 
-  // delete item row
-  async deleteItemsTable(itemId, user) {
+  // delete article row
+  async deleteArticlesTable(articleId, user) {
 
     const URL = (this.serverStatus === 1) 
-    ? '/api/items' 
-    : 'http://localhost:3001/items';
+    ? '/api/articles' 
+    : 'http://localhost:3001/articles';
     try {
       // POST request
        const response = await fetch(URL, {
@@ -338,14 +336,14 @@ class Items extends PodShop {
         },
         body: JSON.stringify({
           action: 'delete',
-          itemId: itemId,
+          articleId: articleId,
           user: user
         })
       });
-      if (!response.ok) throw new Error("Network error (items)");
-      this.arrayItems = await response.json();
+      if (!response.ok) throw new Error("Network error (articles)");
+      this.arrayArticles = await response.json();
     } catch (error) {
-      console.log("Error deleting items:", error);
+      console.log("Error deleting articles:", error);
     }
   }
 }

@@ -34,13 +34,7 @@ class Accounts extends PodShop {
 
     // Bank Account <> Condominium Bank Account
     let rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.bankAccount === bankAccountNumber);
-    /*
-    if (rowNumberBankAccount !== -1) {
-
-      //accountId = objBankAccounts.arrayBankAccounts[rowNumberBankAccount].accountId;
-    }
-    */
-
+  
     // Check user bank account
     const rowNumberUserBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === bankAccountNumber);
     if (rowNumberUserBankAccount !== -1) {
@@ -357,7 +351,7 @@ class Accounts extends PodShop {
 
   /*
   // get accounts from accounts table
-  async loadAccountsTable(condominiumId, fixedCost) {
+  async loadAccountsTable(podShopId, fixedCost) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
@@ -372,7 +366,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           fixedCost: fixedCost
         })
       });
@@ -386,7 +380,7 @@ class Accounts extends PodShop {
   */
 
   // get accounts from accounts table
-  async loadAccountsTable(condominiumId) {
+  async loadAccountsTable(podShopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
@@ -401,7 +395,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
 
@@ -413,7 +407,7 @@ class Accounts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestAccountId(condominiumId) {
+  async getHighestAccountId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/accounts';
@@ -426,7 +420,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestAccountId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (accounts)");
@@ -464,7 +458,7 @@ class Accounts extends PodShop {
   }
 
   // insert account row
-  async insertAccountsTable(condominiumId, user, accountName, fixedCost) {
+  async insertAccountsTable(podShopId, user, accountName, fixedCost) {
 
     const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3001/accounts';
     try {
@@ -476,7 +470,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           accountName: accountName,
           fixedCost: fixedCost

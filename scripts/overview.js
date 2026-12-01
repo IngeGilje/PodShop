@@ -26,7 +26,7 @@ async function main() {
 
     // Validate LogIn
     securityLevel = sessionStorage.getItem("securityLevel");
-    if ((objDues.condominiumId === 0) || (objDues.user === null)) {
+    if ((objDues.podShopId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -40,10 +40,10 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.condominiumId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.condominiumId);
+      await objUsers.loadUsersTable(objDues.podShopId, resident, objDues.nineNine);
+      await objAppartments.loadAppartmentsTable(objDues.podShopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objDues.condominiumId);
+      await objAccounts.loadAccountsTable(objDues.podShopId);
 
       // Show filter
       // get current appartment id
@@ -61,10 +61,10 @@ async function main() {
       fromDate = objDues.formatDateToNumber(fromDate);
       let toDate = document.querySelector('.filterToDate').value;
       toDate = objDues.formatDateToNumber(toDate);
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.podShopId);
       //const orderBy = 'date DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.condominiumId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objTransactions.condominiumId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objTransactions.podShopId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       // Show dues
@@ -107,9 +107,9 @@ async function events() {
       let toDate = document.querySelector('.filterToDate').value;
       toDate = formatISODateToNumber(toDate);
 
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.podShopId);
       //const orderBy = 'appartmentId ASC';
-      //await objTransactions.loadTransactionsTable(orderBy, objDues.condominiumId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
+      //await objTransactions.loadTransactionsTable(orderBy, objDues.podShopId, deleted, appartmentId, objDues.nineNine, objDues.nineNine, 0, fromDate, toDate);
 
       // Show dues
       showDues();

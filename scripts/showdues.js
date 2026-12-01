@@ -25,7 +25,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objDues.condominiumId === 0) || (objDues.user === null)) {
+    if ((objDues.podShopId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -39,8 +39,8 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.condominiumId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.condominiumId);
+      await objUsers.loadUsersTable(objDues.podShopId, resident, objDues.nineNine);
+      await objAppartments.loadAppartmentsTable(objDues.podShopId);
 
       // Show filter
       const date = getCurrentDate();
@@ -48,7 +48,7 @@ async function main() {
       const month = String(date).slice(3, 5);
       showFilter(year, month, 0);
 
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.podShopId);
 
       // Show due
       showDues();
@@ -75,7 +75,7 @@ async function events() {
       const month = Number(document.querySelector(".filterMonth").value);
       const appartmentId = Number(document.querySelector(".filterAppartmentId").value);
       showFilter(year, month, appartmentId);
-      await objDues.loadDuesTable(objDues.condominiumId);
+      await objDues.loadDuesTable(objDues.podShopId);
 
       showDues();
     };

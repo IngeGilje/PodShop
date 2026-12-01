@@ -43,7 +43,7 @@ class Budgets extends PodShop {
   }
 
   // get budgets
-  async loadBudgetsTable(condominiumId, year, accountId) {
+  async loadBudgetsTable(podShopId, year, accountId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
@@ -58,7 +58,7 @@ class Budgets extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           year: year,
           accountId: accountId
         })
@@ -71,7 +71,7 @@ class Budgets extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestBudgetId(condominiumId) {
+  async getHighestBudgetId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
       : 'http://localhost:3001/budgets';
@@ -84,7 +84,7 @@ class Budgets extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestBudgetId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (budgets)");
@@ -126,7 +126,7 @@ class Budgets extends PodShop {
   }
 
   // insert budget row in budgets table
-  async insertBudgetsTable(condominiumId, user, accountId, amount, year, text) {
+  async insertBudgetsTable(podShopId, user, accountId, amount, year, text) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/budgets'
@@ -141,7 +141,7 @@ class Budgets extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           accountId: accountId,
           amount: amount,

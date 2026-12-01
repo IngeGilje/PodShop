@@ -1,13 +1,13 @@
 // PodShop
-// maintain item
+// maintence of article
 
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
-const objItems = new Items('items');
+const objArticles = new Articles('articles');
 
-const enableChanges = (objItems.securityLevel > 5);
-const applicationName = "item";
+const enableChanges = (objArticles.securityLevel > 5);
+const applicationName = "article";
 
 // Exit application if no activity for 1 hour
 exitIfNoActivity();
@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objItems.condominiumId === 0) || (objItems.user === null)) {
+    if ((objArticles.condominiumId === 0) || (objArticles.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -30,21 +30,21 @@ async function main() {
     } else {
 
       // Show vertical menu
-      const html = objItems.showMenu(objItems.securityLevel);
+      const html = objArticles.showMenu(objArticles.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objItems.condominiumId, resident, objItems.nineNine);
-      await objItems.loadItemsTable(objItems.condominiumId, objItems.nineNine);
+      await objUsers.loadUsersTable(objArticles.condominiumId, resident, objArticles.nineNine);
+      await objArticles.loadArticlesTable(objArticles.condominiumId, objArticles.nineNine);
 
-      let itemId = 0;
-      if (objItems.arrayItems.length > 0) itemId = objItems.arrayItems[0].itemId;
+      let articleId = 0;
+      if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
 
       // Show filter
-      showFilter(itemId);
+      showFilter(articleId);
 
-      // Show items
-      showItems(itemId);
+      // Show articles
+      podshop(articleId);
 
       // Events
       events();
@@ -55,25 +55,25 @@ async function main() {
   }
 }
 
-// Events for items
+// Events for articles
 async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterItemId')) {
+    if (event.target.classList.contains('filterArticleId')) {
 
-      const itemId = Number(document.querySelector('.filterItemId').value);
-      showItems(itemId);
+      const articleId = Number(document.querySelector('.filterArticleId').value);
+      podshop(articleId);
     };
   });
 
-  // update/insert a items row
+  // update/insert a articles row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('update')) {
 
-      // Update a items row
-      const itemId = document.querySelector('.filterItemId').value;
-      updateItemsRow(itemId);
+      // Update a articles row
+      const articleId = document.querySelector('.filterArticleId').value;
+      updateItemsRow(articleId);
     };
   });
 
@@ -85,19 +85,19 @@ async function events() {
     };
   });
 
-  // OK to delete a items row
+  // OK to delete a articles row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('okButton')) {
 
-       let itemId = Number(document.querySelector('.filterItemId').value);
-      await deleteItemRow(itemId);
+       let articleId = Number(document.querySelector('.filterArticleId').value);
+      await deleteItemRow(articleId);
       //document.querySelector('.showDialog').style.display = "none";
        const dialog = document.querySelector('.dialog');
       dialog.close();
     };
   });
 
-  // Not OK to delete a items row
+  // Not OK to delete a articles row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('cancelButton')) {
 
@@ -107,11 +107,11 @@ async function events() {
     };
   });
 
-  // insert a new items row
+  // insert a new articles row
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('insert')) {
 
-      // Insert new items row
+      // Insert new articles row
       resetValues();
     };
   });
@@ -120,7 +120,7 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('logOut')) {
 
-      let url = (objItems.serverStatus === 1)
+      let url = (objArticles.serverStatus === 1)
         ? 'http://ingegilje.no/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
@@ -130,44 +130,44 @@ async function events() {
 }
 
 // Show filter
-function showFilter(itemId) {
+function showFilter(articleId) {
 
   // Start filter
   let html = startBoxFilter("Varer");
 
-  // Show items
-  html += objItems.showSelectedItemsNew('filterItemId', itemId, '', '', enableChanges);
+  // Show articles
+  html += objArticles.showSelectedArticlesNew('filterArticleId', articleId, '', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
   document.querySelector(".showFilter").innerHTML = html;
 }
 
-// Show items
-function showItems(itemId) {
+// Show articles
+function podshop(articleId) {
 
-  // row number items array
-  const rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
+  // row number articles array
+  const rowNumberArticles = objArticles.arrayArticles.findIndex(articles => articles.articleId === articleId);
 
   let html = startGrid('Varer');
 
-  // items date
-  let itemsdate = objItems.arrayItems[rowNumberItems]?.date ?? 0;
-  itemsdate = formatNumberToISODate(itemsdate);
-  html += inputDate('itemsdate', 'Dato', itemsdate, enableChanges);
+  // articles date
+  let articleDate = objArticles.arrayArticles[rowNumberArticles]?.date ?? 0;
+  articleDate = formatNumberToISODate(articleDate);
+  html += inputDate('articleDate', 'Dato', articleDate, enableChanges);
   html += "<div></div>";
 
   // userId
-  const userId = objItems.arrayItems[rowNumberItems]?.userId ?? 0;
+  const userId = objArticles.arrayArticles[rowNumberArticles]?.userId ?? 0;
   html += objUsers.showSelectedUsersNew('userId', 'Forfatter', userId, 'Velg Forfatter', '', true);
   html += "<div></div>";
 
   // heading
-  const heading = objItems.arrayItems[rowNumberItems]?.heading ?? '';
+  const heading = objArticles.arrayArticles[rowNumberArticles]?.heading ?? '';
   html += inputGridWideText('heading', "Overskrift", heading, 45, 1);
 
   // description
-  const description = objItems.arrayItems[rowNumberItems]?.description ?? '';
+  const description = objArticles.arrayArticles[rowNumberArticles]?.description ?? '';
   html += inputGridWideText('description', "Innhold", description, 250, 10);
 
   html += endGrid();
@@ -187,28 +187,28 @@ function showItems(itemId) {
     html += endButtons();
   }
 
-  document.querySelector('.showItem').innerHTML = html;
+  document.querySelector('.showArticle').innerHTML = html;
 }
 
-// Update a items row
-async function updateItemsRow(itemId) {
+// Update a articles row
+async function updateItemsRow(articleId) {
 
-  if (itemId === '') itemId = -1
-  itemId = Number(itemId);
-  const validItemId = validateIntervalNew('itemId', 'Ugyldig Leilighet', itemId, 0, objItems.nineNine);
+  if (articleId === '') articleId = -1
+  articleId = Number(articleId);
+  const validArticleId = validateIntervalNew('articleId', 'Ugyldig Leilighet', articleId, 0, objArticles.nineNine);
 
   // validate heading
   const heading = document.querySelector('.heading').value.trim();
   const validHeading = validateText('heading', 'Ugyldig Overskrift', heading, 3, 45);
 
   // validate date
-  let date = document.querySelector('.itemsdate').value;
-  date = Number(objItems.formatDateToNumber(date));
+  let date = document.querySelector('.articleDate').value;
+  date = Number(objArticles.formatDateToNumber(date));
   const validDate = validateIntervalNew('date', 'Ugyldig Dato', date, 20200101, 20291231);
 
   // validate userId  
   const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objItems.nineNine);
+  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objArticles.nineNine);
 
   // clean description
   let description = document.querySelector('.description').value.trim();
@@ -219,21 +219,21 @@ async function updateItemsRow(itemId) {
 
     document.querySelector('.showMessage').style.display = "none";
 
-    // Check if the items row exist
-    const rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
-    if (rowNumberItems !== -1) {
+    // Check if the articles row exist
+    const rowNumberArticles = objArticles.arrayArticles.findIndex(articles => articles.articleId === articleId);
+    if (rowNumberArticles !== -1) {
 
-      // update the items row
-      await objItems.updateItemsTable(itemId, objItems.user, date, userId, heading, description, '');
+      // update the articles row
+      await objArticles.updateArticlesTable(articleId, objArticles.user, date, userId, heading, description, '');
     } else {
 
-      // Insert a items row
-      await objItems.insertItemsTable(objItems.condominiumId, objItems.user, date, userId, heading, description, '');
-      await objItems.getHighestItemsId(objItems.condominiumId);
-      itemId = objItems.arrayItems.at(-1)?.itemId ?? 0;
+      // Insert a articles row
+      await objArticles.insertArticlesTable(objArticles.condominiumId, objArticles.user, date, userId, heading, description, '');
+      await objArticles.getHighestItemsId(objArticles.condominiumId);
+      articleId = objArticles.arrayArticles.at(-1)?.articleId ?? 0;
     }
 
-    await objItems.loadItemsTable(objItems.condominiumId, objItems.nineNine);
+    await objArticles.loadArticlesTable(objArticles.condominiumId, objArticles.nineNine);
 
     removeMessage();
 
@@ -242,21 +242,21 @@ async function updateItemsRow(itemId) {
     }
 
     // Show filter
-    showFilter(itemId);
+    showFilter(articleId);
 
-    // Show items
-    showItems(itemId);
+    // Show articles
+    podshop(articleId);
   }
 }
 
-// Reset all values for items
+// Reset all values for articles
 function resetValues() {
 
-  document.querySelector('.filterItemId').value = '';
+  document.querySelector('.filterArticleId').value = '';
 
-  // items date
-  const itemsdate = getCurrentISODate();
-  document.querySelector('.itemsdate').value = itemsdate;
+  // articles date
+  const articleDate = getCurrentISODate();
+  document.querySelector('.articleDate').value = articleDate;
 
   // heading
   document.querySelector('.heading').value = '';
@@ -267,7 +267,7 @@ function resetValues() {
   // userId
   document.querySelector('.userId').value = '';
 
-  document.querySelector('.filterItemId').disabled = true;
+  document.querySelector('.filterArticleId').disabled = true;
 
   // Buttons
   if (enableChanges) {
@@ -276,27 +276,27 @@ function resetValues() {
   }
 }
 
-// Delete a items row
-async function deleteItemRow(itemId) {
+// Delete a articles row
+async function deleteItemRow(articleId) {
 
-  // Check if items row exist
-  rowNumberItems = objItems.arrayItems.findIndex(items => items.itemId === itemId);
-  if (rowNumberItems !== -1) {
+  // Check if articles row exist
+  rowNumberArticles = objArticles.arrayArticles.findIndex(articles => articles.articleId === articleId);
+  if (rowNumberArticles !== -1) {
 
-    // delete items row
-    await objItems.deleteItemsTable(itemId, objItems.user);
-    await objItems.getHighestItemsId(objItems.condominiumId);
+    // delete articles row
+    await objArticles.deleteArticlesTable(articleId, objArticles.user);
+    await objArticles.getHighestItemsId(objArticles.condominiumId);
 
     // Check for empty array
-    itemId = 0;
-    if (objItems.arrayItems.length > 0) itemId = objItems.arrayItems[0].itemId;
+    articleId = 0;
+    if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
   }
 
-  await objItems.loadItemsTable(objItems.condominiumId);
+  await objArticles.loadArticlesTable(objArticles.condominiumId);
 
   // Show filter
-  showFilter(itemId);
+  showFilter(articleId);
 
-  // Show items
-  showItems(itemId);
+  // Show articles
+  podshop(articleId);
 }

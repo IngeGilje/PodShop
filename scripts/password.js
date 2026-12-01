@@ -21,7 +21,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objUsers.condominiumId === 0) || (objUsers.user === null)) {
+    if ((objUsers.podShopId === 0) || (objUsers.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -39,10 +39,10 @@ async function main() {
       // Verify whether the user has permission to change all passwords
       // or only their own password
       (enableChanges)
-        ? await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.nineNine)
-        : await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.userId);
-      await objCondominiums.loadCondominiumsTable(objUsers.condominiumId);
-      await objAppartments.loadAppartmentsTable(objUsers.condominiumId);
+        ? await objUsers.loadUsersTable(objUsers.podShopId, resident, objUsers.nineNine)
+        : await objUsers.loadUsersTable(objUsers.podShopId, resident, objUsers.userId);
+      await objCondominiums.loadCondominiumsTable(objUsers.podShopId);
+      await objAppartments.loadAppartmentsTable(objUsers.podShopId);
 
       // Show filter
       showFilter(objUsers.userId);
@@ -68,7 +68,7 @@ async function events() {
     if (event.target.classList.contains('filterUserId')) {
 
       const userId = Number(document.querySelector('.filterUserId').value);
-      //const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
+      //const podShopId = Number(document.querySelector('.filterpodShopId').value);
 
       showFilter(userId);
       showUser(userId);
@@ -78,11 +78,11 @@ async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterCondominiumId')) {
+    if (event.target.classList.contains('filterpodShopId')) {
 
       const resident = "A";
-      //const condominiumId = Number(document.querySelector('.filterCondominiumId').value);
-      await objUsers.loadUsersTable(objUsers.condominiumId, resident, objUsers.nineNine);
+      //const podShopId = Number(document.querySelector('.filterpodShopId').value);
+      await objUsers.loadUsersTable(objUsers.podShopId, resident, objUsers.nineNine);
 
       const userId = Number(document.querySelector('.filterUserId').value);
 
@@ -200,7 +200,7 @@ async function updateUserRow(userId) {
 
       // update a accounts row
       await objAccounts.updateAccountsTable(objAccount.user, accountId, fixedCost, name);
-      await objAccounts.loadAccountsTable(objAccount.condominiumId);
+      await objAccounts.loadAccountsTable(objAccount.podShopId);
 
       // Show filter
       showFilter(accountId);

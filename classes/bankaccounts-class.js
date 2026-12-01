@@ -278,8 +278,8 @@ class BankAccounts extends PodShop {
   }
 
   // Show bank accounts with alternative select options
-  //async loadBankAccountsTable(condominiumId, bankAccountId) {
-   async loadBankAccountsTable(condominiumId) {
+  //async loadBankAccountsTable(podShopId, bankAccountId) {
+   async loadBankAccountsTable(podShopId) {
 
     const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3001/bankaccounts';
     try {
@@ -291,7 +291,7 @@ class BankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -302,7 +302,7 @@ class BankAccounts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestBankAccountId(condominiumId) {
+  async getHighestBankAccountId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/bankaccounts'
       : 'http://localhost:3001/bankaccounts';
@@ -315,7 +315,7 @@ class BankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestBankAccountId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -358,7 +358,7 @@ class BankAccounts extends PodShop {
   }
 
   // insert bank accounts row
-  async insertBankAccountsTable(condominiumId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
+  async insertBankAccountsTable(podShopId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
 
     const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3001/bankaccounts';
     try {
@@ -370,7 +370,7 @@ class BankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           bankAccount: bankAccount,
           name: name,

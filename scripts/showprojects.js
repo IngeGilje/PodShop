@@ -33,7 +33,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objProjects.condominiumId === 0) || (objProjects.user === null)) {
+    if ((objProjects.podShopId === 0) || (objProjects.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -47,13 +47,13 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objProjects.condominiumId, resident, objProjects.nineNine);
+      await objUsers.loadUsersTable(objProjects.podShopId, resident, objProjects.nineNine);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objProjects.condominiumId);
-      await objProjects.loadProjectsTable(objProjects.condominiumId);
+      await objAppartments.loadAppartmentsTable(objProjects.podShopId);
+      await objProjects.loadProjectsTable(objProjects.podShopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objProjects.condominiumId);
-      await objProjects.loadProjectsTable(objProjects.condominiumId);
+      await objAccounts.loadAccountsTable(objProjects.podShopId);
+      await objProjects.loadProjectsTable(objProjects.podShopId);
 
       // Show filter
       const projectId = (objProjects.arrayProjects.length === 0)
@@ -66,12 +66,12 @@ async function main() {
 
       // Show project
       // Get row number for condominium
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === objProjects.condominiumId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objProjects.podShopId);
       if (rowNumberCondominium !== -1) {
 
         //const orderBy = 'date DESC';
-        //await objTransactions.loadTransactionsTable(orderBy, objProjects.condominiumId, 'N', objProjects.nineNine, objProjects.nineNine, objProjects.nineNine, 0, 2019010, 20991231);
-        await objTransactions.loadTransactionsTable(objProjects.condominiumId);
+        //await objTransactions.loadTransactionsTable(orderBy, objProjects.podShopId, 'N', objProjects.nineNine, objProjects.nineNine, objProjects.nineNine, 0, 2019010, 20991231);
+        await objTransactions.loadTransactionsTable(objProjects.podShopId);
         objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
         // show bank account transactions this project

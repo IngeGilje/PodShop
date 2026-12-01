@@ -92,7 +92,7 @@ class Users extends PodShop {
   }
 
   // get users
-  async loadUsersTable(condominiumId, resident, userId) {
+  async loadUsersTable(podShopId, resident, userId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -107,7 +107,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           userId: userId
         })
       });
@@ -119,7 +119,7 @@ class Users extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestUserId(condominiumId) {
+  async getHighestUserId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/users';
@@ -132,7 +132,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestUserId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -169,7 +169,7 @@ class Users extends PodShop {
   }
 
   // update user row in users table
-  async updateUsersTable(condominiumId, resident, user, email, userId, appartmentId, firstName, lastName, phone) {
+  async updateUsersTable(podShopId, resident, user, email, userId, appartmentId, firstName, lastName, phone) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -185,7 +185,7 @@ class Users extends PodShop {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           email: email,
           userId: userId,
           appartmentId: appartmentId,
@@ -232,12 +232,12 @@ class Users extends PodShop {
   }
 
   // insert user row in users table
-  async insertUsersTable(resident, condominiumId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(resident, podShopId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
 
     const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3001/users';
     try {
 
-      //const response = await fetch(`${URL}:3000/users?action=insert&condominiumId=${condominiumId}&user=${user}&email=${email}&appartmentId=${appartmentId}&firstName=${firstName}&lastName=${lastName}&phone=${phone}&securityLevel=${securityLevel}&password=${password}&resident=${resident}`);
+      //const response = await fetch(`${URL}:3000/users?action=insert&podShopId=${podShopId}&user=${user}&email=${email}&appartmentId=${appartmentId}&firstName=${firstName}&lastName=${lastName}&phone=${phone}&securityLevel=${securityLevel}&password=${password}&resident=${resident}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -245,7 +245,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           email: email,
           appartmentId: appartmentId,

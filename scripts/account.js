@@ -30,7 +30,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAccounts.condominiumId === 0) || (objAccounts.user === null)) {
+    if ((objAccounts.podShopId === 0) || (objAccounts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -44,16 +44,16 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objAccounts.condominiumId, resident, objAccounts.nineNine);
+      await objUsers.loadUsersTable(objAccounts.podShopId, resident, objAccounts.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+      await objAccounts.loadAccountsTable(objAccounts.podShopId);
 
       let accountId = 0;
       if (paramAccountId === 0) {
 
-        await objAccounts.getHighestAccountId(objAccounts.condominiumId);
+        await objAccounts.getHighestAccountId(objAccounts.podShopId);
         accountId = objAccounts.arrayAccounts.at(-1)?.accountId ?? 0;
-        await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+        await objAccounts.loadAccountsTable(objAccounts.podShopId);
       } else {
 
         accountId = paramAccountId;
@@ -81,7 +81,7 @@ async function events() {
   document.addEventListener('change', async (event) => {
     if (event.target.classList.contains('filterFixedCost')) {
 
-      await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+      await objAccounts.loadAccountsTable(objAccounts.podShopId);
 
       // Show account
       showAccount(accountId);
@@ -236,7 +236,7 @@ async function deleteAccountsRow(accountId) {
 
     // delete account row
     await objAccounts.deleteAccountsTable(accountId, objAccounts.user);
-    await objAccounts.getHighestAccountId(objAccounts.condominiumId);
+    await objAccounts.getHighestAccountId(objAccounts.podShopId);
 
     // Check for empty array
     accountId = 0;
@@ -244,7 +244,7 @@ async function deleteAccountsRow(accountId) {
   }
 
   //const fixedCost = 'A';
-  await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+  await objAccounts.loadAccountsTable(objAccounts.podShopId);
 
   // Show filter
   showFilter(accountId);
@@ -283,13 +283,13 @@ async function updateAccountsRow(accountId) {
     } else {
 
       // Insert a accounts row
-      await objAccounts.insertAccountsTable(objAccounts.condominiumId, objAccounts.user, name, fixedCost);
-      await objAccounts.getHighestAccountId(objAccounts.condominiumId);
+      await objAccounts.insertAccountsTable(objAccounts.podShopId, objAccounts.user, name, fixedCost);
+      await objAccounts.getHighestAccountId(objAccounts.podShopId);
       accountId = objAccounts.arrayAccounts.at(-1)?.accountId ?? 0;
     }
 
     //const fixedCost = 'A';
-    await objAccounts.loadAccountsTable(objAccounts.condominiumId);
+    await objAccounts.loadAccountsTable(objAccounts.podShopId);
 
     removeMessage();
 

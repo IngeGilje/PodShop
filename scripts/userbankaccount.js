@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objUserBankAccounts.condominiumId === 0) || (objUserBankAccounts.user === null)) {
+    if ((objUserBankAccounts.podShopId === 0) || (objUserBankAccounts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -34,10 +34,10 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objUserBankAccounts.condominiumId, resident, objUserBankAccounts.nineNine);
+      await objUsers.loadUsersTable(objUserBankAccounts.podShopId, resident, objUserBankAccounts.nineNine);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objUserBankAccounts.condominiumId);
-      await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.condominiumId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
+      await objAccounts.loadAccountsTable(objUserBankAccounts.podShopId);
+      await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.podShopId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
 
       // Show filter
       const userBankAccountId = objUserBankAccounts.arrayUserBankAccounts[0]?.userBankAccountId ?? 0;
@@ -199,7 +199,7 @@ async function deleteUserBankAccountRow(userBankAccountId) {
     await objUserBankAccounts.deleteUserBankAccountsTable(userBankAccountId, objUserBankAccounts.user);
   }
 
-  await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.condominiumId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
+  await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.podShopId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
 }
 */
 
@@ -212,14 +212,14 @@ async function deleteUserBankAccountsRow(userBankAccountId) {
 
     // delete userBankAccounts row
     await objUserBankAccounts.deleteUserBankAccountsTable(userBankAccountId, objUserBankAccounts.user);
-    await objUserBankAccounts.getHighestUserBankAccountId(objUserBankAccounts.condominiumId);
+    await objUserBankAccounts.getHighestUserBankAccountId(objUserBankAccounts.podShopId);
 
     // Check for empty array
     userBankAccountId = 0;
     if (objUserBankAccounts.arrayUserBankAccounts.length > 0) userBankAccountId = objUserBankAccounts.arrayUserBankAccounts[0].userBankAccountId;
   }
 
-  await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.condominiumId);
+  await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.podShopId);
 
   // Show filter
   showFilter(userBankAccountId);
@@ -258,16 +258,16 @@ async function updateUserBankAccountsRow(userBankAccountId) {
     if (rowNumberUserBankAccount !== -1) {
 
       // update the userbankaccounts row
-      await objUserBankAccounts.updateUserBankAccountsTable(userBankAccountId, objUserBankAccounts.condominiumId, objUserBankAccounts.user, userId, accountId, bankAccount);
+      await objUserBankAccounts.updateUserBankAccountsTable(userBankAccountId, objUserBankAccounts.podShopId, objUserBankAccounts.user, userId, accountId, bankAccount);
     } else {
 
       // Insert the userbankaccounts row 
-      await objUserBankAccounts.insertUserBankAccountsTable(objUserBankAccounts.condominiumId, objUserBankAccounts.user, userId, accountId, bankAccount);
-      await objUserBankAccounts.getHighestUserBankAccountId(objUserBankAccounts.condominiumId);
+      await objUserBankAccounts.insertUserBankAccountsTable(objUserBankAccounts.podShopId, objUserBankAccounts.user, userId, accountId, bankAccount);
+      await objUserBankAccounts.getHighestUserBankAccountId(objUserBankAccounts.podShopId);
       userBankAccountId = objUserBankAccounts.arrayUserBankAccounts[objUserBankAccounts.arrayUserBankAccounts.length - 1].userBankAccountId;
     }
 
-    await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.condominiumId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
+    await objUserBankAccounts.loadUserBankAccountsTable(objUserBankAccounts.podShopId, objUserBankAccounts.nineNine, objUserBankAccounts.nineNine);
 
     removeMessage();
 

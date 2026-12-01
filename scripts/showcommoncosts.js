@@ -31,7 +31,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objCommonCosts.condominiumId === 0) || (objCommonCosts.user === null)) {
+    if ((objCommonCosts.podShopId === 0) || (objCommonCosts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -45,20 +45,20 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       const resident = 'Y';
-      await objUsers.loadUsersTable(objCommonCosts.condominiumId, resident, objCommonCosts.nineNine);
+      await objUsers.loadUsersTable(objCommonCosts.podShopId, resident, objCommonCosts.nineNine);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objCommonCosts.condominiumId);
-      await objCommonCosts.loadCommonCostsTable(objCommonCosts.condominiumId);
-      await objBudgets.loadBudgetsTable(objCommonCosts.condominiumId, objCommonCosts.nineNine, objCommonCosts.nineNine);
-      //await objBankAccounts.loadBankAccountsTable(objCommonCosts.condominiumId);
+      await objAppartments.loadAppartmentsTable(objCommonCosts.podShopId);
+      await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
+      await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, objCommonCosts.nineNine, objCommonCosts.nineNine);
+      //await objBankAccounts.loadBankAccountsTable(objCommonCosts.podShopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objCommonCosts.condominiumId);
+      await objAccounts.loadAccountsTable(objCommonCosts.podShopId);
 
       // Show filter
       const year = today.getFullYear();
       showFilter(year);
 
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.condominiumId === objCommonCosts.condominiumId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objCommonCosts.podShopId);
       if (rowNumberCondominium !== -1) {
 
         // Show common costs

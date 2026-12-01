@@ -10,8 +10,19 @@
 
 <body class="shop-page">
   <header>
-    <div class="top"><span class="brand">PodShop.</span><span class="cart">Shopping bag (<span
-          id="cartCount">0</span>)</span></div>
+    <div class="top">
+      <span class="brand">
+        PodShop.
+      </span>
+      <span 
+        class="cart">Shopping bag (
+        <span
+          id="cartCount">
+          0
+        </span>
+        )
+      </span>
+    </div>
   </header>
   <main>
     <article class="product">
@@ -68,7 +79,7 @@
     $('add').addEventListener('click', () => {
       cartCount += quantity;
       $('cartCount').textContent = cartCount;
-      $('status').textContent = `${quantity} item(s) added to your shopping bag.`;
+      $('status').textContent = `${quantity} article(s) added to your shopping bag.`;
     });
     $('year').textContent = new Date().getFullYear();
     updateQuantity();

@@ -57,7 +57,7 @@ class CommonCosts extends PodShop {
   */
 
   // get commoncosts
-  async loadCommonCostsTable(condominiumId) {
+  async loadCommonCostsTable(podShopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
@@ -65,7 +65,7 @@ class CommonCosts extends PodShop {
     try {
 
       // POST request
-      //const response = await fetch(`${URL}:3000/commoncosts?action=select&condominiumId=${condominiumId}`);
+      //const response = await fetch(`${URL}:3000/commoncosts?action=select&podShopId=${podShopId}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -73,7 +73,7 @@ class CommonCosts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       if (!response.ok) throw new Error("Network error (commoncosts)");
@@ -84,7 +84,7 @@ class CommonCosts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestCommonCostId(condominiumId) {
+  async getHighestCommonCostId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
       : 'http://localhost:3001/commoncosts';
@@ -98,7 +98,7 @@ class CommonCosts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestCommonCostId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
       */
@@ -109,7 +109,7 @@ class CommonCosts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestCommonCostId',
-          condominiumId: condominiumId
+          podShopId: podShopId
         })
       });
 
@@ -151,7 +151,7 @@ class CommonCosts extends PodShop {
   }
 
   // insert commoncosts row
-  async insertCommonCostsTable(condominiumId, user, year, commonCostSquareMeter, fixedCostCondo) {
+  async insertCommonCostsTable(podShopId, user, year, commonCostSquareMeter, fixedCostCondo) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/commoncosts'
@@ -165,7 +165,7 @@ class CommonCosts extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          condominiumId: condominiumId,
+          podShopId: podShopId,
           user: user,
           year: year,
           commonCostSquareMeter: commonCostSquareMeter,
