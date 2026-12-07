@@ -180,23 +180,6 @@ async function events() {
     };
   });
 
-  /*
-  // Show bank voucher
-  document.addEventListener('click', async (event) => {
-    //if ([...event.target.classList].some(cls => cls.startsWith('voucher'))) {
-    if (event.target.classList.contains("voucher")) {
-
-       let URL = (objTransactions.serverStatus === 1)
-        ? 'http://ingegilje.no/'
-        : 'http://localhost:8080/';
-      const appartmentId = Number(document.querySelector('.appartmentId').value);
-      const accountId = Number(document.querySelector('.accountId').value);
-      URL = `${URL}voucher.html?transactionId=${transactionId}&appartmentId=${appartmentId}&accountId=${accountId}`;
-      window.location.href = URL;
-    };
-  });
-  */
-
   // Edit transaction
   document.addEventListener('click', async (event) => {
     if ([...event.target.classList].some(cls => cls.startsWith('edit'))) {
@@ -205,7 +188,7 @@ async function events() {
 
       // Find the first matching class
       let className = arrayPrefixes
-        .map(prefix => objTransactions.getClassByPrefix(event.target, prefix))
+        .map(prefix => getClassByPrefix(event.target, prefix))
         .find(Boolean); // find the first non-null/undefined one
 
       // Extract the number in the class name

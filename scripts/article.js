@@ -1,5 +1,5 @@
 // PodShop
-// maintence of article
+// Maintenance of article
 
 // Activate classes
 const today = new Date();
@@ -73,7 +73,7 @@ async function events() {
 
       // Update a articles row
       const articleId = document.querySelector('.filterArticleId').value;
-      updateItemsRow(articleId);
+      updateArticlesRow(articleId);
     };
   });
 
@@ -136,7 +136,8 @@ function showFilter(articleId) {
   let html = startBoxFilter("Artikler");
 
   // Show articles
-  html += objArticles.showSelectedArticlesNew('filterArticleId', articleId, '', '', enableChanges);
+  const className = "filterArticleId";
+  html += objArticles.showSelectedArticlesNew(className, '', articleId, 'Velg Artikkel', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
@@ -196,15 +197,19 @@ function podshop(articleId) {
 }
 
 // Update a articles row
-async function updateItemsRow(articleId) {
+async function updateArticlesRow(articleId) {
 
   if (articleId === '') articleId = -1
   articleId = Number(articleId);
   const validArticleId = validateIntervalNew('articleId', 'Ugyldig artikkel', articleId, 0, objArticles.nineNine);
 
-   // validate userId  
+  // validate userId  
   const userId = Number(document.querySelector('.userId').value);
   const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objArticles.nineNine);
+
+  // validate price
+  const price = formatNorAmountToNumber(document.querySelector('.price').value);
+  const validPrice = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 0, objArticles.nineNine);
 
   // validate image
   let image = document.querySelector('.image').value;
@@ -214,11 +219,11 @@ async function updateItemsRow(articleId) {
   let description = document.querySelector('.description').value.trim();
   const validContent = validateText('description', 'Ugyldig innhold', description, 3, 512);
 
-   // validate header
+  // validate header
   const header = document.querySelector('.header').value.trim();
   const validHeader = validateText('header', 'Ugyldig Overskrift', header, 3, 45);
 
-  if (validHeader && validUserId && validContent && validImage) {
+  if (validHeader && validUserId && validContent && validImage && validPrice) {
 
     document.querySelector('.showMessage').style.display = "none";
 
@@ -227,12 +232,12 @@ async function updateItemsRow(articleId) {
     if (rowNumberArticles !== -1) {
 
       // update the articles row
-      await objArticles.updateArticlesTable(articleId, objArticles.user, userId, header, description, image);
+      await objArticles.updateArticlesTable(articleId, objArticles.user, userId, header, description, image, price);
     } else {
 
       // Insert a articles row
-      await objArticles.insertArticlesTable(objArticles.podShopId, objArticles.user, userId, header, description, '');
-      await objArticles.getHighestItemsId(objArticles.podShopId);
+      await objArticles.insertArticlesTable(objArticles.podShopId, objArticles.user, userId, header, description, image, price);
+      await objArticles.getHighestArticleId(objArticles.podShopId);
       articleId = objArticles.arrayArticles.at(-1)?.articleId ?? 0;
     }
 
@@ -255,16 +260,23 @@ async function updateItemsRow(articleId) {
 // Reset all values for articles
 function resetValues() {
 
+  // Filter
   document.querySelector('.filterArticleId').value = '';
+
+  // userId
+  document.querySelector('.userId').value = '';
+
+  // image
+  document.querySelector('.image').value = '';
+
+  // price
+  document.querySelector('.price').value = '';
 
   // header
   document.querySelector('.header').value = '';
 
   //  description
   document.querySelector('.description').value = '';
-
-  // userId
-  document.querySelector('.userId').value = '';
 
   document.querySelector('.filterArticleId').disabled = true;
 

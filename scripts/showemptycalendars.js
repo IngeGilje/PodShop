@@ -1,4 +1,4 @@
-// maintenance of empty calendar
+// Maintenance of empty calendar
 
 // Activate classes
 const today = new Date();
@@ -90,7 +90,7 @@ async function events() {
 
       // Find the first matching class
       let className = arrayPrefixes
-        .map(prefix => objEmptyCalendars.getClassByPrefix(event.target, prefix))
+        .map(prefix => getClassByPrefix(event.target, prefix))
         .find(Boolean); // find the first non-null/undefined one
 
       // Extract the number in the class name

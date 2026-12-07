@@ -41,25 +41,26 @@ class PodShop {
   // array of horizontal articles menu
   arrayMenuItems = [
     {
-      applicationName: 'podshop.html',
-      className: "podshop",
-      text: "Vis Artikler",
+      applicationName: 'shop.html',
+      className: "shop",
+      text: "Podshop",
       securityLevel: 1
     },
     {
       applicationName: 'article.html',
       className: "article",
-      text: "Rediger Vare",
+      text: "Rediger Artikkel",
       securityLevel: 6
     },
     {
-      applicationName: 'podshop.html',
-      className: "articles",
+      applicationName: 'shop.html',
+      className: "shop",
       text: "Menyvalg",
       securityLevel: 1
     },
   ];
 
+  /*
   // array of horizontal empty calendar menu
   arrayMenuEmptyCalendar = [
     {
@@ -81,36 +82,20 @@ class PodShop {
       securityLevel: 1
     },
   ];
+  */
 
-  // menu array for condominium
-  arrayMenuCondominium = [
+
+  // menu array for podShop
+  arrayMenuPodShop = [
     {
-      applicationName: 'condominium.html',
-      className: "condominium",
-      text: "Rediger Sameie",
+      applicationName: 'podshop.html',
+      className: "podshop",
+      text: "Rediger podShop",
       securityLevel: 6
     },
     {
-      applicationName: 'bankaccount.html',
-      className: "bankaccount",
-      text: "Rediger Bankkonto",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'showaccounts.html',
-      className: "showaccounts",
-      text: "Vis Konti",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'account.html',
-      className: "account",
-      text: "Rediger Konto",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'condominium.html',
-      className: "condominium",
+      applicationName: 'podshop.html',
+      className: "podshop",
       text: "Menyvalg",
       securityLevel: 1
     },
@@ -125,24 +110,6 @@ class PodShop {
       securityLevel: 6
     },
     {
-      applicationName: 'password.html',
-      className: "password",
-      text: "Rediger Passord",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'appartment.html',
-      className: "appartment",
-      text: "Rediger Leilighet",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'userbankaccount.html',
-      className: "userbankaccount",
-      text: "Rediger Bankkonto",
-      securityLevel: 6
-    },
-    {
       applicationName: 'user.html',
       className: "user",
       text: "Menyvalg",
@@ -150,6 +117,7 @@ class PodShop {
     },
   ];
 
+  /*
   // menu array for accounting
   arrayMenuAccounting = [
     {
@@ -189,7 +157,9 @@ class PodShop {
       securityLevel: 1
     },
   ];
+  */
 
+  /*
   // menu array for due
   arrayMenuDue = [
     {
@@ -235,7 +205,9 @@ class PodShop {
       securityLevel: 1
     },
   ];
+  */
 
+  /*
   // menu array for projects
   arrayMenuProject = [
     {
@@ -257,7 +229,9 @@ class PodShop {
       securityLevel: 1
     },
   ];
+  */
 
+  /*
   // menu array for budget
   arrayMenuBudget = [
     {
@@ -279,6 +253,7 @@ class PodShop {
       securityLevel: 1
     },
   ];
+  */
 
   // menu array for Log out
   arrayLogIn = [
@@ -343,36 +318,6 @@ class PodShop {
       >
     </td>`;
   }
-
-  /*
-  // Show label
-  showLabel(className, labelText) {
-    return `
-        <label
-          class="label-${className} one-line">
-          ${labelText}
-        </label>
-      `;
-  }
-  */
-
-  /*
-  // Show button
-  showTableButton(className, text) {
-
-    let html = `
-    <td class="one-line center"
-    >
-      <button 
-        class="${className} center button"
-      >
-        ${text}
-      </button>
-    </td>`;
-
-    return html;
-  }
-  */
 
   // Select months
   showSelectedMonths(className, style, selectedMonth, enableChanges) {
@@ -528,35 +473,6 @@ class PodShop {
 
     inputElement.style.backgroundImage = `url('icons/${iconName}')`;
   }
-
-  getClassByPrefix(element, prefix) {
-    return [...element.classList].find(cls => cls.startsWith(prefix));
-  }
-
-  /*
-  // Show table header including menu (<tr></tr>)
-  showTableHeader(...texts) {
-
-    let html = `
-    <!-- start showTableHeader -->
-      <tr>
-    `;
-
-    texts.forEach((text) => {
-
-      html += `
-      <td>
-       ${text}
-      </td>`;
-    });
-
-    html += `
-      </tr>
-    <!-- end showTableHeader -->
-    `;
-    return html;
-  }
-  */
 
   // Validate phone number 
   validatePhone(className, phone) {
@@ -807,8 +723,8 @@ class PodShop {
 
     html += this.showVerticalMenu('articles', this.arrayMenuItems, "Artikler", securityLevel);
     //html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
-    //html += this.showVerticalMenu('condominium', this.arrayMenuCondominium, "Sameie", securityLevel);
-    //html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
+    html += this.showVerticalMenu('podShop', this.arrayMenuPodShop, "podShop", securityLevel);
+    html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
     //html += this.showVerticalMenu('transaction', this.arrayMenuAccounting, "Transaksjoner", securityLevel);
     //html += this.showVerticalMenu('due', this.arrayMenuDue, "Forfall", securityLevel);
     //html += this.showVerticalMenu('project', this.arrayMenuProject, "Prosjekt", securityLevel);
@@ -870,6 +786,10 @@ class PodShop {
     return html;
   }
 
+}
+
+function getClassByPrefix(element, prefix) {
+  return [...element.classList].find(cls => cls.startsWith(prefix));
 }
 
 // show text
@@ -974,19 +894,6 @@ function startButtons() {
     class="actions"
   >
   <!-- end startButtons -->
-  `;
-}
-
-// primary Button
-function primaryButton(text) {
-
-  return `
-  <button
-    class="primary"
-    type="submit"
-  >
-    ${text}
-  </button>
   `;
 }
 
@@ -1312,17 +1219,6 @@ function formatNumberToNorAmount(amount) {
   return formatStringToNorAmount(amount);
 }
 
-/*
-// Format number (1234567) to norwegian amount (1 2345,67)
-function formatNumberToNorAmount(amount) {
- 
-  amount = this.removeComma(String(amount));
-  amount = String(Number(amount) / 100);
-  amount = Number(amount).toFixed(2);
-  return formatNumberToNorAmount(amount);
-}
-*/
-
 // Format norwegian kroner (12 345,67) to number (1234567)
 function formatNorAmountToNumber(amount) {
 
@@ -1536,40 +1432,44 @@ function inputGridWideText(className, label, text, maxLength, rows) {
   `;
 }
 
-function startGrid(text) {
-
-  return `
-    <!-- start startGrid -->
-    <section 
-      class="card"
+/*
+html += `
+    <p>
+      ${description}
+    </p>
+    <div 
+      class="price"
+      id="price"
     >
-      <h1 
-        class="card-title"
+      Pris: 
+      <strong>
+        ${price}
+      </strong>
+    </div>
+    <div 
+      class="quantity"
+    >
+    <span
+    >
+      Antall: 
+    </span>
+
+    <span>
+
+      <input
+        type="number"
+        class="${classNameQuantity}"
+        value="${quantity}"
+        readonly
       >
-        ${text}
-      </h1>
-      <form>
-        <div 
-          class="grid grid-form"
-        >
-        <!-- end startGrid -->
-  `;
+    </span>
+  </div>
+`;
 }
-
-function endGrid() {
-
-  return `
-        <!-- start endGrid -->
-        </div>
-      </form>
-    </section>
-    <!-- end endGrid -->
-  `;
-}
+*/
 
 
 // Table
-
 function tableHeader(...texts) {
 
   let html = `
@@ -1693,10 +1593,10 @@ function inputDateNew(className, label, value, enableChanges) {
         class="${className}"
         id="${className}" 
         value="${value}"
-        ${(enableChanges) 
-          ? '' 
-          : 'readonly'
-        }
+        ${(enableChanges)
+      ? ''
+      : 'readonly'
+    }
       >
     </div>
     <!-- end inputDateNew -->
@@ -1761,6 +1661,34 @@ function inputText(className, label, value, maxlenght, enableChanges) {
       >
     </div>
     <!-- end inputText --> 
+    `;
+
+  return html;
+}
+
+// input number for grid and table
+function inputNumber(className, label, value, maxlenght, enableChanges) {
+
+  html = `
+    <!-- start inputNumber --> 
+    <div
+     class="field"
+    >
+      <label
+        for="${className}"
+      >
+        ${label}
+      </label>
+      <input 
+        type="number"
+        maxlength="${maxlenght}"
+        class="${className}"
+        id="${className}"
+        value="${value}"
+        ${(enableChanges) ? '' : 'readonly'}
+      >
+    </div>
+    <!-- end inputNumber --> 
     `;
 
   return html;
@@ -1905,38 +1833,38 @@ function validateValuesNew(className, errorMessage, selectedValue, ...values) {
 /*
 // validate the iso date format yyyy-mm-dd
 function validateISODate(className, date, errorMessage) {
-
+ 
   let isValid = true;
-
+ 
   // Check for isValid date String
   if (date === '' || typeof date === 'undefined') isValid = false;
   if (isValid) {
-
+ 
     // Regular expression for valuating the yyyy-mm-dd format
     const regex = /^(\d{4})\-(\d{2})\-(\d{2})$/
     const match = date.match(regex);
     if (!match) isValid = false;
-
+ 
     if (isValid) {
-
+ 
       // Extract day, month, and year
       const [year, month, day] = date.split('-');
-
+ 
       // Check if month is between 1 and 12
       if (day < 1 || day > 31) isValid = false;
       if (month < 1 || month > 12) isValid = false;
       if (year < 1900 || year > 2099) isValid = false;
     }
   }
-
+ 
   const inputElement = document.querySelector(`.${className}`);
   if (inputElement) {
-
+ 
     (isValid)
       ? inputElement.style.backgroundColor = "white"
       : inputElement.style.backgroundColor = " #ffe5e5";
   }
-
+ 
   if (!isValid && errorMessage.length > 0) showMessage(errorMessage);
   return isValid;
 }
@@ -2061,7 +1989,7 @@ function endLineFilter() {
 /*
 // Show message
 function showMessage(message) {
-
+ 
   let html = `
     <!-- start showMessage -->
     <br>
@@ -2072,7 +2000,7 @@ function showMessage(message) {
     </h1>
     <!-- end showMessage -->
   `;
-
+ 
   return html;
 }
 */
@@ -2139,4 +2067,175 @@ function inputDialog(className, text) {
 
   const dialog = document.querySelector(`.${className}`);
   dialog.showModal();
- }
+}
+
+
+function startGrid(text) {
+
+  return `
+    <!-- start startGrid -->
+    <section 
+      class="card"
+    >
+      <h1 
+        class="card-title"
+      >
+        ${text}
+      </h1>
+      <form>
+        <div 
+          class="grid grid-form"
+        >
+    <!-- end startGrid -->
+  `;
+}
+
+// start grid description
+function startGridArticles() {
+
+  html = `
+  <!-- start startGridArticles -->
+    <div 
+      class="field"
+    >
+      <article 
+        class="product"
+      >
+  <!-- end startGridArticles -->
+    `;
+  return html;
+}
+
+// show header
+function showHeader(header) {
+
+  html = `
+    <!-- start showHeader -->
+        <h2>
+          ${header}
+        </h2>
+    <!-- end showHeader -->
+  `;
+  return html;
+}
+
+// show image
+function showImage(image) {
+
+  html = `
+    <!-- start showImage -->
+        <div 
+          class="photo"
+        >
+          <img
+            src="http://localhost:8080/images/${image}" 
+            alt="Ukjent bilde" 
+            width="250"
+            onerror="this.hidden=true;this.parentElement.textContent='Bilde er ikke tilgjengelig';"
+          >
+        </div>
+    <!-- end showImage -->
+  `;
+  return html;
+}
+
+// show description
+function showDescription(description) {
+
+  html = `
+    <!-- start showDescription -->
+        <h4>
+          ${description}
+        </h4>
+    <!-- end showDescription -->
+  `;
+  return html;
+}
+
+// show price
+function showPrice(className, price) {
+
+  html = `
+    <!-- start showPrice -->
+        <strong>
+          NOK Pris: 
+          <output
+            class=${className}
+          >
+            ${price}
+          </output>
+        </strong>
+    <!-- end showPrice -->
+  `;
+  return html;
+}
+
+// input quantity
+function inputQuantity(className) {
+
+  html = `
+    <!-- start inputQuantity -->
+    <div>
+    <span 
+      class="brand"
+    >
+    <label 
+      for="${className}"
+    >
+      Antall:
+    </label>
+
+      <input
+          class="${className} number"
+          value="0"
+          type="number"
+          id="${className}"
+          min="0"
+          max="25"
+      >
+    </span>
+    </div>
+    <!-- end inputQuantity -->
+  `;
+  return html;
+}
+
+// show sum
+function showSum(className, sum) {
+
+  html = `
+    <!-- start showSum -->
+        <strong>
+          NOK Sum Vare: 
+          <output
+            class=${className}
+          >
+            ${sum}
+          </output>
+        </strong>
+    <!-- end showSum -->
+  `;
+  return html;
+}
+
+function endGridArticles() {
+
+  html = `
+    <!-- start endGridArticles -->
+          </article>
+        </div>
+    <!-- end endGridArticles -->
+  `;
+  return html;
+}
+
+function endGrid() {
+
+  return `
+    <!-- start endGrid -->
+        </div>
+      </form>
+    </section>
+    <!-- end endGrid -->
+  `;
+}

@@ -113,45 +113,6 @@ async function events() {
     };
   });
 
-  /*
-  // update a commoncosts row
-  document.addEventListener('change', async (event) => {
-
-    const arrayPrefixes = ['commonCostSquareMeter', 'fixedCostAppartment'];
-
-    if ([...event.target.classList].some(cls => cls.startsWith(arrayPrefixes[0]))
-      || [...event.target.classList].some(cls => cls.startsWith(arrayPrefixes[1]))) {
-
-      // Find the first matching class
-      const className = arrayPrefixes
-        .map(prefix => objCommonCosts.getClassByPrefix(event.target, prefix))
-        .find(Boolean); // find the first non-null/undefined one
-
-      // Extract commonCostId in the class name
-      let commonCostId = 0;
-      let prefix = "";
-      if (className) {
-        prefix = arrayPrefixes.find(p => className.startsWith(p));
-        commonCostId = Number(className.slice(prefix.length));
-      }
-
-      // Update a commoncosts row
-      await updateCommonCostsRow(commonCostId);
-    };
-  });
-  */
-
-  /*
-  // Delete commoncosts row
-  document.addEventListener('click', async (event) => {
-    if (event.target.classList.contains('delete')) {
-
-      const year = Number(document.querySelector('.filterYear').value);
-      await deleteCommonCostsRow(year);
-    };
-  });
-  */
-
   // Show delete dialog
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('delete')) {

@@ -886,10 +886,10 @@ async function main() {
       }
     });
 
-    // Requests for condominiums table
+    // Requests for podshops table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/condominiums";
-    if (serverStatus === 2) routePath = "/condominiums";
+    if (serverStatus === 1) routePath = "/api/podshops";
+    if (serverStatus === 2) routePath = "/podshops";
     app.post(routePath, async (req, res) => {
 
       const action = req.body.action;
@@ -902,7 +902,7 @@ async function main() {
           try {
 
             const SQLquery = `
-            SELECT * FROM condominiums
+            SELECT * FROM podshops
             WHERE deleted <> 'Y'
             ORDER BY podShopId;`;
 
@@ -926,7 +926,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM condominiums
+            SELECT * FROM podshops
             WHERE podShopId = ${podShopId}
             AND deleted <> 'Y'
             ORDER BY podShopId DESC
@@ -959,16 +959,9 @@ async function main() {
             const city = req.body.city;
             const phone = req.body.phone;
             const email = req.body.email;
-            const incomeRemoteHeatingAccountId = req.body.incomeRemoteHeatingAccountId;
-            const paymentRemoteHeatingAccountId = req.body.paymentRemoteHeatingAccountId;
-            const commonCostAccountId = req.body.commonCostAccountId;
-            const organizationNumber = req.body.organizationNumber;
-            const importPath = req.body.importPath;
-            const fromMonth = req.body.fromMonth;
-            const toMonth = req.body.toMonth;
-
+    
             const SQLquery = `        
-            UPDATE condominiums
+            UPDATE podshops
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -978,14 +971,7 @@ async function main() {
               postalCode = '${postalCode}',
               city = '${city}',
               phone = '${phone}',
-              email = '${email}',
-              incomeRemoteHeatingAccountId = ${incomeRemoteHeatingAccountId},
-              paymentRemoteHeatingAccountId = ${paymentRemoteHeatingAccountId},
-              commonCostAccountId = ${commonCostAccountId},
-              organizationNumber = '${organizationNumber}',
-              importPath = '${importPath}',
-              fromMonth = ${fromMonth},
-              toMonth = ${toMonth}
+              email = '${email}'
             WHERE podShopId = ${podShopId};`;
 
             console.log('SQLquery :', SQLquery);
@@ -1014,17 +1000,10 @@ async function main() {
             const city = req.body.city;
             const phone = req.body.phone;
             const email = req.body.email;
-            const incomeRemoteHeatingAccountId = req.body.incomeRemoteHeatingAccountId;
-            const paymentRemoteHeatingAccountId = req.body.paymentRemoteHeatingAccountId;
-            const commonCostAccountId = req.body.commonCostAccountId;
-            const organizationNumber = req.body.organizationNumber;
-            const importPath = req.body.importPath;
-            const fromMonth = req.body.fromMonth;
-            const toMonth = req.body.toMonth;
 
             // Insert new row
             const SQLquery = `
-            INSERT INTO condominiums(
+            INSERT INTO podshops(
               deleted,
               user,
               lastUpdate,
@@ -1034,14 +1013,7 @@ async function main() {
               postalCode,
               city,
               phone,
-              email,
-              incomeRemoteHeatingAccountId,
-              paymentRemoteHeatingAccountId,
-              commonCostAccountId,
-              organizationNumber,
-              importPath,
-              fromMonth,
-              toMonth
+              email
             ) VALUES(
               'N',
               '${user}',
@@ -1052,14 +1024,7 @@ async function main() {
               '${postalCode}',
               '${city}',
               '${phone}',
-              '${email}',
-              ${incomeRemoteHeatingAccountId},
-              ${paymentRemoteHeatingAccountId},
-              ${commonCostAccountId},
-              '${organizationNumber}',
-              '${importPath}',
-              ${fromMonth},
-              ${toMonth});
+              '${email}');
             `;
 
             console.log('SQLquery :', SQLquery);
@@ -1086,7 +1051,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE condominiums
+            UPDATE podshops
             SET
               deleted = 'Y',
               user = '${user}',
@@ -2946,6 +2911,8 @@ async function main() {
           const user = req.body.user;
           const header = req.body.header;
           const image = req.body.image;
+          const price = req.body.price;
+          console.log('price',price);
           const description = req.body.description;
           const userId = req.body.userId;
 
@@ -2958,6 +2925,7 @@ async function main() {
               lastUpdate = '${lastUpdate}',
               userId = ${userId},
               header = '${header}',
+              price = ${price},
               description = '${description}',
               image = '${image}'
             WHERE articleId = ${articleId};`;
@@ -2983,6 +2951,7 @@ async function main() {
           const user = req.body.user;
           const userId = req.body.userId;
           const header = req.body.header;
+          const price = req.body.price;
           const description = req.body.description;
           const image = req.body.image;
 
@@ -2996,6 +2965,7 @@ async function main() {
               header,
               userId,
               description,
+              price,
               image
             ) VALUES(
               'N',
@@ -3005,6 +2975,7 @@ async function main() {
               '${header}',
               ${userId},
               '${description}',
+              ${price},
               '${image}');
           `;
 

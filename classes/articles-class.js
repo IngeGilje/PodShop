@@ -43,108 +43,45 @@ class Articles extends PodShop {
     }
   }
 
-  // Show selected articles
-  showSelectedArticles(className, style, articleId, selectNone, selectAll, enableChanges) {
-
-    let selectedValue = false;
-
-    let html = `
-    <td
-      class="one-line left"
-    >
-      <select 
-        class="${className} center"
-        ${(style) ? `style="${style}"` : ""}
-        ${(enableChanges) ? '' : 'disabled'}
-      >`;
-
-    // Check if arrayArticles is empty
-    if (this.arrayArticles.length > 0) {
-      this.arrayArticles.forEach((articles) => {
-
-        html += `
-        <option 
-          value=${articles.articleId}
-          ${(articles.articleId === articleId) ? 'selected' : ''}
-        >
-          ${articles.header.slice(0,15)}
-        </option>`;
-        if (articles.articleId === articleId) selectedValue = true;
-      });
-    } else {
-
-      html += `
-      <option value="0" 
-        selected
-      >
-        Ingen artikler
-      </option>`;
-      selectedValue = true;
-    }
-
-    // Select all
-    if (selectAll && (this.arrayArticles.length > 0)) {
-
-      html += `
-      <option 
-        value=${this.nineNine}
-        ${(selectedValue) ? '' : 'selected'} 
-      >
-        ${selectAll}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    // Select none
-    if (selectNone && (this.arrayArticles.length > 0)) {
-      html += `
-      <option 
-        value=0
-        ${(!selectedValue) ? 'selected' : ''}
-      >
-        ${selectNone}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    html += `
-      </select >
-    </td>`;
-
-    return html;
-  }
-
   // Show articles
-  showSelectedArticlesNew(className, articleId, selectNone, selectAll, enableChanges) {
+  showSelectedArticlesNew(className, label, articleId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
     <!-- start showSelectedArticlesNew -->
-    <select 
-      class="${className}"
-      ${(enableChanges) ? '' : 'readonly'}
-    >`;
+    <div 
+      class="field"
+    >
+      <label for="${className}">
+        ${label}
+      </label>
+      <select 
+        id="${className}"
+        class="${className}"
+        ${(enableChanges) ? '' : 'readonly'}
+      >
+    `;
 
-    // Check if arrayArticles is empty
+    // Check if articles array is empty
     if (this.arrayArticles.length > 0) {
-      this.arrayArticles.forEach((articles) => {
+      this.arrayArticles.forEach((article) => {
 
         html += `
         <option 
-          value=${articles.articleId}
-          ${(articles.articleId === articleId) ? 'selected' : ''}
+          value=${article.articleId}
+          ${(article.articleId === articleId) ? 'selected' : ''}
         >
-          ${articles.header.trim()}
+          ${article.header.trim()}
         </option>`;
-        if (articles.articleId === articleId) selectedValue = true;
+        if (article.articleId === articleId) selectedValue = true;
       });
     } else {
 
       // No articles
       html += `
       <option 
-        value="0" 
+        value=0 
          ${(selectedValue) ? '' : 'selected'} 
       >
         Ingen Artikler
@@ -178,12 +115,14 @@ class Articles extends PodShop {
     }
 
     html += `
-    </select>
+      </select >
+    </div>
     <!-- end showSelectedArticlesNew -->
     `;
 
     return html;
   }
+
   
   // get Articles
   async loadArticlesTable(podShopId, articleId) {
@@ -213,7 +152,7 @@ class Articles extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestorderId(podShopId) {
+  async getHighesArticleId(podShopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
       : 'http://localhost:3001/articles';
@@ -261,7 +200,7 @@ class Articles extends PodShop {
   }
 
   // update article row in articles table
-  async updateArticlesTable(articleId, user, userId, header, description, image) {
+  async updateArticlesTable(articleId, user, userId, header, description, image,price) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
@@ -279,6 +218,7 @@ class Articles extends PodShop {
           articleId: articleId,
           user: user,
           userId: userId,
+          price: price,
           header: header,
           description: description,
           image: image
@@ -292,7 +232,7 @@ class Articles extends PodShop {
   }
 
   // insert article row in articles table
-  async insertArticlesTable(podShopId, user, userId, header, description, image) {
+  async insertArticlesTable(podShopId, user, userId, header, description, image,price) {
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
       : 'http://localhost:3001/articles';
@@ -307,7 +247,7 @@ class Articles extends PodShop {
           action: 'insert',
           podShopId: podShopId,
           user: user,
-          date: date,
+          price: price,
           userId: userId,
           header: header,
           description: description,

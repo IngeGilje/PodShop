@@ -1,4 +1,4 @@
-// maintenance of due
+// Maintenance of due
 
 // Activate classes
 const today = new Date();

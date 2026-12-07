@@ -1,4 +1,4 @@
-// Budget maintenance
+// Maintenance of budget
 
 // Activate objects
 const today = new Date();

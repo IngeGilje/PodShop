@@ -11,7 +11,7 @@
     {
       "type": "chrome",
       "request": "launch",
-      "name": "Mainten PodShop",
+      "name": "Maintenance of PodShop",
       "url": "http://localhost:8080/login.html",
       "webRoot": "${workspaceFolder}"
     }

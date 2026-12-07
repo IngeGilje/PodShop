@@ -34,6 +34,7 @@ async function events() {
   // check password
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('LogIn')) {
+      
       checkLogin();
     };
   });

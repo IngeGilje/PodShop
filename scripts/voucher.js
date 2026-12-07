@@ -1,4 +1,4 @@
-// Voucher maintenapplicationNameance
+// Maintenance of voucher
 
 // Activate classes
 const today = new Date();

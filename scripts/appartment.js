@@ -1,4 +1,4 @@
-// Appartment maintenance
+// Maintenance of appartment 
 
 // Activate classes
 const today = new Date();

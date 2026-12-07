@@ -1,4 +1,4 @@
-// maintenance of accounts
+// Maintenance of accounts
 
 // Activate classes
 const today = new Date();
