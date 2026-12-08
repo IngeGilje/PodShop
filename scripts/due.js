@@ -29,7 +29,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objDues.podShopId === 0) || (objDues.user === null)) {
+    if ((objDues.podshopId === 0) || (objDues.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -42,21 +42,20 @@ async function main() {
       const html = objDues.showMenu(objDues.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objDues.podShopId, resident, objDues.nineNine);
-      await objAppartments.loadAppartmentsTable(objDues.podShopId);
+      await objUsers.loadUsersTable(objDues.podshopId);
+      await objAppartments.loadAppartmentsTable(objDues.podshopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objDues.podShopId);
-      await objProjects.loadProjectsTable(objDues.podShopId);
+      await objAccounts.loadAccountsTable(objDues.podshopId);
+      await objProjects.loadProjectsTable(objDues.podshopId);
 
-      await objDues.loadDuesTable(objDues.podShopId);
+      await objDues.loadDuesTable(objDues.podshopId);
 
       let dueId = 0;
       if (paramDueId === 0) {
 
-        await objDues.getHighestDueId(objDues.podShopId);
+        await objDues.getHighestDueId(objDues.podshopId);
         dueId = objDues.arrayDues.at(-1)?.dueId ?? 0;
-        await objDues.loadDuesTable(objDues.podShopId);
+        await objDues.loadDuesTable(objDues.podshopId);
       } else {
 
         dueId = paramDueId;
@@ -338,12 +337,12 @@ async function updateDueRow(dueId) {
     } else {
 
       // Insert a dues row
-      await objDues.insertDuesTable(objDues.podShopId, objDues.user, appartmentId, accountId, projectId, amount, dueDate, kilowattHour, text);
-      await objDues.getHighestDueId(objDues.podShopId);
+      await objDues.insertDuesTable(objDues.podshopId, objDues.user, appartmentId, accountId, projectId, amount, dueDate, kilowattHour, text);
+      await objDues.getHighestDueId(objDues.podshopId);
       dueId = objDues.arrayDues[0].dueId;
     }
 
-    await objDues.loadDuesTable(objDues.podShopId);
+    await objDues.loadDuesTable(objDues.podshopId);
 
     removeMessage();
 
@@ -368,7 +367,7 @@ async function deleteDuesRow(dueId) {
 
     // delete dues row
     await objDues.deleteDuesTable(dueId, objDues.user);
-    await objDues.getHighestDueId(objDues.podShopId);
+    await objDues.getHighestDueId(objDues.podshopId);
 
     //dueId = objDues.arrayDues[0].dueId;
     // Check for empty array
@@ -376,7 +375,7 @@ async function deleteDuesRow(dueId) {
     if (objDues.arrayDues.length > 0) dueId = objDues.arrayDues[0].dueId;
   }
 
-  await objDues.loadDuesTable(objDues.podShopId);
+  await objDues.loadDuesTable(objDues.podshopId);
 
   // Show filter
   showFilter(dueId);

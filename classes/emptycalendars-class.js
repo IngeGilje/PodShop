@@ -129,7 +129,7 @@ class EmptyCalendars extends PodShop {
 
   /*
   // get emtying calendar table
-  async loadEmptyCalendarsTable(podShopId, orderBy) {
+  async loadEmptyCalendarsTable(podshopId, orderBy) {
 
     // Get empty calendar
     const URL = (this.serverStatus === 1)
@@ -144,7 +144,7 @@ class EmptyCalendars extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
+          podshopId: podshopId,
           orderBy: orderBy
         })
       });
@@ -157,7 +157,7 @@ class EmptyCalendars extends PodShop {
   */
 
   // get emtying calendar table
-  async loadEmptyCalendarsTable(podShopId) {
+  async loadEmptyCalendarsTable(podshopId) {
 
     // Get empty calendar
     const URL = (this.serverStatus === 1)
@@ -172,7 +172,7 @@ class EmptyCalendars extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -183,7 +183,7 @@ class EmptyCalendars extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestEmptyCalendarId(podShopId) {
+  async getHighestEmptyCalendarId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
       : 'http://localhost:3001/emptycalendars';
@@ -196,7 +196,7 @@ class EmptyCalendars extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestEmptyCalendarId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -241,7 +241,7 @@ class EmptyCalendars extends PodShop {
   }
 
   // insert empty calendar row in empty calendar table
-  async insertEmptyCalendarTable(podShopId, user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree) {
+  async insertEmptyCalendarTable(podshopId, user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree) {
     const URL = (this.serverStatus === 1)
       ? '/api/emptycalendars'
       : 'http://localhost:3001/emptycalendars';
@@ -254,7 +254,7 @@ class EmptyCalendars extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           appartmentId: appartmentId,
           date: date,

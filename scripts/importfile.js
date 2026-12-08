@@ -30,7 +30,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objImportFile.podShopId === 0) || (objImportFile.user === null)) {
+    if ((objImportFile.podshopId === 0) || (objImportFile.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -45,26 +45,24 @@ async function main() {
 
       let transactionFile = true;
 
-      const resident = 'A';
-      await objUsers.loadUsersTable(objImportFile.podShopId, resident, objImportFile.nineNine);
-      //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objImportFile.podShopId);
-      await objBankAccounts.loadBankAccountsTable(objImportFile.podShopId);
-      await objUserBankAccounts.loadUserBankAccountsTable(objImportFile.podShopId, objImportFile.nineNine, objImportFile.nineNine);
-      await objAppartments.loadAppartmentsTable(objImportFile.podShopId);
-      await objSuppliers.loadSuppliersTable(objImportFile.podShopId);
+      await objUsers.loadUsersTable(objImportFile.podshopId, objImportFile.nineNine);
+      await objAccounts.loadAccountsTable(objImportFile.podshopId);
+      await objBankAccounts.loadBankAccountsTable(objImportFile.podshopId);
+      await objUserBankAccounts.loadUserBankAccountsTable(objImportFile.podshopId, objImportFile.nineNine, objImportFile.nineNine);
+      await objAppartments.loadAppartmentsTable(objImportFile.podshopId);
+      await objSuppliers.loadSuppliersTable(objImportFile.podshopId);
 
       //const deleted = 'A';
       //const accountId = objImportFile.nineNine;
       //const appartmentId = objImportFile.nineNine;
       //let fromDate = 0;
       //let toDate = objImportFile.nineNine;
-      await objDues.loadDuesTable(objImportFile.podShopId);
+      await objDues.loadDuesTable(objImportFile.podshopId);
 
       //amount = 0;
       //const orderBy = 'appartmentId ASC';
-      //await objTransactions.loadTransactionsTable(orderBy, objImportFile.podShopId, deleted, appartmentId, accountId, objImportFile.nineNine, amount, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objImportFile.podShopId);
+      //await objTransactions.loadTransactionsTable(orderBy, objImportFile.podshopId, deleted, appartmentId, accountId, objImportFile.nineNine, amount, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objImportFile.podshopId);
       objTransactions.arrayTransactions.sort((a, b) => a.appartmentId -  b.appartmentId);
       await objCondominiums.loadCondominiumsTable();
 
@@ -357,7 +355,7 @@ async function updateOpeningClosingBalance() {
             const closingBalance = Number(objBankAccounts.arrayBankAccounts[rowNumberBankAccount].closingBalance);
             const closingBalanceDate = Number(objBankAccounts.arrayBankAccounts[rowNumberBankAccount].closingBalanceDate);
             await objBankAccounts.updateBankAccountsTable(bankAccountId, user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
-            await objBankAccounts.loadBankAccountsTable(objImportFile.podShopId);
+            await objBankAccounts.loadBankAccountsTable(objImportFile.podshopId);
           }
         }
       }
@@ -378,7 +376,7 @@ async function updateOpeningClosingBalance() {
             const openingBalance = objBankAccounts.arrayBankAccounts[rowNumberBankAccount].openingBalance;
             const openingBalanceDate = objBankAccounts.arrayBankAccounts[rowNumberBankAccount].openingBalanceDate;
             await objBankAccounts.updateBankAccountsTable(bankAccountId, user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
-            await objBankAccounts.loadBankAccountsTable(objImportFile.podShopId);
+            await objBankAccounts.loadBankAccountsTable(objImportFile.podshopId);
           };
         };
       };
@@ -506,7 +504,7 @@ async function updateTransactions() {
     const text = transaction.text;
 
     // insert transactions row
-    await objTransactions.insertTransactionsTable(objImportFile.podShopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, 'Y');
+    await objTransactions.insertTransactionsTable(objImportFile.podshopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, 'Y');
   });
 }
 
@@ -514,7 +512,7 @@ async function updateTransactions() {
 function importFileName() {
 
   let importFileName = "Ugyldig filnavn";
-  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objCondominiums.podShopId);
+  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podshopId === objCondominiums.podshopId);
   if (rowNumberCondominium !== -1) {
 
     importFileName = objCondominiums.arrayCondominiums[rowNumberCondominium].importPath;

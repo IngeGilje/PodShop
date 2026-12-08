@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objArticles.podShopId === 0) || (objArticles.user === null)) {
+    if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,9 +33,8 @@ async function main() {
       const html = objArticles.showMenu(objArticles.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objArticles.podShopId, resident, objArticles.nineNine);
-      await objArticles.loadArticlesTable(objArticles.podShopId);
+      await objUsers.loadUsersTable(objArticles.podshopId);
+      await objArticles.loadArticlesTable(objArticles.podshopId);
 
       let articleId = 0;
       if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
@@ -236,12 +235,12 @@ async function updateArticlesRow(articleId) {
     } else {
 
       // Insert a articles row
-      await objArticles.insertArticlesTable(objArticles.podShopId, objArticles.user, userId, header, description, image, price);
-      await objArticles.getHighestArticleId(objArticles.podShopId);
+      await objArticles.insertArticlesTable(objArticles.podshopId, objArticles.user, userId, header, description, image, price);
+      await objArticles.getHighestArticleId(objArticles.podshopId);
       articleId = objArticles.arrayArticles.at(-1)?.articleId ?? 0;
     }
 
-    await objArticles.loadArticlesTable(objArticles.podShopId);
+    await objArticles.loadArticlesTable(objArticles.podshopId);
 
     removeMessage();
 
@@ -296,14 +295,14 @@ async function deleteItemRow(articleId) {
 
     // delete articles row
     await objArticles.deleteArticlesTable(articleId, objArticles.user);
-    await objArticles.getHighestItemsId(objArticles.podShopId);
+    await objArticles.getHighestItemsId(objArticles.podshopId);
 
     // Check for empty array
     articleId = 0;
     if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
   }
 
-  await objArticles.loadArticlesTable(objArticles.podShopId);
+  await objArticles.loadArticlesTable(objArticles.podshopId);
 
   // Show filter
   showFilter(articleId);

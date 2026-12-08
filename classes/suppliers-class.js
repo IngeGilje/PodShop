@@ -175,7 +175,7 @@ class Suppliers extends PodShop {
   }
 
   // get suppliers
-  async loadSuppliersTable(podShopId) {
+  async loadSuppliersTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
@@ -189,7 +189,7 @@ class Suppliers extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -200,7 +200,7 @@ class Suppliers extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestSupplierId(podShopId) {
+  async getHighestSupplierId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
       : 'http://localhost:3001/suppliers';
@@ -213,7 +213,7 @@ class Suppliers extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestSupplierId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (suppliers)");
@@ -260,7 +260,7 @@ class Suppliers extends PodShop {
   }
 
   // insert supplier row
-  async insertSuppliersTable(podShopId, user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId) {
+  async insertSuppliersTable(podshopId, user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/suppliers'
@@ -274,7 +274,7 @@ class Suppliers extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           name: name,
           street: street,

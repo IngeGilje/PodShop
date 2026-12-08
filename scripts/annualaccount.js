@@ -25,7 +25,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objCommonCosts.podShopId === 0) || (objCommonCosts.user === null)) {
+    if ((objCommonCosts.podshopId === 0) || (objCommonCosts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -38,21 +38,20 @@ async function main() {
       const html = objCommonCosts.showMenu(objCommonCosts.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objCommonCosts.podShopId, resident, objCommonCosts.nineNine);
+      await objUsers.loadUsersTable(objCommonCosts.podshopId);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objCommonCosts.podShopId);
-      await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
-      await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, objCommonCosts.nineNine, objCommonCosts.nineNine);
-      await objBankAccounts.loadBankAccountsTable(objCommonCosts.podShopId);
+      await objAppartments.loadAppartmentsTable(objCommonCosts.podshopId);
+      await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId);
+      await objBudgets.loadBudgetsTable(objCommonCosts.podshopId, objCommonCosts.nineNine, objCommonCosts.nineNine);
+      await objBankAccounts.loadBankAccountsTable(objCommonCosts.podshopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objCommonCosts.podShopId);
+      await objAccounts.loadAccountsTable(objCommonCosts.podshopId);
 
       // Show filter
       const accountYear = today.getFullYear();
 
       // From date
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objCommonCosts.podShopId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podshopId === objCommonCosts.podshopId);
       let fromMonth = objCondominiums.arrayCondominiums[rowNumberCondominium]?.fromMonth ?? '';
       if (fromMonth < 10) fromMonth = "0" + fromMonth;
       let fromDate = String(accountYear - 1) + String(fromMonth) + "01";
@@ -80,8 +79,8 @@ async function main() {
 
         // Show annual accounts
         //const orderBy = 'appartmentId ASC';
-        //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podShopId, deleted, objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, fromDate, toDate);
-        await objTransactions.loadTransactionsTable(objCommonCosts.podShopId);
+        //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podshopId, deleted, objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, fromDate, toDate);
+        await objTransactions.loadTransactionsTable(objCommonCosts.podshopId);
         objTransactions.arrayTransactions.sort((a, b) => a.appartmentId - b.appartmentId);
         showAnnualAccounts();
 
@@ -90,7 +89,7 @@ async function main() {
 
         // Show bank deposit for next year
         const nextBudgetYear = Number(document.querySelector('.filterAccountYear').value) + 1;
-        await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, nextBudgetYear, objCommonCosts.nineNine);
+        await objBudgets.loadBudgetsTable(objCommonCosts.podshopId, nextBudgetYear, objCommonCosts.nineNine);
         showBankDeposit();
 
         // Events
@@ -131,16 +130,16 @@ async function events() {
 
     // Show remote Heating
     // Get row number for payment Remote Heating Account Id
-    const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objCommonCosts.podShopId);
+    const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podshopId === objCommonCosts.podshopId);
     if (rowNumberCondominium !== -1) {
 
       // Show annual accounts
       // Show bank deposit for next year
       const year = Number(document.querySelector('.filterAccountYear').value);
-      await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, year, objCommonCosts.nineNine);
+      await objBudgets.loadBudgetsTable(objCommonCosts.podshopId, year, objCommonCosts.nineNine);
 
       //const orderBy = 'appartmentId ASC';
-      //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podShopId, deleted, objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, fromDate, toDate);
+      //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podshopId, deleted, objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, fromDate, toDate);
       showAnnualAccounts();
 
       // Show income for next year
@@ -148,7 +147,7 @@ async function events() {
 
       // Show bank deposit for next year
       const nextAccountYear = Number(document.querySelector('.filterAccountYear').value) + 1;
-      await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, nextAccountYear, objCommonCosts.nineNine);
+      await objBudgets.loadBudgetsTable(objCommonCosts.podshopId, nextAccountYear, objCommonCosts.nineNine);
       showBankDeposit();
     }
   });
@@ -425,7 +424,7 @@ function showBankDeposit() {
 
   // closingBalanceDate
   let closingBalanceDate = "";
-  let rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.podShopId === objCommonCosts.podShopId);
+  let rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.podshopId === objCommonCosts.podshopId);
   if (rowNumberBankAccount !== -1) {
 
     closingBalanceDate = (objBankAccounts.arrayBankAccounts[rowNumberBankAccount].closingBalanceDate);

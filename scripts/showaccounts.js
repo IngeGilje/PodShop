@@ -30,7 +30,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAccounts.podShopId === 0) || (objAccounts.user === null)) {
+    if ((objAccounts.podshopId === 0) || (objAccounts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -43,10 +43,8 @@ async function main() {
       const html = objAccounts.showMenu(objAccounts.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      let resident = 'Y';
-      await objUsers.loadUsersTable(objAccounts.podShopId, resident, objAccounts.nineNine);
-      //if (paramFixedCost !== 'Y' && paramFixedCost !== 'N') paramFixedCost = 'A';
-      await objAccounts.loadAccountsTable(objAccounts.podShopId);
+      await objUsers.loadUsersTable(objAccounts.podshopId);
+      await objAccounts.loadAccountsTable(objAccounts.podshopId);
 
       // Show filter
       showFilter(paramFixedCost);
@@ -75,7 +73,7 @@ async function events() {
       if (fixedCost === constFixedCost) fixedCost = 'Y';
       if (fixedCost === constVariableCost) fixedCost = 'N';
       */
-      await objAccounts.loadAccountsTable(objAccounts.podShopId);
+      await objAccounts.loadAccountsTable(objAccounts.podshopId);
 
       // Show account
       showAccounts();

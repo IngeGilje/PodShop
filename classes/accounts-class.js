@@ -351,7 +351,7 @@ class Accounts extends PodShop {
 
   /*
   // get accounts from accounts table
-  async loadAccountsTable(podShopId, fixedCost) {
+  async loadAccountsTable(podshopId, fixedCost) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
@@ -366,7 +366,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
+          podshopId: podshopId,
           fixedCost: fixedCost
         })
       });
@@ -380,7 +380,7 @@ class Accounts extends PodShop {
   */
 
   // get accounts from accounts table
-  async loadAccountsTable(podShopId) {
+  async loadAccountsTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
@@ -395,7 +395,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
 
@@ -407,7 +407,7 @@ class Accounts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestAccountId(podShopId) {
+  async getHighestAccountId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/accounts';
@@ -420,7 +420,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestAccountId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (accounts)");
@@ -458,7 +458,7 @@ class Accounts extends PodShop {
   }
 
   // insert account row
-  async insertAccountsTable(podShopId, user, accountName, fixedCost) {
+  async insertAccountsTable(podshopId, user, accountName, fixedCost) {
 
     const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3001/accounts';
     try {
@@ -470,7 +470,7 @@ class Accounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           accountName: accountName,
           fixedCost: fixedCost

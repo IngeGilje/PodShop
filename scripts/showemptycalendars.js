@@ -27,7 +27,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objEmptyCalendars.podShopId === 0) || (objEmptyCalendars.user === null)) {
+    if ((objEmptyCalendars.podshopId === 0) || (objEmptyCalendars.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -40,7 +40,7 @@ async function main() {
       const html = objEmptyCalendars.showMenu(objEmptyCalendars.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await objAppartments.loadAppartmentsTable(objEmptyCalendars.podShopId);
+      await objAppartments.loadAppartmentsTable(objEmptyCalendars.podshopId);
 
       // Show filter
       calendarDate = getCurrentDate();
@@ -48,8 +48,8 @@ async function main() {
       const month = String(calendarDate).slice(3, 5);
 
       //const orderBy = "date ASC";
-      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId, orderBy);
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId);
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId);
       objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
       showFilter(Number(year), Number(month));
 
@@ -76,7 +76,7 @@ async function events() {
       const year = Number(document.querySelector('.filterYear').value);
       const month = Number(document.querySelector('.filterMonth').value);
       const orderBy = "date ASC";
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId, orderBy);
 
       // Show emtyingcalendar
       showEmptyCalendars(year, month);

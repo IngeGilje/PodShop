@@ -125,7 +125,7 @@ class Orders extends PodShop {
 
   
   // get Orders
-  async loadOrdersTable(podShopId, orderId) {
+  async loadOrdersTable(podshopId, orderId) {
 
     // Get Orders
     const URL = (this.serverStatus === 1)
@@ -140,7 +140,7 @@ class Orders extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
+          podshopId: podshopId,
           orderId: orderId
         })
       });
@@ -152,7 +152,7 @@ class Orders extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighesOrderId(podShopId) {
+  async getHighesOrderId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/orders'
       : 'http://localhost:3001/orders';
@@ -165,7 +165,7 @@ class Orders extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestOrderId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -176,7 +176,7 @@ class Orders extends PodShop {
   }
   
   // Get the highest ID in the table
-  async getHighestorderId(podShopId) {
+  async getHighestorderId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/orders'
       : 'http://localhost:3001/orders';
@@ -189,7 +189,7 @@ class Orders extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestOrderId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");
@@ -232,7 +232,7 @@ class Orders extends PodShop {
   }
 
   // insert order row in orders table
-  async insertOrdersTable(podShopId, user, userId, header, description, image,price) {
+  async insertOrdersTable(podshopId, user, userId, header, description, image,price) {
     const URL = (this.serverStatus === 1)
       ? '/api/orders'
       : 'http://localhost:3001/orders';
@@ -245,7 +245,7 @@ class Orders extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           price: price,
           userId: userId,

@@ -1,5 +1,5 @@
 // PodShop
-class Articles extends PodShop {
+class Articles extends Podshop {
 
   // Articles
   arrayArticles = [];
@@ -125,7 +125,7 @@ class Articles extends PodShop {
 
   
   // get Articles
-  async loadArticlesTable(podShopId, articleId) {
+  async loadArticlesTable(podshopId, articleId) {
 
     // Get Articles
     const URL = (this.serverStatus === 1)
@@ -140,7 +140,7 @@ class Articles extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
+          podshopId: podshopId,
           articleId: articleId
         })
       });
@@ -152,7 +152,7 @@ class Articles extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighesArticleId(podShopId) {
+  async getHighesArticleId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
       : 'http://localhost:3001/articles';
@@ -165,7 +165,7 @@ class Articles extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestArticleId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (emptycalendars)");
@@ -176,7 +176,7 @@ class Articles extends PodShop {
   }
   
   // Get the highest ID in the table
-  async getHighestorderId(podShopId) {
+  async getHighestorderId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
       : 'http://localhost:3001/articles';
@@ -189,7 +189,7 @@ class Articles extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestArticleId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (articles)");
@@ -232,7 +232,7 @@ class Articles extends PodShop {
   }
 
   // insert article row in articles table
-  async insertArticlesTable(podShopId, user, userId, header, description, image,price) {
+  async insertArticlesTable(podshopId, user, userId, header, description, image,price) {
     const URL = (this.serverStatus === 1)
       ? '/api/articles'
       : 'http://localhost:3001/articles';
@@ -245,7 +245,7 @@ class Articles extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           price: price,
           userId: userId,

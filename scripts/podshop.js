@@ -19,7 +19,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objPodshops.podShopId === 0) || (objPodshops.user === null)) {
+    if ((objPodshops.podshopId === 0) || (objPodshops.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,17 +33,13 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       await objPodshops.loadPodshopsTable();
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objPodshops.podShopId, resident, objPodshops.nineNine);
-      //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objPodshops.podShopId);
-      await objBankAccounts.loadBankAccountsTable(objPodshops.podShopId);
-
+      await objUsers.loadUsersTable(objPodshops.podshopId);
+ 
       // Show filter
-      showFilter(objPodshops.podShopId);
+      showFilter(objPodshops.podshopId);
 
       // Show podshop
-      showPodshop(objPodshops.podShopId);
+      showPodshop(objPodshops.podshopId);
 
       // Events
       events();
@@ -59,12 +55,11 @@ async function events() {
 
   // Filter
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterpodShopId')) {
+    if (event.target.classList.contains('filterPodshopId')) {
 
       // Show podshop
-      const podShopId = Number(document.querySelector('.filterpodShopId').value);
-      await objAccounts.loadAccountsTable(podShopId);
-      showPodshop(podShopId);
+      const podshopId = Number(document.querySelector('.filterPodshopId').value);
+      showPodshop(podshopId);
     };
   });
 
@@ -73,8 +68,8 @@ async function events() {
     if (event.target.classList.contains('update')) {
 
       // Update a podshops row
-      const podShopId = Number(document.querySelector('.filterpodShopId').value);
-      updatePodshopRow(podShopId);
+      const podshopId = Number(document.querySelector('.filterPodshopId').value);
+      updatePodshopRow(podshopId);
     };
   });
 
@@ -82,7 +77,7 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('delete')) {
 
-      inputDialog("dialog", "Vil du slette sameiet?");
+      inputDialog("dialog", "Vil du slette podShop?");
     };
   });
 
@@ -90,9 +85,8 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('okButton')) {
 
-      const podShopId = Number(document.querySelector('.filterpodShopId').value);
-      await deletePodshopsRow(podShopId);
-      //document.querySelector('.showDialog').style.display = "none";
+      const podshopId = Number(document.querySelector('.filterPodshopId').value);
+      await deletePodshopsRow(podshopId);
       const dialog = document.querySelector('.dialog');
       dialog.close();
     };
@@ -130,13 +124,13 @@ async function events() {
 }
 
 // Show filter
-function showFilter(podShopId) {
+function showFilter(podshopId) {
 
   // Start filter
-  let html = startBoxFilter("Sameie");
+  let html = startBoxFilter("podShop");
 
   // Show podshops
-  html += objPodshops.showSelectedPodshopsNew('filterpodShopId', 'Sameie', podShopId, '', '', true);
+  html += objPodshops.showSelectedPodshopsNew('filterPodshopId',"" , podshopId, '', '', true);
 
   // End filter
   html += endBoxFilter();
@@ -144,19 +138,19 @@ function showFilter(podShopId) {
 }
 
 // Show podshop
-function showPodshop(podShopId) {
+function showPodshop(podshopId) {
 
   // row number podshop
-  const rowNumberPodshop = objPodshops.arrayPodshops.findIndex(podshop => podshop.podShopId === podShopId);
+  const rowNumberPodshop = objPodshops.arrayPodshops.findIndex(podshop => podshop.podshopId === podshopId);
 
-  let html = startGrid('Sameie');
+  let html = startGrid('podShop');
 
   let name = objPodshops.arrayPodshops[rowNumberPodshop]?.name.trim() ?? '';
   html += inputText("name", "Navn", name, 45, enableChanges);
   html += "<div></div>";
 
   // street
-  const street = objPodshops.arrayPodshops[rowNumberPodshop]?.street ?? 0;
+  const street = objPodshops.arrayPodshops[rowNumberPodshop]?.street ?? "";
   html += inputText("street", "Gatenavn", street, 45, enableChanges);
 
   // address2
@@ -200,10 +194,10 @@ function showPodshop(podShopId) {
 }
 
 // Update a podshops row
-async function updatePodshopRow(podShopId) {
+async function updatePodshopRow(podshopId) {
 
-  if (podShopId === '') podShopId = -1
-  podShopId = Number(podShopId);
+  if (podshopId === '') podshopId = -1
+  podshopId = Number(podshopId);
 
   // validate name
   const name = document.querySelector('.name').value;
@@ -211,19 +205,19 @@ async function updatePodshopRow(podShopId) {
 
   // validate street
   const street = document.querySelector('.street').value;
-  const validStreet = validateText('street', 'Ugyldig Addresse', street, 3, 45);
+  const validStreet = validateText('street', 'Ugyldig Gatenavn', street, 3, 45);
 
   // validate address2
   const address2 = document.querySelector('.address2').value;
-  const validAddress2 = validateText('address2', 'Ugyldig addresse', address2, 0, 45);
+  const validAddress2 = validateText('address2', 'Ugyldig Adresse 2', address2, 0, 45);
 
   // validate postalCode
   const postalCode = document.querySelector('.postalCode').value;
-  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig postnummer', Number(postalCode), 1, objPodshops.nineNine);
+  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig Postnummer', Number(postalCode), 1, objPodshops.nineNine);
 
   // validate city
   const city = document.querySelector('.city').value;
-  const validCity = validateText('city', 'Ugyldig Poststed', city, 0, 45);
+  const validCity = validateText('city', 'Ugyldig Poststed', city, 1, 45);
 
   // validate phone
   const phone = document.querySelector('.phone').value;
@@ -234,30 +228,22 @@ async function updatePodshopRow(podShopId) {
   //const validEmail = objPodshops.validateEmail('email', email, objPodshop, '', 'Ugyldig mail');
   const validEmail = validateEmail('email', email, 'Ugyldig mail')
 
-  // Valid from month
-  const fromMonth = document.querySelector('.fromMonth').value;
-  const validFromMonth = validateIntervalNew('fromMonth', 'Ugyldig måned', fromMonth, 1, 12);
-
-  // Valid to month
-  const toMonth = document.querySelector('.toMonth').value;
-  const validToMonth = validateIntervalNew('toMonth', 'Ugyldig måned', toMonth, 1, 12);
-
   if (validName && validStreet && validAddress2 && validPostalCode && validCity && validPhone && validEmail) {
 
     document.querySelector('.showMessage').style.display = "none";
 
     // Check if the podshop row exist
-    const rowNumberPodshop = objPodshops.arrayPodshops.findIndex(podshop => podshop.podShopId === podShopId);
+    const rowNumberPodshop = objPodshops.arrayPodshops.findIndex(podshop => podshop.podshopId === podshopId);
     if (rowNumberPodshop !== -1) {
 
       // update a podshops row
-      await objPodshops.updatePodshopsTable(objPodshops.user, podShopId, name, street, address2, postalCode, city, phone, email);
+      await objPodshops.updatePodshopsTable(objPodshops.user, podshopId, name, street, address2, postalCode, city, phone, email);
     } else {
 
       // Insert a podshops row
       await objPodshops.insertPodshopsTable(objPodshops.user, name, street, address2, postalCode, city, phone, email);
-      await objPodshops.getHighestpodShopId(objPodshops.podShopId);
-      podShopId = objPodshops.arrayPodshops[0].podShopId;
+      await objPodshops.getHighestpodshopId(podshopId);
+      podshopId = objPodshops.arrayPodshops[0].podshopId;
     }
 
     await objPodshops.loadPodshopsTable();
@@ -269,61 +255,43 @@ async function updatePodshopRow(podShopId) {
     }
 
     // Show filter
-    showFilter(podShopId);
+    showFilter(podshopId);
 
     // Show podshop
-    showPodshop(podShopId);
+    showPodshop(podshopId);
   }
 }
-
-/*
-// Delete podshop row
-async function deletePodshopRow() {
-
-  // podShopId
-  const podShopId = Number(document.querySelector('.filterpodShopId').value);
-
-  // Check if podShopId exist
-  const rowNumberPodshop = objPodshops.arrayPodshops.findIndex(podshop => podshop.podShopId === podShopId);
-  if (rowNumberPodshop !== -1) {
-
-    // delete podshop row
-    await objPodshops.deletePodshopsTable(podShopId, objPodshops.user);
-  }
-}
-*/
 
 // Delete podshops row
-async function deletePodshopsRow(podShopId) {
+async function deletePodshopsRow(podshopId) {
 
   // Check if podshops row exist
-  const rowNumberPodshops = objPodshops.arrayPodshops.findIndex(podshop => podshop.podShopId === podShopId);
+  const rowNumberPodshops = objPodshops.arrayPodshops.findIndex(podshop => podshop.podshopId === podshopId);
   if (rowNumberPodshops !== -1) {
 
     // delete podshops row
-    await objPodshops.deletePodshopsTable(podShopId, objPodshops.user);
-    await objPodshops.getHighestpodShopId(objPodshops.podShopId);
+    await objPodshops.deletePodshopsTable(podshopId, objPodshops.user);
+    await objPodshops.getHighestpodshopId(objPodshops.podshopId);
 
-    //podShopId = objPodshops.arrayPodshops[0].podShopId;
     // Check for empty array
-    podShopId = 0;
-    if (objPodshops.arrayPodshops.length > 0) podShopId = objPodshops.arrayPodshops[0].podShopId;
+    podshopId = 0;
+    if (objPodshops.arrayPodshops.length > 0) podshopId = objPodshops.arrayPodshops[0].podshopId;
   }
 
-  await objPodshops.loadPodshopsTable(objPodshops.podShopId);
+  await objPodshops.loadPodshopsTable(objPodshops.podshopId);
 
   // Show filter
-  showFilter(podShopId);
+  showFilter(podshopId);
 
   // Show podshop
-  showPodshop(podShopId);
+  showPodshop(podshopId);
 }
 
 
 // Reset all values for podshop
 function resetValues() {
 
-  document.querySelector('.filterpodShopId').value = '';
+  document.querySelector('.filterPodshopId').value = '';
 
   document.querySelector('.name').value = '';
 
@@ -344,9 +312,6 @@ function resetValues() {
 
   // email
   document.querySelector('.email').value = '';
-
-  // Filter
-  //document.querySelector('.filterpodShopId').disabled = true;
 
   // Buttons
   if (enableChanges) {

@@ -289,7 +289,7 @@ class Projects extends PodShop {
   }
 
   // get projects
-  async loadProjectsTable(podShopId) {
+  async loadProjectsTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
@@ -304,7 +304,7 @@ class Projects extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (projects)");
@@ -315,7 +315,7 @@ class Projects extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestProjectId(podShopId) {
+  async getHighestProjectId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
       : 'http://localhost:3001/projects';
@@ -328,7 +328,7 @@ class Projects extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestProjectId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (projects)");
@@ -369,7 +369,7 @@ class Projects extends PodShop {
   }
 
   // insert project row in projects table
-  async insertProjectsTable(podShopId, user, name, accountId, amount) {
+  async insertProjectsTable(podshopId, user, name, accountId, amount) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/projects'
@@ -384,7 +384,7 @@ class Projects extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           name: name,
           accountId: accountId,
@@ -439,7 +439,7 @@ class Projects extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestProjectId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (projects)");

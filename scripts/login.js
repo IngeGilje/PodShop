@@ -12,9 +12,8 @@ async function main() {
   // Check if server is running
   if (await objUsers.checkServer()) {
 
-    const podShopId = objUsers.nineNine;
-    const resident = 'Y';
-    await objUsers.loadUsersTable(podShopId, resident, objUsers.nineNine);
+    const podshopId = objUsers.nineNine;
+    await objUsers.loadUsersTable(podshopId);
     await objUsers.loadUsersTable(objUsers.nineNine);
 
     // Show login
@@ -117,8 +116,7 @@ async function checkLogin() {
       if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
 
         // The sessionStorage object stores data for only one session
-        window.sessionStorage.setItem("podShopId", objUsers.arrayUsers[rowNumberUser].podShopId);
-        //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].podShopId);
+        window.sessionStorage.setItem("podshopId", objUsers.arrayUsers[rowNumberUser].podshopId);
         window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);

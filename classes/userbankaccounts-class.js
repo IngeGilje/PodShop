@@ -5,7 +5,7 @@ class UserBankAccounts extends PodShop {
   arrayUserBankAccounts = [];
 
   // get user bank accounts
-  async loadUserBankAccountsTable(podShopId, userId, accountId) {
+  async loadUserBankAccountsTable(podshopId, userId, accountId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
@@ -20,7 +20,7 @@ class UserBankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
+          podshopId: podshopId,
           userId: userId,
           accountId: accountId
         })
@@ -33,7 +33,7 @@ class UserBankAccounts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestBankAccountId(podShopId) {
+  async getHighestBankAccountId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/accounts';
@@ -46,7 +46,7 @@ class UserBankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestBankAccountId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (bank accounts)");
@@ -57,7 +57,7 @@ class UserBankAccounts extends PodShop {
   }
 
   // update user bank account row
-  async updateUserBankAccountsTable(userBankAccountId, podShopId, user, userId, accountId, bankAccount) {
+  async updateUserBankAccountsTable(userBankAccountId, podshopId, user, userId, accountId, bankAccount) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
@@ -72,7 +72,7 @@ class UserBankAccounts extends PodShop {
         body: JSON.stringify({
           action: 'update',
           userBankAccountId: userBankAccountId,
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           userId: userId,
           accountId: accountId,
@@ -87,7 +87,7 @@ class UserBankAccounts extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestuserBankAccountId(podShopId) {
+  async getHighestuserBankAccountId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/userbankaccounts'
       : 'http://localhost:3001/userbankaccounts';
@@ -100,7 +100,7 @@ class UserBankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestuserBankAccountId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (user bank accounts)");
@@ -111,7 +111,7 @@ class UserBankAccounts extends PodShop {
   }
 
   // insert user bank account row
-  async insertUserBankAccountsTable(podShopId, user, userId, accountId, bankAccount) {
+  async insertUserBankAccountsTable(podshopId, user, userId, accountId, bankAccount) {
 
     const URL = (this.serverStatus === 1) ? '/api/userbankaccounts' : 'http://localhost:3001/userbankaccounts';
     try {
@@ -123,7 +123,7 @@ class UserBankAccounts extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           userId: userId,
           accountId: accountId,

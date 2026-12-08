@@ -35,7 +35,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objProjects.podShopId === 0) || (objProjects.user === null)) {
+    if ((objProjects.podshopId === 0) || (objProjects.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -48,14 +48,13 @@ async function main() {
       const html = objProjects.showMenu(objProjects.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objProjects.podShopId, resident, objProjects.nineNine);
+      await objUsers.loadUsersTable(objProjects.podshopId);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objProjects.podShopId);
-      await objProjects.loadProjectsTable(objProjects.podShopId);
+      await objAppartments.loadAppartmentsTable(objProjects.podshopId);
+      await objProjects.loadProjectsTable(objProjects.podshopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objProjects.podShopId);
-      await objProjects.loadProjectsTable(objProjects.podShopId);
+      await objAccounts.loadAccountsTable(objProjects.podshopId);
+      await objProjects.loadProjectsTable(objProjects.podshopId);
 
       // Show filter
       projectId = (objProjects.arrayProjects.length === 0)
@@ -65,12 +64,12 @@ async function main() {
 
       // Show project
       // Get row number for condominium
-      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podShopId === objProjects.podShopId);
+      const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex(condominium => condominium.podshopId === objProjects.podshopId);
       if (rowNumberCondominium !== -1) {
 
         const projectId = Number(document.querySelector('.filterProjectId').value);
         //const orderBy = 'date DESC';
-        //await objTransactions.loadTransactionsTable(orderBy, objProjects.podShopId, 'N', objProjects.nineNine, objProjects.nineNine, projectId, 0, 2019010, 20991231);
+        //await objTransactions.loadTransactionsTable(orderBy, objProjects.podshopId, 'N', objProjects.nineNine, objProjects.nineNine, projectId, 0, 2019010, 20991231);
  
         // Show project per year
         showProject(projectId);
@@ -105,7 +104,7 @@ async function events() {
 
       const projectId = Number(document.querySelector('.filterProjectId').value);
       await updateProjectsRow(projectId);
-      await objProjects.loadProjectsTable(objProjects.podShopId);
+      await objProjects.loadProjectsTable(objProjects.podshopId);
 
       showProject(projectId);
     };
@@ -292,10 +291,10 @@ async function updateProjectsRow(projectId) {
 
       // Insert a projects row
       const accountId = 0;
-      await objProjects.insertProjectsTable(objProjects.podShopId, objProjects.user, name, accountId, amount);
+      await objProjects.insertProjectsTable(objProjects.podshopId, objProjects.user, name, accountId, amount);
     }
 
-    await objProjects.loadProjectsTable(objProjects.podShopId);
+    await objProjects.loadProjectsTable(objProjects.podshopId);
     showProject();
   }
   */
@@ -310,12 +309,12 @@ async function updateProjectsRow(projectId) {
     } else {
 
       // Insert a projects row
-      await objProjects.insertProjectsTable(objProjects.podShopId, objProjects.user, name, 0, amount);
-      await objProjects.getHighestProjectId(objProjects.podShopId);
+      await objProjects.insertProjectsTable(objProjects.podshopId, objProjects.user, name, 0, amount);
+      await objProjects.getHighestProjectId(objProjects.podshopId);
       projectId = objProjects.arrayProjects[0].projectId;
     }
 
-    await objProjects.loadProjectsTable(objProjects.podShopId);
+    await objProjects.loadProjectsTable(objProjects.podshopId);
 
 
     removeMessage();
@@ -358,7 +357,7 @@ async function deleteProjectsRow(projectId) {
 
     // delete projects row
     await objProjects.deleteProjectsTable(projectId, objProjects.user);
-    await objProjects.getHighestProjectId(objProjects.podShopId);
+    await objProjects.getHighestProjectId(objProjects.podshopId);
 
     //projectId = objProjects.arrayProjects[0].projectId;
     // Check for empty array
@@ -366,7 +365,7 @@ async function deleteProjectsRow(projectId) {
     if (objProjects.arrayProjects.length > 0) projectId = objProjects.arrayProjects[0].projectId;
   }
 
-  await objProjects.loadProjectsTable(objProjects.podShopId);
+  await objProjects.loadProjectsTable(objProjects.podshopId);
 
   // Show filter
   showFilter(projectId);

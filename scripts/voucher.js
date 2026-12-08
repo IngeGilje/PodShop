@@ -31,7 +31,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objVoucher.podShopId === 0) || (objVoucher.user === null)) {
+    if ((objVoucher.podshopId === 0) || (objVoucher.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -45,13 +45,13 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objVoucher.podShopId);
+      await objAccounts.loadAccountsTable(objVoucher.podshopId);
 
       //let fromDate = 20000101;
       //let toDate = 20991231;
       //const orderBy = 'transactionId DESC, date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, 'N', objVoucher.nineNine, objVoucher.nineNine, objTransactions.nineNine, 0, fromDate, toDate);
-      await objTransactions.loadTransactionsTable(objProjects.podShopId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podshopId, 'N', objVoucher.nineNine, objVoucher.nineNine, objTransactions.nineNine, 0, fromDate, toDate);
+      await objTransactions.loadTransactionsTable(objProjects.podshopId);
       objTransactions.arrayTransactions.sort((a, b) => b.transactionId - a.transactionId);
 
       // Show result

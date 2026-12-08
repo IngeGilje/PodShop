@@ -37,7 +37,7 @@ async function main() {
   if (await objTransactions.checkServer()) {
 
     // Validate LogIn
-    if ((objTransactions.podShopId === 0) || (objTransactions.user === null)) {
+    if ((objTransactions.podshopId === 0) || (objTransactions.user === null)) {
 
       // LogIn is not valid
       const URL = (objTransactions.serverStatus === 1)
@@ -50,19 +50,17 @@ async function main() {
       const html = objTransactions.showMenu(objTransactions.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objTransactions.podShopId, resident, objTransactions.nineNine);
-      //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objTransactions.podShopId);
-      await objBankAccounts.loadBankAccountsTable(objTransactions.podShopId);
-      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.podShopId, objTransactions.nineNine, objTransactions.nineNine);
-      await objAppartments.loadAppartmentsTable(objTransactions.podShopId);
+      await objUsers.loadUsersTable(objTransactions.podshopId);
+      await objAccounts.loadAccountsTable(objTransactions.podshopId);
+      await objBankAccounts.loadBankAccountsTable(objTransactions.podshopId);
+      await objUserBankAccounts.loadUserBankAccountsTable(objTransactions.podshopId, objTransactions.nineNine, objTransactions.nineNine);
+      await objAppartments.loadAppartmentsTable(objTransactions.podshopId);
       await objCondominiums.loadCondominiumsTable();
-      await objSuppliers.loadSuppliersTable(objTransactions.podShopId);
-      await objProjects.loadProjectsTable(objTransactions.podShopId);
+      await objSuppliers.loadSuppliersTable(objTransactions.podshopId);
+      await objProjects.loadProjectsTable(objTransactions.podshopId);
       //const orderBy = 'date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-      await objTransactions.loadTransactionsTable(objProjects.podShopId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podshopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+      await objTransactions.loadTransactionsTable(objProjects.podshopId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       // show filter
@@ -70,7 +68,7 @@ async function main() {
       if (paramTransactionId === 0) {
 
         // Application is startet from menu
-        objTransactions.getHighestTransactionId(objTransactions.podShopId);
+        objTransactions.getHighestTransactionId(objTransactions.podshopId);
         transactionId = objTransactions.arrayTransactions.at(-1)?.transactionId ?? 0;
 
       } else {
@@ -79,8 +77,8 @@ async function main() {
         transactionId = paramTransactionId;
       }
 
-      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-      await objTransactions.loadTransactionsTable(objProjects.podShopId);
+      //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podshopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+      await objTransactions.loadTransactionsTable(objProjects.podshopId);
       objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
       showFilter(transactionId);
@@ -373,19 +371,19 @@ async function updateTransactionRow(transactionId) {
     if (rowNumberTransaction !== -1) {
 
       // update the transactions row
-      await objTransactions.updateTransactionsTable(transactionId, objTransactions.podShopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text);
+      await objTransactions.updateTransactionsTable(transactionId, objTransactions.podshopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text);
     } else {
 
       // insert transactions row
-      await objTransactions.insertTransactionsTable(objTransactions.podShopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text, 'N');
-      await objAccounts.getHighestAccountId(objAccounts.podShopId);
-      await objTransactions.getHighestTransactionId(objTransactions.podShopId);
+      await objTransactions.insertTransactionsTable(objTransactions.podshopId, objTransactions.user, appartmentId, accountId, projectId, income, payment, kilowattHour, transactionDate, text, 'N');
+      await objAccounts.getHighestAccountId(objAccounts.podshopId);
+      await objTransactions.getHighestTransactionId(objTransactions.podshopId);
       transactionId = objTransactions.arrayTransactions[0].transactionId;
     }
 
     //const orderBy = 'date DESC, income DESC';
-    //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20291231);
-    await objTransactions.loadTransactionsTable(objProjects.podShopId);
+    //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podshopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20291231);
+    await objTransactions.loadTransactionsTable(objProjects.podshopId);
     objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
     if (enableChanges) {
@@ -448,7 +446,7 @@ async function deleteTransactionsRow(transactionId) {
 
     // delete transactions row
     await objTransactions.deleteTransactionsTable(transactionId, objTransactions.user);
-    await objTransactions.getHighestTransactionId(objTransactions.podShopId);
+    await objTransactions.getHighestTransactionId(objTransactions.podshopId);
 
     //transactionId = objTransactions.arrayTransactions[0].transactionId;
     // Check for empty array
@@ -457,8 +455,8 @@ async function deleteTransactionsRow(transactionId) {
   }
 
   //const orderBy = 'date DESC, income DESC';
-  //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podShopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
-  await objTransactions.loadTransactionsTable(objProjects.podShopId);
+  //await objTransactions.loadTransactionsTable(orderBy, objTransactions.podshopId, 'N', objTransactions.nineNine, objTransactions.nineNine, objTransactions.nineNine, 0, 20190101, 20991231);
+  await objTransactions.loadTransactionsTable(objProjects.podshopId);
   objTransactions.arrayTransactions.sort((a, b) => b.date - a.date);
 
   // Show filter

@@ -1,5 +1,5 @@
 // class for user
-class Users extends PodShop {
+class Users extends Podshop {
 
   // users information
   arrayUsers = Array;
@@ -92,7 +92,7 @@ class Users extends PodShop {
   }
 
   // get users
-  async loadUsersTable(podShopId, resident, userId) {
+  async loadUsersTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -107,8 +107,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId,
-          userId: userId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -119,7 +118,7 @@ class Users extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestUserId(podShopId) {
+  async getHighestUserId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/users';
@@ -132,7 +131,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestUserId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -169,7 +168,7 @@ class Users extends PodShop {
   }
 
   // update user row in users table
-  async updateUsersTable(podShopId, resident, user, email, userId, appartmentId, firstName, lastName, phone) {
+  async updateUsersTable(podshopId,user, email, userId, appartmentId, firstName, lastName, phone) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -185,14 +184,13 @@ class Users extends PodShop {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          podShopId: podShopId,
+          podshopId: podshopId,
           email: email,
           userId: userId,
           appartmentId: appartmentId,
           firstName: firstName,
           lastName: lastName,
-          phone: phone,
-          resident: resident
+          phone: phone
         })
       });
       if (!response.ok) throw new Error("Network error (users)");
@@ -232,12 +230,11 @@ class Users extends PodShop {
   }
 
   // insert user row in users table
-  async insertUsersTable(resident, podShopId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(podshopId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
 
     const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3001/users';
     try {
 
-      //const response = await fetch(`${URL}:3000/users?action=insert&podShopId=${podShopId}&user=${user}&email=${email}&appartmentId=${appartmentId}&firstName=${firstName}&lastName=${lastName}&phone=${phone}&securityLevel=${securityLevel}&password=${password}&resident=${resident}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -245,7 +242,7 @@ class Users extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           email: email,
           appartmentId: appartmentId,
@@ -253,8 +250,7 @@ class Users extends PodShop {
           lastName: lastName,
           phone: phone,
           securityLevel: securityLevel,
-          password: password,
-          resident: resident
+          password: password
         })
       });
       if (!response.ok) throw new Error("Network error (users)");

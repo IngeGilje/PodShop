@@ -27,7 +27,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objEmptyCalendars.podShopId === 0) || (objEmptyCalendars.user === null)) {
+    if ((objEmptyCalendars.podshopId === 0) || (objEmptyCalendars.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -40,7 +40,7 @@ async function main() {
       const html = objEmptyCalendars.showMenu(objEmptyCalendars.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await objAppartments.loadAppartmentsTable(objEmptyCalendars.podShopId);
+      await objAppartments.loadAppartmentsTable(objEmptyCalendars.podshopId);
 
       // Show filter
       let emptyCalendarId = 0;
@@ -50,13 +50,13 @@ async function main() {
       } else {
 
         // Last emptycalendars row
-        await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podShopId);
+        await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podshopId);
         emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0]?.emptyCalendarId ?? 0;
       }
 
       //const orderBy = "date DESC";
-      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId, orderBy);
-      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId);
+      //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId, orderBy);
+      await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId);
       objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
 
       showFilter(emptyCalendarId);
@@ -307,14 +307,14 @@ async function updateEmptyingCalendarRow(emptyCalendarId) {
     } else {
 
       // Insert a emptycalendars row
-      await objEmptyCalendars.insertEmptyCalendarTable(objEmptyCalendars.podShopId, objEmptyCalendars.user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree);
-      await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podShopId);
+      await objEmptyCalendars.insertEmptyCalendarTable(objEmptyCalendars.podshopId, objEmptyCalendars.user, appartmentId, date, residualWaste, paper, food, plastic, christmasTree);
+      await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podshopId);
       emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars.at(-1)?.emptyCalendarId ?? 0;
     }
 
     //const orderBy = "date DESC";
-    //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId, orderBy);
-    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId);
+    //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId, orderBy);
+    await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId);
     objEmptyCalendars.arrayEmptyCalendars.sort((a, b) => b.date - a.date);
 
 
@@ -416,15 +416,15 @@ async function deleteEmptyCalendarsRow(emptyCalendarId) {
 
     // delete emptyCalendars row
     await objEmptyCalendars.deleteEmptyCalendarsTable(emptyCalendarId, objEmptyCalendars.user);
-    await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podShopId);
+    await objEmptyCalendars.getHighestEmptyCalendarId(objEmptyCalendars.podshopId);
 
     // Check for empty array
     emptyCalendarId = 0;
     if (objEmptyCalendars.arrayEmptyCalendars.length > 0) emptyCalendarId = objEmptyCalendars.arrayEmptyCalendars[0].emptyCalendarId;
   }
 
-  //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId);
-  await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podShopId);
+  //await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId);
+  await objEmptyCalendars.loadEmptyCalendarsTable(objEmptyCalendars.podshopId);
   objEmptyCalendars.arrayEmptyCalendars.sort(a, b) = (b.date - a.date);
 
 

@@ -295,7 +295,7 @@ class Appartments extends PodShop {
   }
 
   // get appartments
-  async loadAppartmentsTable(podShopId) {
+  async loadAppartmentsTable(podshopId) {
 
     // Get appartment
     const URL = (this.serverStatus === 1)
@@ -310,7 +310,7 @@ class Appartments extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (appartment.");
@@ -321,7 +321,7 @@ class Appartments extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestAppartmentd(podShopId) {
+  async getHighestAppartmentd(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
       : 'http://localhost:3001/appartments';
@@ -334,7 +334,7 @@ class Appartments extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestCondoId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (appartment.");
@@ -379,7 +379,7 @@ class Appartments extends PodShop {
   }
 
   // insert appartments row
-  async insertAppartmentTable(podShopId, user, name, street, address2, postalCode, city, squareMeters) {
+  async insertAppartmentTable(podshopId, user, name, street, address2, postalCode, city, squareMeters) {
     if (address2 === 'undefined') address2 = '';
     const URL = (this.serverStatus === 1)
       ? '/api/appartments'
@@ -393,7 +393,7 @@ class Appartments extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           name: name,
           street: street,

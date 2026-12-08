@@ -24,7 +24,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objBudgets.podShopId === 0) || (objBudgets.user === null)) {
+    if ((objBudgets.podshopId === 0) || (objBudgets.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -37,19 +37,17 @@ async function main() {
       const html = objBudgets.showMenu(objBudgets.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objBudgets.podShopId, resident, objBudgets.nineNine);
-      //const fixedCost = "A";
-      await objAccounts.loadAccountsTable(objBudgets.podShopId);
+      await objUsers.loadUsersTable(objBudgets.podshopId);
+      await objAccounts.loadAccountsTable(objBudgets.podshopId);
 
 
-      await objBudgets.getHighestBudgetId(objBudgets.podShopId);
+      await objBudgets.getHighestBudgetId(objBudgets.podshopId);
 
       // Check for empty array
       budgetId = 0;
       if (objBudgets.arrayBudgets.length > 0) budgetId = objBudgets.arrayBudgets[0].budgetId;
 
-      await objBudgets.loadBudgetsTable(objBudgets.podShopId, objBudgets.nineNine, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.podshopId, objBudgets.nineNine, objBudgets.nineNine);
 
       // Show filter
       showFilter(budgetId);
@@ -74,7 +72,7 @@ async function events() {
     if (event.target.classList.contains('filterBudgetId')) {
 
       const budgetId = Number(document.querySelector('.filterBudgetId').value);
-      await objBudgets.loadBudgetsTable(objBudgets.podShopId, objBudgets.nineNine, objBudgets.nineNine);
+      await objBudgets.loadBudgetsTable(objBudgets.podshopId, objBudgets.nineNine, objBudgets.nineNine);
 
       showBudget(budgetId);
     };
@@ -225,13 +223,13 @@ async function deleteBudgetsRow(budgetId) {
 
     // delete budget row
     await objBudgets.deleteBudgetsTable(budgetId, objBudgets.user);
-    await objBudgets.getHighestBudgetId(objBudgets.podShopId);
+    await objBudgets.getHighestBudgetId(objBudgets.podshopId);
 
     budgetId = 0;
     if (objBudgets.arrayBudgets.length > 0) budgetId = objBudgets.arrayBudgets[0].budgetId;
   }
 
-  await objBudgets.loadBudgetsTable(objBudgets.podShopId, objBudgets.nineNine, objBudgets.nineNine);
+  await objBudgets.loadBudgetsTable(objBudgets.podshopId, objBudgets.nineNine, objBudgets.nineNine);
 
   // Show filter
   showFilter(budgetId);
@@ -275,12 +273,12 @@ async function updateBudgetsRow(budgetId) {
     } else {
 
       // Insert a budgets row
-      await objBudgets.insertBudgetsTable(objBudgets.podShopId, objBudgets.user, accountId, amount, year, text);
-      await objBudgets.getHighestBudgetId(objBudgets.podShopId);
+      await objBudgets.insertBudgetsTable(objBudgets.podshopId, objBudgets.user, accountId, amount, year, text);
+      await objBudgets.getHighestBudgetId(objBudgets.podshopId);
       budgetId = objBudgets.arrayBudgets[0].budgetId;
     }
 
-    await objBudgets.loadBudgetsTable(objBudgets.podShopId, objBudgets.nineNine, objBudgets.nineNine);
+    await objBudgets.loadBudgetsTable(objBudgets.podshopId, objBudgets.nineNine, objBudgets.nineNine);
 
     removeMessage();
 

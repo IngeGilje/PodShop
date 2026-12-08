@@ -17,7 +17,7 @@ main();
 async function main() {
 
   // Validate LogIn
-  if ((objSuppliers.podShopId === 0) || (objSuppliers.user === null)) {
+  if ((objSuppliers.podshopId === 0) || (objSuppliers.user === null)) {
 
     // LogIn is not valid
     const URL = (objUsers.serverStatus === 1)
@@ -39,11 +39,10 @@ async function main() {
       const html = objSuppliers.showMenu(objSuppliers.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objSuppliers.podShopId, resident, objSuppliers.nineNine);
+      await objUsers.loadUsersTable(objSuppliers.podshopId);
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objSuppliers.podShopId);
-      await objSuppliers.loadSuppliersTable(objSuppliers.podShopId);
+      await objAccounts.loadAccountsTable(objSuppliers.podshopId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.podshopId);
 
       // Find selected supplier id
       const supplierId = objSuppliers.getSelectedSupplierId('select-supplierId');
@@ -70,7 +69,7 @@ async function events() {
   document.addEventListener('change', async (event) => {
     if (event.target.classList.contains('filterSupplierId')) {
 
-      await objSuppliers.loadSuppliersTable(objSuppliers.podShopId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.podshopId);
 
       const supplierId = Number(document.querySelector('.filterSupplierId').value);
 
@@ -142,7 +141,7 @@ async function events() {
     if (event.target.classList.contains('cancel')) {
 
       // Reload suppliers table
-      await objSuppliers.loadSuppliersTable(objSuppliers.podShopId);
+      await objSuppliers.loadSuppliersTable(objSuppliers.podshopId);
 
       let supplierId = Number(document.querySelector('.filterSupplierId').value);
       if (supplierId === 0) supplierId = objSuppliers.arraySuppliers.at(-1)?.supplierId ?? 0;
@@ -401,19 +400,19 @@ async function updateSuppliersRow(supplierId) {
 
   // validate street
   const street = document.querySelector('.street').value;
-  const validStreet = validateText('street', 'Ugyldig adresse', street, 0, 45);
+  const validStreet = validateText('street', 'reUgyldig Gatenavn', street, 0, 45);
 
   // validate address2
   const address2 = document.querySelector('.address2').value;
-  const validAddress2 = validateText('address2', 'Ugyldig adresse', address2, 0, 45);
+  const validAddress2 = validateText('address2', 'Ugyldig Adresse 2', address2, 0, 45);
 
   // validate postalCode
   const postalCode = Number(document.querySelector('.postalCode').value);
-  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig poststed', Number(postalCode), 0, objSuppliers.nineNine);
+  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig Postnummer', Number(postalCode), 0, objSuppliers.nineNine);
 
   // validate city
   const city = document.querySelector('.city').value.trim();
-  const validCity = validateText('city', 'Ugyldig poststed', city, 0, 45, '',);
+  const validCity = validateText('city', 'Ugyldig Poststed', city, 0, 45, '',);
 
   // validate email
   const email = document.querySelector('.email').value.trim();
@@ -468,12 +467,12 @@ async function updateSuppliersRow(supplierId) {
     } else {
 
       // Insert the supplier row in supplier table
-      await objSuppliers.insertSuppliersTable(objSuppliers.podShopId, objSuppliers.user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId);
-      await objSuppliers.getHighestSupplierId(objSuppliers.podShopId);
+      await objSuppliers.insertSuppliersTable(objSuppliers.podshopId, objSuppliers.user, name, street, address2, postalCode, city, email, phone, bankAccount, accountId, amount, amountAccountId, text, textAccountId);
+      await objSuppliers.getHighestSupplierId(objSuppliers.podshopId);
       supplierId = objSuppliers.arraySuppliers[0].supplierId;
     }
 
-    await objSuppliers.loadSuppliersTable(objSuppliers.podShopId);
+    await objSuppliers.loadSuppliersTable(objSuppliers.podshopId);
 
     removeMessage();
 
@@ -498,14 +497,14 @@ async function deleteSuppliersRow(supplierId) {
 
     // delete suppliers row
     await objSuppliers.deleteSuppliersTable(supplierId, objSuppliers.user);
-    await objSuppliers.getHighestSupplierId(objSuppliers.podShopId);
+    await objSuppliers.getHighestSupplierId(objSuppliers.podshopId);
 
     // Check for empty array
     supplierId = 0;
     if (objSuppliers.arraySuppliers.length > 0) supplierId = objSuppliers.arraySuppliers[0].supplierId;
   }
 
-  await objSuppliers.loadSuppliersTable(objSuppliers.podShopId);
+  await objSuppliers.loadSuppliersTable(objSuppliers.podshopId);
 
   // Show filter
   showFilter(supplierId);

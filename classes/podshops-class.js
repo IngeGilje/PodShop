@@ -1,29 +1,29 @@
 
-class podShops extends PodShop {
+class Podshops extends Podshop {
 
   // podShops informations
   arrayPodshops = Array;
 
   // Find selected podShop id
-  getSelectedPodShopId(columnName) {
+  getSelectedpodshopId(columnName) {
 
-    let podShopId = 0;
+    let podshopId = 0;
 
     // Check if HTML class exist
     const className = `select-${this.applicationName}-${columnName}`;
     if (isClassDefined(className)) {
 
-      podShopId = Number(document.querySelector(`.${className}`).value);
-      podShopId = (podShopId === 0)
-        ? this.arrayPodshops.at(-1)?.podShopId ?? 0
-        : podShopId;
+      podshopId = Number(document.querySelector(`.${className}`).value);
+      podshopId = (podshopId === 0)
+        ? this.arrayPodshops.at(-1)?.podshopId ?? 0
+        : podshopId;
     } else {
 
       // Get last id in last object in podShop array
-      podShopId = this.arrayPodshops.at(-1)?.podShopId ?? 0;
+      podshopId = this.arrayPodshops.at(-1)?.podshopId ?? 0;
     }
 
-    return podShopId;
+    return podshopId;
   }
 
   // Show podshops table with alternative select options
@@ -52,7 +52,7 @@ class podShops extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestpodShopId(podShopId) {
+  async getHighestpodshopId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/podshops'
       : 'http://localhost:3001/podshops';
@@ -64,8 +64,8 @@ class podShops extends PodShop {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          action: 'highestpodShopId',
-          podShopId: podShopId
+          action: 'highestpodshopId',
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (podshops)");
@@ -76,7 +76,7 @@ class podShops extends PodShop {
   }
 
   // update podshops row in podshops table
-  async updatePodshopsTable(user, podShopId, name, street, address2,
+  async updatePodshopsTable(user, podshopId, name, street, address2,
     postalCode, city, phone, email) {
 
     const URL = (this.serverStatus === 1)
@@ -93,7 +93,7 @@ class podShops extends PodShop {
         body: JSON.stringify({
           action: 'update',
           user: user,
-          podShopId: podShopId,
+          podshopId: podshopId,
           name: name,
           street: street,
           address2: address2,
@@ -141,13 +141,13 @@ class podShops extends PodShop {
     }
   }
   // delete podshops row
-  async deletePodshopsTable(podShopId, user) {
+  async deletePodshopsTable(podshopId, user) {
 
     const URL = (this.serverStatus === 1) ? '/api/podshops' : 'http://localhost:3001/podshops';
     try {
 
       // POST request
-      //const response = await fetch(`${URL}:3000/podshops?action=delete&podShopId=${podShopId}&user=${user}`);
+      //const response = await fetch(`${URL}:3000/podshops?action=delete&podshopId=${podshopId}&user=${user}`);
       const response = await fetch(URL, {
         method: "POST",
         headers: {
@@ -155,7 +155,7 @@ class podShops extends PodShop {
         },
         body: JSON.stringify({
           action: 'delete',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user
         })
       });
@@ -167,7 +167,7 @@ class podShops extends PodShop {
   }
 
   // Show all selected podshops rows
-  showSelectedPodshops(className, style, podShopId, selectNone, selectAll, enableChanges) {
+  showSelectedPodshops(className, style, podshopId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -187,12 +187,12 @@ class podShops extends PodShop {
 
         html += `
         <option 
-          value=${podShop.podShopId}
-          ${(podShop.podShopId === podShopId) ? 'selected' : ''}
+          value=${podShop.podshopId}
+          ${(podShop.podshopId === podshopId) ? 'selected' : ''}
         >
           ${podShop.name}
         </option>`;
-        if (podShop.podShopId === podShopId) selectedValue = true;
+        if (podShop.podshopId === podshopId) selectedValue = true;
       });
     } else {
 
@@ -200,7 +200,7 @@ class podShops extends PodShop {
       <option value="0" 
         selected
       >
-        Ingen sameier
+        Ingen podShop
       </option>`;
       selectedValue = true;
     }
@@ -238,7 +238,7 @@ class podShops extends PodShop {
   }
 
   // Show podshops
-  showSelectedPodshopsNew(className, label, podShopId, selectNone, selectAll, enableChanges) {
+  showSelectedPodshopsNew(className, label, podshopId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
@@ -263,12 +263,12 @@ class podShops extends PodShop {
 
         html += `
         <option 
-          value=${podShop.podShopId}
-          ${(podShop.podShopId === podShopId) ? 'selected' : ''}
+          value=${podShop.podshopId}
+          ${(podShop.podshopId === podshopId) ? 'selected' : ''}
         >
           ${podShop.name.trim()}
         </option>`;
-        if (podShop.podShopId === podShopId) selectedValue = true;
+        if (podShop.podshopId === podshopId) selectedValue = true;
       });
     } else {
 
@@ -278,7 +278,7 @@ class podShops extends PodShop {
         value="0" 
          ${(selectedValue) ? '' : 'selected'} 
       >
-        Ingen Sameier
+        Ingen podShop
       </option>`;
       if (!selectedValue) selectedValue = true;
     }

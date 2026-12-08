@@ -17,7 +17,7 @@ main();
 async function main() {
 
   // Validate LogIn
-  if ((objBankAccounts.podShopId === 0) || (objBankAccounts.user === null)) {
+  if ((objBankAccounts.podshopId === 0) || (objBankAccounts.user === null)) {
 
     // LogIn is not valid
     const URL = (objUsers.serverStatus === 1)
@@ -33,10 +33,9 @@ async function main() {
     // Check if server is running
     if (await objUsers.checkServer()) {
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objBankAccounts.podShopId, resident, objBankAccounts.nineNine);
+      await objUsers.loadUsersTable(objBankAccounts.podshopId);
       await objCondominiums.loadCondominiumsTable();
-      await objBankAccounts.loadBankAccountsTable(objBankAccounts.podShopId);
+      await objBankAccounts.loadBankAccountsTable(objBankAccounts.podshopId);
 
       // Show filter
       // Get last id in last object in condominiums array
@@ -271,12 +270,12 @@ async function updateBankAccountRow(bankAccountId) {
     } else {
 
       // Insert a bankAccounts row
-      await objBankAccounts.insertBankAccountsTable(objBankAccounts.podShopId, objBankAccounts.user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
-      await objBankAccounts.getHighestBankAccountId(objBankAccounts.podShopId);
+      await objBankAccounts.insertBankAccountsTable(objBankAccounts.podshopId, objBankAccounts.user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate);
+      await objBankAccounts.getHighestBankAccountId(objBankAccounts.podshopId);
       bankAccountId = objBankAccounts.arrayBankAccounts[0].bankAccountId;
     }
 
-    await objBankAccounts.loadBankAccountsTable(objBankAccounts.podShopId);
+    await objBankAccounts.loadBankAccountsTable(objBankAccounts.podshopId);
 
     removeMessage();
 
@@ -332,14 +331,14 @@ async function deleteBankAccountsRow(bankAccountId) {
 
     // delete bankaccounts row
     await objBankAccounts.deleteBankAccountsTable(bankAccountId, objBankAccounts.user);
-    await objBankAccounts.getHighestBankAccountId(objBankAccounts.podShopId);
+    await objBankAccounts.getHighestBankAccountId(objBankAccounts.podshopId);
 
     // Check for empty array after deleting
     bankAccountId = 0;
     if (objBankAccounts.arrayBankAccounts.length > 0) bankAccountId = objBankAccounts.arrayBankAccounts[0].bankAccountId;
   }
 
-  await objBankAccounts.loadBankAccountsTable(objBankAccounts.podShopId);
+  await objBankAccounts.loadBankAccountsTable(objBankAccounts.podshopId);
 
   // Show filter
   showFilter(bankAccountId);

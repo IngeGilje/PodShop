@@ -33,7 +33,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objCommonCosts.podShopId === 0) || (objCommonCosts.user === null)) {
+    if ((objCommonCosts.podshopId === 0) || (objCommonCosts.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -46,29 +46,28 @@ async function main() {
       const html = objCommonCosts.showMenu(objCommonCosts.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objCommonCosts.podShopId, resident, objCommonCosts.nineNine);
+      await objUsers.loadUsersTable(objCommonCosts.podshopId);
       await objCondominiums.loadCondominiumsTable();
-      await objAppartments.loadAppartmentsTable(objCommonCosts.podShopId);
-      await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
-      await objBudgets.loadBudgetsTable(objCommonCosts.podShopId, objCommonCosts.nineNine, objCommonCosts.nineNine);
-      await objBankAccounts.loadBankAccountsTable(objCommonCosts.podShopId);
+      await objAppartments.loadAppartmentsTable(objCommonCosts.podshopId);
+      await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId);
+      await objBudgets.loadBudgetsTable(objCommonCosts.podshopId, objCommonCosts.nineNine, objCommonCosts.nineNine);
+      await objBankAccounts.loadBankAccountsTable(objCommonCosts.podshopId);
       //const orderBy = 'date DESC, income DESC';
-      //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podShopId, 'N', objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, 20200101, 20291231, false);
-      await objTransactions.loadTransactionsTable(objCommonCosts.podShopId);
+      //await objTransactions.loadTransactionsTable(orderBy, objCommonCosts.podshopId, 'N', objCommonCosts.nineNine, objCommonCosts.nineNine, objCommonCosts.nineNine, 0, 20200101, 20291231, false);
+      await objTransactions.loadTransactionsTable(objCommonCosts.podshopId);
       objTransactions.arrayTransactions.sort((a, b) => b.date -  a.date);
 
 
       //const fixedCost = 'A';
-      await objAccounts.loadAccountsTable(objCommonCosts.podShopId);
+      await objAccounts.loadAccountsTable(objCommonCosts.podshopId);
 
       let commonCostId = 0;
       if (paramCommonCostId === 0) {
 
-        await objCommonCosts.getHighestCommonCostId(objCommonCosts.podShopId);
+        await objCommonCosts.getHighestCommonCostId(objCommonCosts.podshopId);
         commonCostId = objCommonCosts.arrayCommonCosts.at(-1)?.commonCostId ?? 0;
         const fixedCost = "A";
-        await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId, fixedCost);
+        await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId, fixedCost);
       } else {
 
         commonCostId = paramCommonCostId;
@@ -197,7 +196,7 @@ function showCommonCost(year) {
   // calculated fixed cost
   // month
   let month = 0;
-  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex((condominium) => condominium.podShopId === objCommonCosts.podShopId);
+  const rowNumberCondominium = objCondominiums.arrayCondominiums.findIndex((condominium) => condominium.podshopId === objCommonCosts.podshopId);
   if (rowNumberCondominium !== -1) {
     month = objCondominiums.arrayCondominiums[rowNumberCondominium].fromMonth;
   }
@@ -287,7 +286,7 @@ async function deleteCommonCostsRow(year) {
 
     // delete commoncosts row
     await objCommonCosts.deleteCommonCostsTable(commonCostId, objCommonCosts.user);
-    await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
+    await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId);
   }
 }
 */
@@ -302,7 +301,7 @@ async function deleteCommonCostsRow(year) {
     // delete commoncosts row
     let commonCostId = objCommonCosts.arrayCommonCosts[rowNumberCommonCosts]?.commonCostId ?? 0;
     await objCommonCosts.deleteCommonCostsTable(commonCostId, objCommonCosts.user);
-    await objCommonCosts.getHighestCommonCostId(objCommonCosts.podShopId);
+    await objCommonCosts.getHighestCommonCostId(objCommonCosts.podshopId);
 
     //commonCostId = objCommonCosts.arrayCommonCosts[0].commonCostId;
     // Check for empty array
@@ -310,7 +309,7 @@ async function deleteCommonCostsRow(year) {
     if (objCommonCosts.arrayCommonCosts.length > 0) commonCostId = objCommonCosts.arrayCommonCosts[0].commonCostId;
   }
 
-  await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
+  await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId);
 
   // Show filter
   showFilter(year);
@@ -358,12 +357,12 @@ async function updateCommonCostsRow(year) {
     } else {
 
       // Insert a commoncosts row
-      await objCommonCosts.insertCommonCostsTable(objCommonCosts.podShopId, objCommonCosts.user, year, commonCostSquareMeter, fixedCostAppartment);
-      await objCommonCosts.getHighestCommonCostId(objCommonCosts.podShopId);
+      await objCommonCosts.insertCommonCostsTable(objCommonCosts.podshopId, objCommonCosts.user, year, commonCostSquareMeter, fixedCostAppartment);
+      await objCommonCosts.getHighestCommonCostId(objCommonCosts.podshopId);
       commonCostId = objCommonCosts.arrayCommonCosts[0].commonCostId;
     }
 
-    await objCommonCosts.loadCommonCostsTable(objCommonCosts.podShopId);
+    await objCommonCosts.loadCommonCostsTable(objCommonCosts.podshopId);
 
     removeMessage();
 

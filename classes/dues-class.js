@@ -29,7 +29,7 @@ class Dues extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestDueId(podShopId) {
+  async getHighestDueId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
       : 'http://localhost:3001/dues';
@@ -42,7 +42,7 @@ class Dues extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestDueId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -53,8 +53,8 @@ class Dues extends PodShop {
   }
 
   // get dues
-  //async loadDuesTable(podShopId, accountId, appartmentId, fromDate, toDate, alternativArray = false) {
-  async loadDuesTable(podShopId) {
+  //async loadDuesTable(podshopId, accountId, appartmentId, fromDate, toDate, alternativArray = false) {
+  async loadDuesTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
@@ -70,7 +70,7 @@ class Dues extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -82,7 +82,7 @@ class Dues extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestDueId(podShopId) {
+  async getHighestDueId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/dues'
       : 'http://localhost:3001/dues';
@@ -95,7 +95,7 @@ class Dues extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestDueId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (dues)");
@@ -140,7 +140,7 @@ class Dues extends PodShop {
   }
 
   // insert due row in dues table
-  async insertDuesTable(podShopId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
+  async insertDuesTable(podshopId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
 
     const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3001/dues';
     try {
@@ -153,7 +153,7 @@ class Dues extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           appartmentId: appartmentId,
           user: user,
           accountId: accountId,
@@ -196,13 +196,13 @@ class Dues extends PodShop {
   }
 
   // get dues from start (20200101) to toDate
-  async getDues(podShopId, appartmentId, toDate) {
+  async getDues(podshopId, appartmentId, toDate) {
 
     let openingBalance = 0;
 
      this.arrayDues.forEach((due) => {
-      if ((due.condominium === podShopId)
-        && (due.condominium === podShopId)
+      if ((due.condominium === podshopId)
+        && (due.condominium === podshopId)
         && (due.appartmentId === appartmentId)
         && (due.date >= 20200101 && due.date <= toDate)) {
 

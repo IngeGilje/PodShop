@@ -2,9 +2,8 @@
 
 // Activate objects
 const today = new Date();
-const objAppartments = new Appartments('appartments');
-const objCondominiums = new Condominiums('condominiums');
 const objUsers = new Users('users');
+const objPodshops = new Podshops('podshops');
 
 const enableChanges = (objUsers.securityLevel > 5);
 const applicationName = "user";
@@ -20,7 +19,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objUsers.podShopId === 0) || (objUsers.user === null)) {
+    if ((objUsers.podshopId === 0) || (objUsers.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,10 +32,10 @@ async function main() {
       const html = objUsers.showMenu(objUsers.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await loadAllTables(objUsers.podShopId);
+      await loadAllTables(objUsers.podshopId);
 
       // Show filter
-      showFilter(objUsers.podShopId, objUsers.userId);
+      showFilter(objUsers.podshopId, objUsers.userId);
 
       // Show user
       showUser(objUsers.userId);
@@ -53,16 +52,16 @@ async function main() {
 // Events for users
 async function events() {
 
-  // Filter condominium
+  // Filter podshop
   document.addEventListener('change', async (event) => {
-    if (event.target.classList.contains('filterpodShopId')) {
+    if (event.target.classList.contains('filterpodshopId')) {
 
-      const podShopId = Number(document.querySelector('.filterpodShopId').value);
+      const podshopId = Number(document.querySelector('.filterpodshopId').value);
 
-      await loadAllTables(podShopId);
+      await loadAllTables(podshopId);
 
       // Show filter
-      showFilter(podShopId, 0);
+      showFilter(podshopId, 0);
 
       // Show user
       const userId = Number(document.querySelector('.filterUserId').value);
@@ -74,11 +73,11 @@ async function events() {
   document.addEventListener('change', async (event) => {
     if (event.target.classList.contains('filterUserId')) {
 
-      const podShopId = Number(document.querySelector('.filterpodShopId').value);
+      const podshopId = Number(document.querySelector('.filterpodshopId').value);
       const userId = Number(document.querySelector('.filterUserId').value);
 
       // Show filter
-      showFilter(podShopId, userId)
+      showFilter(podshopId, userId)
 
       // Show user
       showUser(userId);
@@ -160,13 +159,13 @@ async function events() {
 }
 
 // Show filter
-function showFilter(podShopId, userId) {
+function showFilter(podshopId, userId) {
 
   // Start filter
   let html = startBoxFilter("Bruker");
 
-  // Show condominiums
-  html += objCondominiums.showSelectedCondominiumsNew('filterpodShopId', 'Sameie', podShopId, '', '', enableChanges);
+  // Show podshops
+  html += objPodshops.showSelectedPodshopsNew('filterpodshopId', 'podShop', podshopId, '', '', enableChanges);
 
   // Show users
   html += objUsers.showSelectedUsersNew('filterUserId', 'Bruker', userId, '', '', true);
@@ -184,19 +183,9 @@ function showUser(userId) {
 
   let html = startGrid('Bruker');
 
-  // appartmentId
-  const appartmentId = objUsers.arrayUsers[rowNumberUser]?.appartmentId ?? 0;
-  html += objAppartments.showSelectedAppartmentsNew('appartmentId', 'Leilighet', appartmentId, '', 'Velg leilighet', enableChanges);
-  html += "<div></div>";
-
   // email
   const email = objUsers.arrayUsers[rowNumberUser]?.email ?? '';
   html += inputText('email', 'E-mail', email, 45, enableChanges);
-
-  // Activ user?
-  let resident = objUsers.arrayUsers[rowNumberUser]?.resident ?? '';
-  resident = (resident === 'Y') ? 'Ja' : 'Nei';
-  html += inputValues('resident', 'Beboer', enableChanges, resident, 'Nei', 'Ja');
 
   // first Name
   const firstName = objUsers.arrayUsers[rowNumberUser]?.firstName ?? '';
@@ -245,12 +234,6 @@ async function updateUserRow(userId) {
   if (userId === '') userId = -1;
   userId = Number(userId);
   const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, -1, objUsers.nineNine);
-
-  // resident
-  let resident = document.querySelector('.resident').value;
-  if (resident === 'Ja') resident = 'Y';
-  if (resident === 'Nei') resident = 'N';
-  const validResident = validateValuesNew('resident', 'Ugyldig beboertype', resident, 'Y', 'N')
 
   // email
   const email = document.querySelector('.email').value;
@@ -308,23 +291,23 @@ async function updateUserRow(userId) {
     && validPhone && validSecurityLevel && validPassword) {
 
     document.querySelector('.showMessage').style.display = "none";
-    const podShopId = Number(document.querySelector(".filterpodShopId").value)
+    const podshopId = Number(document.querySelector(".filterpodshopId").value)
 
     // Check if the userId exist
     const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === userId);
     if (rowNumberUser !== -1) {
 
       // update the users row
-      await objUsers.updateUsersTable(podShopId, resident, objUsers.user, email, userId, appartmentId, firstName, lastName, phone);
+      await objUsers.updateUsersTable(podshopId, objUsers.user, email, userId, appartmentId, firstName, lastName, phone);
     } else {
 
       // Insert a accounts row
-      await objUsers.insertUsersTable(resident, podShopId, objUsers.user, email, appartmentId, firstName, lastName, phone, securityLevel, password);
-      await objUsers.getHighestUserId(podShopId);
+      await objUsers.insertUsersTable(podshopId, objUsers.user, email, appartmentId, firstName, lastName, phone, securityLevel, password);
+      await objUsers.getHighestUserId(podshopId);
       userId = objUsers.arrayUsers.at[-1].userId;
     }
 
-    await objUsers.loadUsersTable(podShopId, resident, objUsers.nineNine);
+    await objUsers.loadUsersTable(podshopId);
 
     removeMessage();
 
@@ -333,7 +316,7 @@ async function updateUserRow(userId) {
     }
 
     // Show filter
-    showFilter(podShopId, userId);
+    showFilter(podshopId, userId);
 
     // Show user
     showUser(userId);
@@ -343,7 +326,7 @@ async function updateUserRow(userId) {
 // Delete users row
 async function deleteUsersRow(userId) {
 
-  const podShopId = Number(document.querySelector(".filterpodShopId").value)
+  const podshopId = Number(document.querySelector(".filterpodshopId").value)
 
   // Check if users row exist
   const rowNumberUsers = objUsers.arrayUsers.findIndex(user => user.userId === userId);
@@ -351,20 +334,17 @@ async function deleteUsersRow(userId) {
 
     // delete users row
     await objUsers.deleteUsersTable(userId, objUsers.user);
-    await objUsers.getHighestUserId(podShopId);
+    await objUsers.getHighestUserId(podshopId);
 
     // Check for empty array
     userId = 0;
     if (objUsers.arrayUsers.length > 0) userId = objUsers.arrayUsers[0].userId;
   }
 
-  const resident = (enableChanges)
-    ? "A"
-    : "Y";
-  await objUsers.loadUsersTable(podShopId, resident, objUsers.nineNine);
+  await objUsers.loadUsersTable(podshopId);
 
   // Show filter
-  showFilter(podShopId, userId);
+  showFilter(podshopId, userId);
 
   // Show user
   showUser(userId);
@@ -390,9 +370,6 @@ function resetValues() {
   // reset phone number
   document.querySelector('.phone').value = '';
 
-  // resident
-  document.querySelector('.resident').value = '';
-
   // securityLevel
   document.querySelector('.securityLevel').value = 1;
 
@@ -407,13 +384,8 @@ function resetValues() {
 }
 
 // load all tables 
-async function loadAllTables(podShopId) {
+async function loadAllTables(podshopId) {
 
-  const resident = (enableChanges)
-    ? "A"
-    : "Y";
-
-  await objUsers.loadUsersTable(podShopId, resident, objUsers.nineNine);
-  await objCondominiums.loadCondominiumsTable(podShopId);
-  await objAppartments.loadAppartmentsTable(podShopId);
+  await objUsers.loadUsersTable(podshopId);
+  await objPodshops.loadpodshopsTable(podshopId);
 };

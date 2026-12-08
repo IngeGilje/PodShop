@@ -19,7 +19,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objAppartments.podShopId === 0) || (objAppartments.user === null)) {
+    if ((objAppartments.podshopId === 0) || (objAppartments.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -32,9 +32,8 @@ async function main() {
       const html = objAppartments.showMenu(objAppartments.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objAppartments.podShopId, resident, objAppartments.nineNine);
-      await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
+      await objUsers.loadUsersTable(objAppartments.podshopId);
+      await objAppartments.loadAppartmentsTable(objAppartments.podshopId);
 
       //let appartmentId = 0;
       //if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments.at(-1)?.appartmentId;
@@ -236,7 +235,7 @@ async function updateAppartmentRow(appartmentId) {
 
   // validate address2
   const address2 = document.querySelector('.address2').value;
-  const validAddress2 = validateText('address2', 'Ugyldig Adresse', address2, 0, 45);
+  const validAddress2 = validateText('address2', 'Ugyldig Adresse 2', address2, 0, 45);
 
   // validate postalCode
   const postalCode = document.querySelector('.postalCode').value;
@@ -263,12 +262,12 @@ async function updateAppartmentRow(appartmentId) {
     } else {
 
       // Insert the appartment row in appartment table
-      await objAppartments.insertAppartmentTable(objAppartments.podShopId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
-      await objAppartments.getHighestAppartmentd(objAppartments.podShopId);
+      await objAppartments.insertAppartmentTable(objAppartments.podshopId, objAppartments.user, name, street, address2, postalCode, city, squareMeters);
+      await objAppartments.getHighestAppartmentd(objAppartments.podshopId);
       appartmentId = objAppartments.arrayAppartments[0].appartmentId;
     }
 
-    await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
+    await objAppartments.loadAppartmentsTable(objAppartments.podshopId);
 
     removeMessage();
 
@@ -323,14 +322,14 @@ async function deleteAppartmentRow(appartmentId) {
 
     // delete appartment row
     await objAppartments.deleteAppartmentTable(appartmentId, objAppartments.user);
-    await objAppartments.getHighestAppartmentd(objAppartments.podShopId);
+    await objAppartments.getHighestAppartmentd(objAppartments.podshopId);
 
     // Check for empty array
     appartmentId = 0;
     if (objAppartments.arrayAppartments.length > 0) appartmentId = objAppartments.arrayAppartments[0].appartmentId;
   }
 
-  await objAppartments.loadAppartmentsTable(objAppartments.podShopId);
+  await objAppartments.loadAppartmentsTable(objAppartments.podshopId);
 
   // Show filter
   showFilter(appartmentId);

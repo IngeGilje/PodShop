@@ -83,7 +83,7 @@ class Transactions extends PodShop {
 
   /*
   // get transactions
-  async loadTransactionsTable(orderBy, podShopId, deleted, appartmentId, accountId, projectId, amount, fromDate, toDate, alternativeArray = false) {
+  async loadTransactionsTable(orderBy, podshopId, deleted, appartmentId, accountId, projectId, amount, fromDate, toDate, alternativeArray = false) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -100,7 +100,7 @@ class Transactions extends PodShop {
         body: JSON.stringify({
           action: 'select',
           orderBy: orderBy,
-          podShopId: podShopId,
+          podshopId: podshopId,
           deleted: deleted,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -122,7 +122,7 @@ class Transactions extends PodShop {
   */
 
   // load transactions from transactions table
-  async loadTransactionsTable(podShopId) {
+  async loadTransactionsTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -137,7 +137,7 @@ class Transactions extends PodShop {
         },
         body: JSON.stringify({
           action: 'select',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
 
@@ -150,7 +150,7 @@ class Transactions extends PodShop {
   }
 
   // get last row in transactions table
-  async loadLastRowTransactionsTable(podShopId) {
+  async loadLastRowTransactionsTable(podshopId) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -166,7 +166,7 @@ class Transactions extends PodShop {
         },
         body: JSON.stringify({
           action: 'selectLastRow',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (Transactions)");
@@ -178,7 +178,7 @@ class Transactions extends PodShop {
 
 
   // update transactions row
-  async updateTransactionsTable(transactionId, podShopId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text) {
+  async updateTransactionsTable(transactionId, podshopId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -193,7 +193,7 @@ class Transactions extends PodShop {
         body: JSON.stringify({
           action: 'update',
           transactionId: transactionId,
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -239,7 +239,7 @@ class Transactions extends PodShop {
   }
 
   // insert Transactions row
-  async insertTransactionsTable(podShopId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, imported = 'Y') {
+  async insertTransactionsTable(podshopId, user, appartmentId, accountId, projectId, income, payment, kilowattHour, date, text, imported = 'Y') {
 
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
@@ -254,7 +254,7 @@ class Transactions extends PodShop {
         },
         body: JSON.stringify({
           action: 'insert',
-          podShopId: podShopId,
+          podshopId: podshopId,
           user: user,
           appartmentId: appartmentId,
           accountId: accountId,
@@ -334,7 +334,7 @@ class Transactions extends PodShop {
     let openingBalance = 0;
 
     //const orderBy = 'date ASC';
-    //await this.loadTransactionsTable(orderBy, podShopId, 'N', appartmentId, this.nineNine, this.nineNine, 0, 20200101, toDate, true);
+    //await this.loadTransactionsTable(orderBy, podshopId, 'N', appartmentId, this.nineNine, this.nineNine, 0, 20200101, toDate, true);
     this.arrayTransactions.forEach((transaction) => {
 
       if ((transaction.deleted === "N")
@@ -351,7 +351,7 @@ class Transactions extends PodShop {
   */
 
   // Get the highest ID in the table
-  async getHighestTransactionId(podShopId) {
+  async getHighestTransactionId(podshopId) {
     const URL = (this.serverStatus === 1)
       ? '/api/transactions'
       : 'http://localhost:3001/transactions';
@@ -364,7 +364,7 @@ class Transactions extends PodShop {
         },
         body: JSON.stringify({
           action: 'highestTransactionId',
-          podShopId: podShopId
+          podshopId: podshopId
         })
       });
       if (!response.ok) throw new Error("Network error (accounts)");
@@ -380,7 +380,7 @@ class Transactions extends PodShop {
 
     // get opening balance
     let bankBalance = 0;
-    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.podShopId === objTransactions.podShopId);
+    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.podshopId === objTransactions.podshopId);
     if (rowNumberBankAccount !== -1) bankBalance += Number(objBankAccounts.arrayBankAccounts[rowNumberBankAccount].openingBalance);
 
     // get opening date

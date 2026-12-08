@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objOrders.podShopId === 0) || (objOrders.user === null)) {
+    if ((objOrders.podshopId === 0) || (objOrders.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,9 +33,8 @@ async function main() {
       const html = objOrders.showMenu(objOrders.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(objOrders.podShopId, resident, objOrders.nineNine);
-      await objOrders.loadOrdersTable(objOrders.podShopId);
+      await objUsers.loadUsersTable(objOrders.podshopId);
+      await objOrders.loadOrdersTable(objOrders.podshopId);
 
       let orderId = 0;
       if (objOrders.arrayOrders.length > 0) orderId = objOrders.arrayOrders[0].orderId;
@@ -236,12 +235,12 @@ async function updateOrdersRow(orderId) {
     } else {
 
       // Insert a orders row
-      await objOrders.insertOrdersTable(objOrders.podShopId, objOrders.user, userId, header, description, image, price);
-      await objOrders.getHighestorderId(objOrders.podShopId);
+      await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, userId, header, description, image, price);
+      await objOrders.getHighestorderId(objOrders.podshopId);
       orderId = objOrders.arrayOrders.at(-1)?.orderId ?? 0;
     }
 
-    await objOrders.loadOrdersTable(objOrders.podShopId);
+    await objOrders.loadOrdersTable(objOrders.podshopId);
 
     removeMessage();
 
@@ -296,14 +295,14 @@ async function deleteItemRow(orderId) {
 
     // delete orders row
     await objOrders.deleteOrdersTable(orderId, objOrders.user);
-    await objOrders.getHighestItemsId(objOrders.podShopId);
+    await objOrders.getHighestItemsId(objOrders.podshopId);
 
     // Check for empty array
     orderId = 0;
     if (objOrders.arrayOrders.length > 0) orderId = objOrders.arrayOrders[0].orderId;
   }
 
-  await objOrders.loadOrdersTable(objOrders.podShopId);
+  await objOrders.loadOrdersTable(objOrders.podshopId);
 
   // Show filter
   showFilter(orderId);
@@ -333,8 +332,8 @@ async function checkLogin() {
       if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
 
         // The sessionStorage object stores data for only one session
-        window.sessionStorage.setItem("podShopId", objUsers.arrayUsers[rowNumberUser].podShopId);
-        //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].podShopId);
+        window.sessionStorage.setItem("podshopId", objUsers.arrayUsers[rowNumberUser].podshopId);
+        //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].podshopId);
         window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);

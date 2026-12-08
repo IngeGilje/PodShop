@@ -7,7 +7,7 @@ const objArticles = new Articles('articles');
 
 const enableChanges = (objArticles.securityLevel > 5);
 const applicationName = "article";
-const podShopId = 2;
+const podshopId = 2;
 
 // Exit application if no activity for 1 hour
 exitIfNoActivity();
@@ -20,7 +20,7 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
-    if ((objArticles.podShopId === 0) || (objArticles.user === null)) {
+    if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
@@ -33,9 +33,8 @@ async function main() {
       const html = objArticles.showMenu(objArticles.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      const resident = 'Y';
-      await objUsers.loadUsersTable(podShopId, resident, objArticles.nineNine);
-      await objArticles.loadArticlesTable(podShopId);
+      await objUsers.loadUsersTable(podshopId);
+      await objArticles.loadArticlesTable(podshopId);
 
       let articleId = 0;
       if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;

@@ -1,6 +1,6 @@
 // PodShop
 // class for all applications for the PodShop system
-class PodShop {
+class Podshop {
 
   constructor(applicationName) {
 
@@ -33,7 +33,7 @@ class PodShop {
   minusNineNine = -999999998;
 
   // User info
-  podShopId = Number(sessionStorage.getItem("podShopId"));
+  podshopId = Number(sessionStorage.getItem("podshopId"));
   user = sessionStorage.getItem("user");
   securityLevel = Number(sessionStorage.getItem("securityLevel"));
   userId = Number(sessionStorage.getItem("userId"));
