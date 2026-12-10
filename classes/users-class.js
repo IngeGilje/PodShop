@@ -168,7 +168,7 @@ class Users extends Podshop {
   }
 
   // update user row in users table
-  async updateUsersTable(podshopId,user, email, userId, appartmentId, firstName, lastName, phone) {
+  async updateUsersTable(podshopId,user, email, userId,firstName, lastName, phone) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -187,7 +187,6 @@ class Users extends Podshop {
           podshopId: podshopId,
           email: email,
           userId: userId,
-          appartmentId: appartmentId,
           firstName: firstName,
           lastName: lastName,
           phone: phone
@@ -230,7 +229,7 @@ class Users extends Podshop {
   }
 
   // insert user row in users table
-  async insertUsersTable(podshopId, user, email, appartmentId, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(podshopId, user, email, firstName, lastName, phone, securityLevel, password) {
 
     const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3001/users';
     try {
@@ -245,7 +244,6 @@ class Users extends Podshop {
           podshopId: podshopId,
           user: user,
           email: email,
-          appartmentId: appartmentId,
           firstName: firstName,
           lastName: lastName,
           phone: phone,

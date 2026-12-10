@@ -32,7 +32,8 @@ async function main() {
       const html = objUsers.showMenu(objUsers.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
 
-      await loadAllTables(objUsers.podshopId);
+      await objUsers.loadUsersTable(objPodshops.podshopId);
+      await objPodshops.loadPodshopsTable(objPodshops.podshopId);
 
       // Show filter
       showFilter(objUsers.podshopId, objUsers.userId);
@@ -58,7 +59,8 @@ async function events() {
 
       const podshopId = Number(document.querySelector('.filterpodshopId').value);
 
-      await loadAllTables(podshopId);
+      await objUsers.loadUsersTable(objPodshops.podshopId);
+      await objPodshops.loadPodshopsTable(objPodshops.podshopId);
 
       // Show filter
       showFilter(podshopId, 0);
@@ -122,7 +124,7 @@ async function events() {
       const userId = Number(document.querySelector('.filterUserId').value);
       await deleteUsersRow(userId);
       //document.querySelector('.showDialog').style.display = "none";
-       const dialog = document.querySelector('.dialog');
+      const dialog = document.querySelector('.dialog');
       dialog.close();
     };
   });
@@ -132,7 +134,7 @@ async function events() {
     if (event.target.classList.contains('cancelButton')) {
 
       //document.querySelector('.showDialog').style.display = "none";
-       const dialog = document.querySelector('.dialog');
+      const dialog = document.querySelector('.dialog');
       dialog.close();
     };
   });
@@ -162,10 +164,7 @@ async function events() {
 function showFilter(podshopId, userId) {
 
   // Start filter
-  let html = startBoxFilter("Bruker");
-
-  // Show podshops
-  html += objPodshops.showSelectedPodshopsNew('filterpodshopId', 'podShop', podshopId, '', '', enableChanges);
+  let html = startBoxFilter();
 
   // Show users
   html += objUsers.showSelectedUsersNew('filterUserId', 'Bruker', userId, '', '', true);
@@ -186,6 +185,7 @@ function showUser(userId) {
   // email
   const email = objUsers.arrayUsers[rowNumberUser]?.email ?? '';
   html += inputText('email', 'E-mail', email, 45, enableChanges);
+  html += "<div></div>";
 
   // first Name
   const firstName = objUsers.arrayUsers[rowNumberUser]?.firstName ?? '';
@@ -199,14 +199,13 @@ function showUser(userId) {
   const phone = objUsers.arrayUsers[rowNumberUser]?.phone ?? '';
   html += inputText('phone', 'Telefonnummer', phone, 20, enableChanges);
 
-  // security level
-  const securityLevel = objUsers.arrayUsers[rowNumberUser]?.securityLevel ?? 0;
-  html += showSelectedNumbers('securityLevel', 'Sikkerhetsnivå', Number(securityLevel), 1, 9, enableChanges);
-
   // password 
   const password = objUsers.arrayUsers[rowNumberUser]?.password ?? '';
   html += inputText('password', 'Passord', password, 45, enableChanges);
-  html += "<div></div>";
+
+  // security level
+  const securityLevel = objUsers.arrayUsers[rowNumberUser]?.securityLevel ?? 0;
+  html += showSelectedNumbers('securityLevel', 'Sikkerhetsnivå', Number(securityLevel), 1, 9, enableChanges);
 
   html += endGrid();
 
@@ -263,10 +262,6 @@ async function updateUserRow(userId) {
     showMessage('Ugyldig email.');
   }
 
-  // appartmentId
-  const appartmentId = Number(document.querySelector('.appartmentId').value);
-  const validCondoId = validateIntervalNew('appartmentId', 'Ugyldig Leilighet', appartmentId, 0, objUsers.nineNine);
-
   // validate firstName
   const firstName = document.querySelector('.firstName').value;
   const validFirstName = validateText('firstName', 'Ugyldig fornavn', firstName, 3, 45);
@@ -287,27 +282,26 @@ async function updateUserRow(userId) {
   const password = document.querySelector('.password').value;
   const validPassword = validateText('password', 'Ugyldig passord', password, 5, 45);
 
-  if (validUserId && validEmail && validCondoId && validFirstName && validLastName
+  if (validUserId && validEmail && validFirstName && validLastName
     && validPhone && validSecurityLevel && validPassword) {
 
     document.querySelector('.showMessage').style.display = "none";
-    const podshopId = Number(document.querySelector(".filterpodshopId").value)
 
     // Check if the userId exist
     const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === userId);
     if (rowNumberUser !== -1) {
 
       // update the users row
-      await objUsers.updateUsersTable(podshopId, objUsers.user, email, userId, appartmentId, firstName, lastName, phone);
+      await objUsers.updateUsersTable(objUsers.podshopId, objUsers.user, email, userId, firstName, lastName, phone);
     } else {
 
       // Insert a accounts row
-      await objUsers.insertUsersTable(podshopId, objUsers.user, email, appartmentId, firstName, lastName, phone, securityLevel, password);
-      await objUsers.getHighestUserId(podshopId);
-      userId = objUsers.arrayUsers.at[-1].userId;
+      await objUsers.insertUsersTable(objUsers.podshopId, objUsers.user, email, firstName, lastName, phone, securityLevel, password);
+      await objUsers.getHighestUserId(objUsers.userId);
+      userId = objUsers.arrayUsers.at(-1)?.userId ?? 0;
     }
 
-    await objUsers.loadUsersTable(podshopId);
+    await objUsers.loadUsersTable(objPodshops.podshopId);
 
     removeMessage();
 
@@ -316,7 +310,7 @@ async function updateUserRow(userId) {
     }
 
     // Show filter
-    showFilter(podshopId, userId);
+    showFilter(objPodshops.podshopId, userId);
 
     // Show user
     showUser(userId);
@@ -334,14 +328,14 @@ async function deleteUsersRow(userId) {
 
     // delete users row
     await objUsers.deleteUsersTable(userId, objUsers.user);
-    await objUsers.getHighestUserId(podshopId);
+    await objUsers.getHighestUserId(objPodshops.podshopId);
 
     // Check for empty array
     userId = 0;
     if (objUsers.arrayUsers.length > 0) userId = objUsers.arrayUsers[0].userId;
   }
 
-  await objUsers.loadUsersTable(podshopId);
+  await objUsers.loadUsersTable(objPodshops.podshopId);
 
   // Show filter
   showFilter(podshopId, userId);
@@ -357,9 +351,6 @@ function resetValues() {
 
   // reset e-mail
   document.querySelector('.email').value = '';
-
-  // reset appartment Id
-  document.querySelector('.appartmentId').value = 0;
 
   // reset first name
   document.querySelector('.firstName').value = '';
@@ -382,10 +373,3 @@ function resetValues() {
     disableButton('delete', true);
   }
 }
-
-// load all tables 
-async function loadAllTables(podshopId) {
-
-  await objUsers.loadUsersTable(podshopId);
-  await objPodshops.loadpodshopsTable(podshopId);
-};

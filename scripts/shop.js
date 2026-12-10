@@ -7,7 +7,6 @@ const objArticles = new Articles('articles');
 
 const enableChanges = (objArticles.securityLevel > 5);
 const applicationName = "article";
-const podshopId = 2;
 
 // Exit application if no activity for 1 hour
 exitIfNoActivity();
@@ -19,6 +18,20 @@ async function main() {
   // Check if server is running
   if (await objUsers.checkServer()) {
 
+    await objUsers.loadUsersTable(objArticles.podshopId);
+
+    // Check for valid user
+    if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
+
+      // get userId
+      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === "guest@guest.guest");
+      if (rowNumberUser !== -1) {
+
+        objArticles.podshopId = objUsers.arrayUsers[rowNumberUser].podshopId;
+        objArticles.user = objUsers.arrayUsers[rowNumberUser].email;
+      }
+    }
+
     // Validate LogIn
     if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
 
@@ -29,12 +42,14 @@ async function main() {
       window.location.href = URL;
     } else {
 
+      /*
       // Show vertical menu
       const html = objArticles.showMenu(objArticles.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
+      */
 
-      await objUsers.loadUsersTable(podshopId);
-      await objArticles.loadArticlesTable(podshopId);
+      //await objUsers.loadUsersTable(objArticles.podshopId);
+      await objArticles.loadArticlesTable(objArticles.podshopId);
 
       let articleId = 0;
       if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
@@ -48,6 +63,7 @@ async function main() {
       // Events
       events();
     }
+
   } else {
 
     showMessage('Server er ikke startet.');
@@ -66,11 +82,11 @@ async function events() {
     };
   });
 
-  // update sum
+  // add quantity
   document.addEventListener('click', async (event) => {
-    if ([...event.target.classList].some(cls => cls.startsWith('quantity'))) {
+    if ([...event.target.classList].some(cls => cls.startsWith('plus'))) {
 
-      const arrayPrefixes = ['quantity'];
+      const arrayPrefixes = ['plus'];
 
       // Find the first matching class
       const className = arrayPrefixes
@@ -86,7 +102,9 @@ async function events() {
       }
 
       // quantity
-      const quantity = Number(document.querySelector(`.quantity${articleId}`).value);
+      let quantity = Number(document.querySelector(`.quantity${articleId}`).value);
+      quantity++;
+      document.querySelector(`.quantity${articleId}`).value = String(quantity);
 
       // Price
       let price = document.querySelector(`.price${articleId}`).textContent.trim();
@@ -94,7 +112,7 @@ async function events() {
 
       // Sum
       let sum = quantity * price;
-      document.querySelector(`.sum${articleId}`).textContent = String(sum).trim();
+      document.querySelector(".orderTotal").textContent = String(sum).trim();
     };
   });
 
@@ -127,8 +145,10 @@ async function events() {
 // Show filter
 function showFilter(articleId) {
 
+  return;
+
   // Start filter
-  let html = startBoxFilter("Artikler");
+  let html = startBoxFilter("Articles");
 
   // Show articles
   const className = "filterArticleId";
@@ -142,46 +162,17 @@ function showFilter(articleId) {
 // Show articles
 function podShop() {
 
-  let html = startGrid('Artikler');
+  html = showHeader();
 
-  // row number articles array
+  // articles array
   objArticles.arrayArticles.forEach((article) => {
 
-    html += startGridArticles();
-    const header = article?.header ?? '';
-    html += showHeader(header);
-
-    const image = article?.image ?? '';
-    html += showImage(image);
-
-    const description = article?.description ?? '';
-    html += showDescription(description);
-
-    let price = article?.price ?? '';
-    price = formatNumberToNorAmount(price);
-    className = `price${article.articleId}`;
-    html += showPrice(className, price);
-
-    className = `quantity${article.articleId}`;
-    html += inputQuantity(className);
-
-    // Sum
-    className = `sum${article.articleId}`;
-    html += showSum(className, 0);
-
-    html += endGridArticles();
-    html += "<div></div>";
+    const price = formatNumberToNorAmount(article.price);
+    html += showProduct(article.articleId, article.image, article.header, article.description, price);
   });
 
-  // Start buttons
-  html += startButtons();
+  html += showSelection();
 
-  html += inputButton("shoppingcart secondary", "Legg i Handlekurv", "submit");
-
-  // End buttons
-  html += endButtons();
-
-  html += endGrid();
-
+  html += showFooter();
   document.querySelector('.showArticles').innerHTML = html;
 }

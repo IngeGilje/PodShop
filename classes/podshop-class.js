@@ -39,13 +39,7 @@ class Podshop {
   userId = Number(sessionStorage.getItem("userId"));
 
   // array of horizontal articles menu
-  arrayMenuItems = [
-    {
-      applicationName: 'shop.html',
-      className: "shop",
-      text: "Podshop",
-      securityLevel: 1
-    },
+  arrayMenuArticles = [
     {
       applicationName: 'article.html',
       className: "article",
@@ -53,8 +47,8 @@ class Podshop {
       securityLevel: 6
     },
     {
-      applicationName: 'shop.html',
-      className: "shop",
+      applicationName: 'article.html',
+      className: "article",
       text: "Menyvalg",
       securityLevel: 1
     },
@@ -87,6 +81,12 @@ class Podshop {
 
   // menu array for podShop
   arrayMenuPodShop = [
+    {
+      applicationName: 'shop.html',
+      className: "shop",
+      text: "Podshop",
+      securityLevel: 1
+    },
     {
       applicationName: 'podshop.html',
       className: "podshop",
@@ -522,38 +522,6 @@ class Podshop {
     >`;
   }
 
-  /*
-  // Initializing of a table
-  initializeTable(columnWidths) {
-
-    // Calculate total table width
-    let tableWidth = 0;
-    columnWidths.forEach((columnWidth) => {
-      tableWidth += (columnWidth + 10);
-    });
-
-    let html = `
-    <!-- start initializeTable -->
-    <div class="table-container">
-      <table 
-        class="transaction-table"
-      >
-    `;
-
-    html += '<colgroup>';
-
-    columnWidths.forEach((columnWidth) => {
-      html += `<col style="width: ${columnWidth}px;">`;
-    });
-
-    html += `
-      </colgroup>
-    <!-- end initializeTable -->
-    `;
-    return html;
-  }
-  */
-
   // end table header
   endTableHeader() {
 
@@ -721,9 +689,9 @@ class Podshop {
       >
     `;
 
-    html += this.showVerticalMenu('articles', this.arrayMenuItems, "Artikler", securityLevel);
     //html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
     html += this.showVerticalMenu('podShop', this.arrayMenuPodShop, "podShop", securityLevel);
+    html += this.showVerticalMenu('articles', this.arrayMenuArticles, "Artikler", securityLevel);
     html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
     //html += this.showVerticalMenu('transaction', this.arrayMenuAccounting, "Transaksjoner", securityLevel);
     //html += this.showVerticalMenu('due', this.arrayMenuDue, "Forfall", securityLevel);
@@ -1233,11 +1201,6 @@ function formatNorAmountToNumber(amount) {
 
     // decimal number
     [kroner, ore] = amount.split('.');
-    /*
-    ore = (ore.length === 1)
-      ? ore + '0'
-      : '00';
-    */
     if (ore.length === 1) ore = ore + '0';
   } else {
     if (amount.includes(',')) {
@@ -1253,42 +1216,6 @@ function formatNorAmountToNumber(amount) {
 
   return Number(kroner + ore);
 }
-
-/*
-// Format amount
-function formatAmount() {
-  let value = amountInput.value.replace(/\D/g, '');
- 
-  if (!value) {
-    amountInput.value = '';
-    return;
-  }
- 
-  while (value.length < 3) {
-    value = '0' + value;
-  }
- 
-  const decimals = value.slice(-2);
-  let integerPart = value.slice(0, -2);
- 
-  integerPart = integerPart.replace(/^0+/, '') || '0';
- 
-  integerPart = integerPart.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ' '
-  );
- 
-  amountInput.value = `${integerPart},${decimals}`;
-}
-*/
-
-/*
-// Format norwegian date (11.05.1983) to number (19830511)
-function formatDateToNumber(norDate) {
- 
-  return norDate.substring(6,) + norDate.substring(3, 5) + norDate.substring(0, 2);
-}
-*/
 
 // Generate password
 function generatePassword(passwordLength, includeLowercase, includeUppercase, includeNumbers, includeSymbols) {
@@ -1372,10 +1299,8 @@ function exitIfNoActivity() {
   document.addEventListener(event, exitIfNoActivity);
 });
 
-// Edit tables
-
 // Start filter
-function startBoxFilter(label) {
+function startBoxFilter() {
 
   return `
     <!-- start startBoxFilter -->
@@ -1392,10 +1317,7 @@ function startBoxFilter(label) {
     >
       <div 
         class="field">
-        <label>
-          ${label}
-        </label>
-        <!-- end startBoxFilter -->
+    <!-- end startBoxFilter -->
   `;
 }
 
@@ -1431,43 +1353,6 @@ function inputGridWideText(className, label, text, maxLength, rows) {
     </div>
   `;
 }
-
-/*
-html += `
-    <p>
-      ${description}
-    </p>
-    <div 
-      class="price"
-      id="price"
-    >
-      Pris: 
-      <strong>
-        ${price}
-      </strong>
-    </div>
-    <div 
-      class="quantity"
-    >
-    <span
-    >
-      Antall: 
-    </span>
-
-    <span>
-
-      <input
-        type="number"
-        class="${classNameQuantity}"
-        value="${quantity}"
-        readonly
-      >
-    </span>
-  </div>
-`;
-}
-*/
-
 
 // Table
 function tableHeader(...texts) {
@@ -1528,7 +1413,9 @@ function startTable(header, underHeader) {
           aria-label="${underHeader}"
           tabindex="0"
         >
-        <table class="transaction-table">
+        <table 
+          class="transaction-table"
+        >
     <!-- end startTable -->
   `;
   return html;
@@ -2090,149 +1977,168 @@ function startGrid(text) {
   `;
 }
 
-// start grid description
-function startGridArticles() {
+function showHeader() {
 
-  html = `
-  <!-- start startGridArticles -->
+  return `
+  <!-- start showHeader -->
+  <header class="shop-header">
+    <div class="shop-nav">
+      <span class="shop-logo">PodShop.</span>
+      <span class="shop-count"><i class="bi bi-bag" aria-hidden="true"></i> <output id="itemCount">0</output>
+        selected</span>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="heading">
+      <span class="eyebrow">Podbike FRIKAR</span>
+      <h1 id="heading">Explore our products.</h1>
+      <p>Select your products and choose the quantity.</p>
+    </section>
+    <form id="productForm">
+      <div class="grid grid-form">
+    <!-- end showHeader -->
+  `;
+}
+
+function showProduct(article,image,header,description,price) {
+
+  return `
+    <!-- start showProduct -->
     <div 
       class="field"
     >
-      <article 
+      <article
         class="product"
       >
-  <!-- end startGridArticles -->
-    `;
-  return html;
-}
-
-// show header
-function showHeader(header) {
-
-  html = `
-    <!-- start showHeader -->
-        <h2>
-          ${header}
-        </h2>
-    <!-- end showHeader -->
-  `;
-  return html;
-}
-
-// show image
-function showImage(image) {
-
-  html = `
-    <!-- start showImage -->
         <div 
           class="photo"
         >
-          <img
-            src="http://localhost:8080/images/${image}" 
-            alt="Ukjent bilde" 
-            width="250"
-            onerror="this.hidden=true;this.parentElement.textContent='Bilde er ikke tilgjengelig';"
-          >
-        </div>
-    <!-- end showImage -->
-  `;
-  return html;
-}
-
-// show description
-function showDescription(description) {
-
-  html = `
-    <!-- start showDescription -->
-        <h4>
-          ${description}
-        </h4>
-    <!-- end showDescription -->
-  `;
-  return html;
-}
-
-// show price
-function showPrice(className, price) {
-
-  html = `
-    <!-- start showPrice -->
-        <strong>
-          NOK Pris: 
-          <output
-            class=${className}
-          >
-            ${price}
-          </output>
-        </strong>
-    <!-- end showPrice -->
-  `;
-  return html;
-}
-
-// input quantity
-function inputQuantity(className) {
-
-  html = `
-    <!-- start inputQuantity -->
-    <div>
-    <span 
-      class="brand"
-    >
-    <label 
-      for="${className}"
-    >
-      Antall:
-    </label>
-
-      <input
-          class="${className} number"
-          value="0"
-          type="number"
-          id="${className}"
-          min="0"
-          max="25"
-      >
-    </span>
-    </div>
-    <!-- end inputQuantity -->
-  `;
-  return html;
-}
-
-// show sum
-function showSum(className, sum) {
-
-  html = `
-    <!-- start showSum -->
-        <strong>
-          NOK Sum Vare: 
-          <output
-            class=${className}
-          >
-            ${sum}
-          </output>
-        </strong>
-    <!-- end showSum -->
-  `;
-  return html;
-}
-
-function endGridArticles() {
-
-  html = `
-    <!-- start endGridArticles -->
+        <img 
+          src="http://localhost:8080/images/${image}"
+          alt="Podbike FRIKAR" 
+          onerror="this.parentElement.textContent='Bilde er ikke tilgjengelig';"
+        >
+            </div>
+            <div class="details">
+              <h2>${header}</h2>
+              <p 
+                class="description"
+              >
+                ${description}
+              </p>
+              <div class="purchase">
+                <div>
+                  <span 
+                    class="price-label"
+                  >
+                    Price
+                  </span>
+                  <strong 
+                    class="price"
+                  >
+                    <output 
+                      class="price${article}"
+                    >
+                      ${price}
+                    </output>
+                  </strong>
+                </div>
+                <div class="quantity-control">
+                  <label for="quantity${article}">Quantity</label>
+                  <div class="stepper">
+                    <button
+                      class="minus${article}"
+                      type="button"
+                      data-step="-1"
+                      aria-label="Decrease quantity: Customer Service"
+                    >
+                      −
+                    </button>
+                    <input 
+                      class="quantity${article} number"
+                      id="quantity${article}"
+                      type="number"
+                      min="0"
+                      max="25"
+                      step="1"
+                      value="0"
+                    >
+                    <button 
+                      class="plus${article}"
+                      type="button"
+                      data-step="1"
+                      aria-label="Increase quantity: Customer Service"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
-    <!-- end endGridArticles -->
+    <!-- end showProduct -->
   `;
-  return html;
+}
+
+function showSelection() {
+
+  return `
+      <!-- start showSelection -->
+      </div>
+      <section class="summary" aria-label="Selection summary">
+        <div>
+          <strong>
+            Your selection
+          </strong>
+          <p>
+            Choose quantities to calculate your total.
+          </p>
+        </div>
+        <div>
+          <p>
+            Total price</p><strong
+          >
+          <output 
+            class="orderTotal"
+            id="orderTotal" 
+            aria-live="polite"
+          >
+            0,00
+          </output>
+          </strong>
+        </div>
+      </section>
+
+      <!-- end showSelection -->
+  `;
+}
+
+function showFooter() {
+
+  return `
+      <!-- start footer -->
+     </form>
+  </main>
+  <footer class="shop-footer">PodShop · Podbike FRIKAR</footer>
+    <!-- end footer -->
+  `;
+}
+
+function endMain() {
+
+  return `
+    <!-- start endmain -->
+    </form>
+  </main>
+  <!-- end endmain -->
+  `;
 }
 
 function endGrid() {
 
   return `
-    <!-- start endGrid -->
+        <!-- start endGrid -->
         </div>
       </form>
     </section>

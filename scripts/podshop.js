@@ -129,9 +129,6 @@ function showFilter(podshopId) {
   // Start filter
   let html = startBoxFilter("podShop");
 
-  // Show podshops
-  html += objPodshops.showSelectedPodshopsNew('filterPodshopId',"" , podshopId, '', '', true);
-
   // End filter
   html += endBoxFilter();
   document.querySelector(".showFilter").innerHTML = html;

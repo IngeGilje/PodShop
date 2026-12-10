@@ -405,12 +405,12 @@ async function main() {
 
         case 'select': {
 
-           try {
+          try {
 
             let SQLquery = `
             SELECT * FROM users
             WHERE deleted <> 'Y'`;
-             SQLquery += ` ORDER BY firstName`;
+            SQLquery += ` ORDER BY firstName`;
 
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -456,7 +456,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM users`;
+            SELECT * FROM users;`;
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
 
@@ -478,7 +478,6 @@ async function main() {
             const user = req.body.user;
             const podshopId = req.body.podshopId;
             const email = req.body.email;
-            const appartmentId = Number(req.body.appartmentId);
             const firstName = req.body.firstName;
             const lastName = req.body.lastName;
             const phone = req.body.phone;
@@ -490,7 +489,6 @@ async function main() {
               podshopId = '${podshopId}',
               lastUpdate = '${lastUpdate}',
               email = '${email}',
-              appartmentId = ${appartmentId},
               firstName = '${firstName}',
               lastName = '${lastName}',
               phone = '${phone}'
@@ -567,7 +565,6 @@ async function main() {
             const user = req.body.user;
 
             const email = req.body.email;
-            const appartmentId = Number(req.body.appartmentId);
             const firstName = req.body.firstName;
             const lastName = req.body.lastName;
             const phone = req.body.phone;
@@ -582,7 +579,6 @@ async function main() {
             user,
             lastUpdate,
             email,
-            appartmentId,
             firstName,
             lastName,
             phone,
@@ -595,7 +591,6 @@ async function main() {
             '${user}',
             '${lastUpdate}',
             '${email}',
-            ${appartmentId},
             '${firstName}',
             '${lastName}',
             '${phone}',
@@ -947,7 +942,7 @@ async function main() {
             const city = req.body.city;
             const phone = req.body.phone;
             const email = req.body.email;
-    
+
             const SQLquery = `        
             UPDATE podshops
             SET
@@ -1272,7 +1267,7 @@ async function main() {
             SELECT * FROM dues
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
-            ORDER BY appartmentId, date DESC;
+            ORDER BY date DESC;
             `;
 
             console.log('SQLquery :', SQLquery);
@@ -1320,7 +1315,6 @@ async function main() {
 
             const dueId = req.body.dueId;
             const user = req.body.user;
-            const appartmentId = Number(req.body.appartmentId);
             const accountId = req.body.accountId;
             const projectId = req.body.projectId;
             const amount = req.body.amount;
@@ -1334,7 +1328,6 @@ async function main() {
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
-              appartmentId = ${appartmentId},
               accountId = ${accountId},
               projectId = ${projectId},
               amount = ${amount},
@@ -1362,7 +1355,6 @@ async function main() {
 
             const podshopId = req.body.podshopId;
             const user = req.body.user;
-            const appartmentId = Number(req.body.appartmentId);
             const accountId = req.body.accountId;
             const projectId = req.body.projectId;
             const amount = req.body.amount;
@@ -1377,7 +1369,6 @@ async function main() {
               podshopId,
               user,
               lastUpdate,
-              appartmentId,
               accountId,
               projectId,
               amount,
@@ -1389,7 +1380,6 @@ async function main() {
               ${podshopId},
               '${user}',
               '${lastUpdate}',
-              ${appartmentId},
               ${accountId},
               ${projectId},
               ${amount},
@@ -1436,195 +1426,6 @@ async function main() {
             console.log(`Database error in ${routePath}:`, err.message);
             res.status(500).json({ error: err.message });
           }
-          break;
-        }
-      }
-    });
-
-    // Requests for appartments
-    routePath = "";
-    if (serverStatus === 1) routePath = "/api/appartments";
-    if (serverStatus === 2) routePath = "/appartments";
-    app.post(routePath, async (req, res) => {
-
-      const action = req.body.action;
-      const lastUpdate = today.toISOString();
-
-      switch (action) {
-
-        case 'select': {
-
-          try {
-
-            const podshopId = Number(req.body.podshopId);
-
-            let SQLquery = `
-            SELECT * FROM appartments
-            WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'`;
-            //if (appartmentId !== nineNine) SQLquery += ` AND appartmentId = ${appartmentId}`;
-            SQLquery += ` ORDER BY appartmentId;`;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'highestCondoId': {
-
-          const podshopId = Number(req.body.podshopId);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM appartments
-            WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'
-            ORDER BY appartmentId DESC
-            LIMIT 1;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'update': {
-
-          try {
-
-            const appartmentId = Number(req.body.appartmentId);
-            const user = req.body.user;
-            const name = req.body.name;
-            const street = req.body.street;
-            const address2 = req.body.address2;
-            const postalCode = req.body.postalCode;
-            const city = req.body.city;
-            const squareMeters = req.body.squareMeters;
-
-            // Update appartments table
-            const SQLquery = `
-            UPDATE appartments
-            SET
-              user = '${user}',
-              lastUpdate = '${lastUpdate}',
-              name = '${name}',
-              street = '${street}',
-              address2 = '${address2}',
-              postalCode = '${postalCode}',
-              city = '${city}',
-              squareMeters = '${squareMeters}'
-            WHERE appartmentId = ${appartmentId};`;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'insert': {
-
-          try {
-
-            const podshopId = req.body.podshopId;
-            const user = req.body.user;
-            const name = req.body.name;
-            const street = req.body.street;
-            const address2 = req.body.address2;
-            const postalCode = req.body.postalCode;
-            const city = req.body.city;
-            const squareMeters = req.body.squareMeters;
-
-            // Insert new row
-            const SQLquery = `
-            INSERT INTO appartments(
-              deleted,
-              podshopId,
-              user,
-              lastUpdate,
-              name,
-              street,
-              address2,
-              postalCode,
-              city,
-              squareMeters
-            ) VALUES(
-              'N',
-              ${podshopId},
-              '${user}',
-              '${lastUpdate}',
-              '${name}',
-              '${street}',
-              '${address2}',
-              '${postalCode}',
-              '${city}',
-              '${squareMeters}');`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-
-        }
-
-        case 'delete': {
-
-          try {
-
-            const user = req.body.user;
-
-            const appartmentId = Number(req.body.appartmentId);
-
-            // Delete table
-            const SQLquery = `
-            UPDATE appartments
-            SET
-              deleted = 'Y',
-              lastUpdate = '${lastUpdate}',
-              user = '${user}'
-            WHERE appartmentId = ${appartmentId};`;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-
           break;
         }
       }
@@ -2050,63 +1851,6 @@ async function main() {
 
       switch (action) {
 
-        /*
-        case 'select': {
-
-          const orderBy = req.body.orderBy;
-          const podshopId = Number(req.body.podshopId);
-          const deleted = req.body.deleted;
-          const appartmentId = Number(req.body.appartmentId);
-          const accountId = Number(req.body.accountId);
-          const projectId = Number(req.body.projectId);
-          const amount = Number(req.body.amount);
-          const fromDate = Number(req.body.fromDate);
-          const toDate = Number(req.body.toDate);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM transactions 
-            WHERE podshopId = ${podshopId}
-            `;
-            if (deleted === 'Y') SQLquery += ` AND deleted = 'Y'`;
-            if (deleted === 'N') SQLquery += ` AND deleted = 'N'`;
-            SQLquery += `
-             AND date BETWEEN ${fromDate} AND ${toDate}
-            `;
-            if (appartmentId !== nineNine) SQLquery += `
-              AND appartmentId = ${appartmentId}
-             `;
-            if (accountId !== nineNine) SQLquery += ` 
-              AND accountId = ${accountId}
-            `;
-            if (projectId !== nineNine) SQLquery += ` 
-              AND projectId = ${projectId}
-            `;
-            if (amount !== 0 && amount !== nineNine)
-              SQLquery += ` AND income = ${amount} OR payment = ${amount}
-            `;
-            if (orderBy) SQLquery += `
-            ORDER BY ${orderBy};
-            `;
-            if (!orderBy) SQLquery += `
-            ORDER BY date DESC, income DESC;
-            `;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-        */
-
         case 'select': {
 
           const podshopId = Number(req.body.podshopId);
@@ -2162,7 +1906,6 @@ async function main() {
           try {
 
             const user = req.body.user;
-            const appartmentId = Number(req.body.appartmentId);
             const accountId = req.body.accountId;
             const projectId = Number(req.body.projectId);
             const income = req.body.income;
@@ -2179,7 +1922,6 @@ async function main() {
               deleted = 'N',
               user = '${user}',
               lastUpdate = '${lastUpdate}',
-              appartmentId = ${appartmentId},
               accountId = ${accountId},
               projectId = ${projectId},
               income = ${income},
@@ -2209,7 +1951,6 @@ async function main() {
             const podshopId = req.body.podshopId;
             const user = req.body.user;
 
-            const appartmentId = Number(req.body.appartmentId);
             const accountId = Number(req.body.accountId);
             const projectId = Number(req.body.projectId);
             const income = req.body.income;
@@ -2225,7 +1966,6 @@ async function main() {
               podshopId,
               user,
               lastUpdate,
-              appartmentId,
               accountId,
               projectId,
               income,
@@ -2238,7 +1978,6 @@ async function main() {
               ${podshopId},
               '${user}',
               '${lastUpdate}',
-              ${appartmentId},
               ${accountId},
               ${projectId},
               ${income},
@@ -2383,7 +2122,6 @@ async function main() {
 
           const remoteHeatingId = req.body.remoteHeatingId;
           const user = req.body.user;
-          const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const kilowattHour = req.body.kilowattHour;
           const amount = req.body.amount;
@@ -2395,7 +2133,6 @@ async function main() {
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
-            appartmentId = ${appartmentId},
             date = ${date},
             kilowattHour = ${kilowattHour},
             amount = ${amount},
@@ -2422,7 +2159,6 @@ async function main() {
 
           const user = req.body.user;
           const podshopId = req.body.podshopId;
-          const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const kilowattHour = req.body.kilowattHour;
           const amount = req.body.amount;
@@ -2435,7 +2171,6 @@ async function main() {
             podshopId,
             user,
             lastUpdate,
-            appartmentId,
             date,
             kilowattHour,
             amount,
@@ -2445,7 +2180,6 @@ async function main() {
             ${podshopId},
             '${user}',
             '${lastUpdate}',
-            ${appartmentId},
             ${date},
             ${kilowattHour},
             ${amount},
@@ -2900,7 +2634,7 @@ async function main() {
           const header = req.body.header;
           const image = req.body.image;
           const price = req.body.price;
-          console.log('price',price);
+          console.log('price', price);
           const description = req.body.description;
           const userId = req.body.userId;
 
@@ -3076,7 +2810,6 @@ async function main() {
         try {
           const emptyCalendarId = req.body.emptyCalendarId;
           const user = req.body.user;
-          const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const residualWaste = req.body.residualWaste;
           const paper = req.body.paper;
@@ -3091,7 +2824,6 @@ async function main() {
               user = '${user}',
               deleted = 'N',
               lastUpdate = '${lastUpdate}',
-              appartmentId = ${appartmentId},
               date = ${date},
               residualWaste = '${residualWaste}',
               paper = '${paper}',
@@ -3119,7 +2851,6 @@ async function main() {
 
           const podshopId = req.body.podshopId;
           const user = req.body.user;
-          const appartmentId = Number(req.body.appartmentId);
           const date = req.body.date;
           const residualWaste = req.body.residualWaste;
           const paper = req.body.paper;
@@ -3134,7 +2865,6 @@ async function main() {
               podshopId,
               user,
               lastUpdate,
-              appartmentId,
               date,
               residualWaste,
               paper,
@@ -3147,7 +2877,6 @@ async function main() {
               ${podshopId},
               '${user}',
               '${lastUpdate}',
-              ${appartmentId},
               ${date},
               '${residualWaste}',
               '${paper}',

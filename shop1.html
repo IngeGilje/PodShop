@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PodShop | Product</title>
+<link rel="stylesheet" href="condos.css">
+</head>
+<body class="shop-page">
+<header><div class="top"><span class="brand">PodShop.</span><span class="cart">Shopping bag (<span id="cartCount">0</span>)</span></div></header>
+<main>
+<article class="product">
+<div class="photo"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Over-ear headphones" onerror="this.hidden=true;this.parentElement.textContent='Product photo unavailable';"></div>
+<section class="details">
+<span class="eyebrow">Audio collection / 01</span>
+<h1>Studio Wireless Headphones</h1>
+<p class="description">Enjoy your favourite music with a comfortable over-ear design, wireless freedom and a clean, timeless finish.</p>
+<div class="price" id="price"></div><div class="tax">Including VAT · Example price</div>
+<div class="quantity"><span>Quantity</span><div class="stepper"><button id="minus" type="button" aria-label="Decrease quantity">−</button><output id="qty">1</output><button id="plus" type="button" aria-label="Increase quantity">+</button></div></div>
+<p class="total">Total: <strong id="total"></strong></p>
+<div class="actions"><button class="primary" id="add" type="button">Add to shopping bag</button><a class="secondary" href="#productInfo">Product details</a><a class="secondary" href="#delivery">Delivery &amp; returns</a></div>
+<p class="status" id="status" role="status"></p>
+</section></article>
+<section class="info" id="productInfo"><h2>Product details</h2><p>Wireless over-ear headphones with cushioned ear pads and an adjustable headband. This is a demonstration product.</p></section>
+<section class="info" id="delivery"><h2>Delivery &amp; returns</h2><p>Delivery information and return conditions can be added here when the shop is connected to a real ordering system.</p></section>
+</main><footer>© <span id="year"></span> PodShop · Demo store</footer>
+<script>
+// Product data — replace with data from your Node.js API when ready.
+const product = { id: 1, name: 'Studio Wireless Headphones', price: 1499 };
+let quantity = 1;
+let cartCount = 0;
+const money = new Intl.NumberFormat('nb-NO', { style: 'currency', currency: 'NOK', maximumFractionDigits: 2 });
+const $ = id => document.getElementById(id);
+function updateQuantity() {
+  $('qty').textContent = quantity;
+  $('total').textContent = money.format(product.price * quantity);
+  $('minus').disabled = quantity <= 1;
+  $('plus').disabled = quantity >= 99;
+}
+$('price').textContent = money.format(product.price);
+$('minus').addEventListener('click', () => { quantity = Math.max(1, quantity - 1); updateQuantity(); });
+$('plus').addEventListener('click', () => { quantity = Math.min(99, quantity + 1); updateQuantity(); });
+$('add').addEventListener('click', () => {
+  cartCount += quantity;
+  $('cartCount').textContent = cartCount;
+  $('status').textContent = `${quantity} item(s) added to your shopping bag.`;
+});
+$('year').textContent = new Date().getFullYear();
+updateQuantity();
+</script>
+</body>
+</html>
