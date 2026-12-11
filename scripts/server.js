@@ -248,7 +248,6 @@ async function main() {
             SELECT * FROM accounts
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'`;
-            //if (fixedCost === 'Y' || fixedCost === 'N') SQLquery += ` AND fixedCost = '${fixedCost}'`;
             SQLquery += ` ORDER BY name ASC, accountId ASC;`;
 
             console.log('SQLquery :', SQLquery);
@@ -329,8 +328,7 @@ async function main() {
             const fixedCost = req.body.fixedCost;
 
             // Insert new row
-            const SQLquery =
-              `
+            const SQLquery = `
                 INSERT INTO accounts (
                   deleted,
                   podshopId,

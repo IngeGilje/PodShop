@@ -4,6 +4,7 @@
 const today = new Date();
 const objUsers = new Users('users');
 const objArticles = new Articles('articles');
+const objShop = new Shop('shop');
 
 const enableChanges = (objArticles.securityLevel > 5);
 const applicationName = "article";
@@ -116,6 +117,43 @@ async function events() {
     };
   });
 
+  // subtract quantity
+  document.addEventListener('click', async (event) => {
+    if ([...event.target.classList].some(cls => cls.startsWith('minus'))) {
+
+      const arrayPrefixes = ['minus'];
+
+      // Find the first matching class
+      const className = arrayPrefixes
+        .map(prefix => getClassByPrefix(event.target, prefix))
+        .find(Boolean); // find the first non-null/undefined one
+
+      // Extract the number in the class name
+      let articleId = 0;
+      let prefix = "";
+      if (className) {
+        prefix = arrayPrefixes.find(p => className.startsWith(p));
+        articleId = Number(className.slice(prefix.length));
+      }
+
+      // quantity
+      let quantity = Number(document.querySelector(`.quantity${articleId}`).value);
+      if (quantity > 0) {
+        
+        quantity--;
+        document.querySelector(`.quantity${articleId}`).value = String(quantity);
+
+        // Price
+        let price = document.querySelector(`.price${articleId}`).textContent.trim();
+        price = formatNorAmountToNumber(price) / 100;
+
+        // Sum
+        let sum = quantity * price;
+        document.querySelector(".orderTotal").textContent = String(sum).trim();
+      }
+    };
+  });
+
   // shopping cart
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('shoppingcart')) {
@@ -162,17 +200,17 @@ function showFilter(articleId) {
 // Show articles
 function podShop() {
 
-  html = showHeader();
+  html = objShop.showHeader();
 
   // articles array
   objArticles.arrayArticles.forEach((article) => {
 
     const price = formatNumberToNorAmount(article.price);
-    html += showProduct(article.articleId, article.image, article.header, article.description, price);
+    html += objShop.showProduct(article.articleId, article.image, article.header, article.description, price);
   });
 
-  html += showSelection();
+  html += objShop.showSelection();
 
-  html += showFooter();
+  html += objShop.showFooter();
   document.querySelector('.showArticles').innerHTML = html;
 }
