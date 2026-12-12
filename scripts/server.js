@@ -6,7 +6,7 @@
 const serverStatus = 2;
 
 // const sqlStatus = 1;  // http://localhost on development PC for podShop
-const sqlStatus = 1;
+const sqlStatus = 2;
 
 const PORT = 3001;
 
@@ -146,10 +146,10 @@ async function main() {
 
         // get password
         const SQLquery = `
-        SELECT password FROM podshop.users
+          SELECT password FROM podshop.users
           WHERE 
             deleted = 'N'
-          AND userId = ${userId};`;
+            AND userId = ${userId};`;
 
         console.log('SQLquery :', SQLquery);
         const [rows] = await mySqlDB.query(SQLquery);
