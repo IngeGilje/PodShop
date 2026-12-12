@@ -6,9 +6,8 @@
 const serverStatus = 2;
 
 // const sqlStatus = 1;  // http://localhost on development PC for podShop
+// const sqlStatus = 2;  // http://localhost on web server PC for podShop
 const sqlStatus = 1;
-
-const PORT = 3001;
 
 import express from "express";
 import session from "express-session";
