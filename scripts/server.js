@@ -6,7 +6,7 @@
 const serverStatus = 2;
 
 // const sqlStatus = 1;  // http://localhost on development PC for podShop
-const sqlStatus = 2;
+const sqlStatus = 1;
 
 const PORT = 3001;
 
@@ -68,10 +68,16 @@ app.post(routePath, async (req, res) => {
   }
 });
 
-// Start the server
-app.listen(PORT, () => {
+// Start the server on devolpment PC
+app.listen(3001, () => {
 
   if (sqlStatus === 1) console.log("🚀 Server running at http://localhost:3001");
+});
+
+// Start the server on web server PC
+app.listen(3006, () => {
+
+  if (sqlStatus === 2) console.log("🚀 Server running at http://localhost:3006");
 });
 
 // Get current user info
@@ -110,7 +116,7 @@ async function main() {
 
   try {
 
-    // Connect mySQL condos
+    // Connect mySQL podshop developer PC
     switch (sqlStatus) {
 
       case 1: {
@@ -129,9 +135,35 @@ async function main() {
 
         break;
       };
+
+      case 2: {
+
+        // Connect to MySQL
+        mySqlDB = mysql.createPool({
+          host: 'localhost',
+          user: 'Inge',
+          password: 'Vinter-2025',
+          database: 'podshop',
+          waitForConnections: true,
+          connectionLimit: 10,
+          queueLimit: 0,
+          port: 3306
+        });
+
+        break;
+      };
     }
 
     console.log("✅ Connected to MySQL");
+    /*
+    try {
+      await pool.query("SELECT 1");
+      console.log("✅ Connected to MySQL");
+    } catch (error) {
+      console.error("❌ MySQL connection failed:", error.message);
+      process.exit(1);
+    }
+    */
 
     // validate user
     routePath = "";
@@ -166,7 +198,7 @@ async function main() {
       };
     });
 
-    // Updte voucher file name
+    // Update voucher file name
     routePath = "";
     if (serverStatus === 1) routePath = "/api/updateVoucherFileName";
     if (serverStatus === 2) routePath = "/updateVoucherFileName";
