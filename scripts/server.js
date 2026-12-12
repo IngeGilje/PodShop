@@ -146,7 +146,7 @@ async function main() {
 
         // get password
         const SQLquery = `
-        SELECT password FROM users
+        SELECT password FROM podshop.users
           WHERE 
             deleted = 'N'
           AND userId = ${userId};`;
@@ -181,7 +181,7 @@ async function main() {
 
         // Update a row in transactions table
         const SQLquery = `
-        UPDATE transactions
+        UPDATE podshop.transactions
         SET
           user = '${user}',
           lastUpdate = '${lastUpdate}',
@@ -201,7 +201,6 @@ async function main() {
     });
 
     // Check if file exist
-    //app.post("/checkIfFileExist", async (req, res) => {
     routePath = "";
     if (serverStatus === 1) routePath = "/api/checkIfFileExist";
     if (serverStatus === 2) routePath = "/checkIfFileExist";
@@ -245,7 +244,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM accounts
+            SELECT * FROM podshop.accounts
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'`;
             SQLquery += ` ORDER BY name ASC, accountId ASC;`;
@@ -270,7 +269,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM accounts
+            SELECT * FROM podshop.accounts
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY accountId DESC
@@ -299,7 +298,7 @@ async function main() {
             const accountName = req.body.accountName;
 
             const SQLquery = `
-            UPDATE accounts
+            UPDATE podshop.accounts
             SET 
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -369,7 +368,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE accounts
+            UPDATE podshop.accounts
               SET 
                 deleted = 'Y',
                 lastUpdate = '${lastUpdate}',
@@ -406,7 +405,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM users
+            SELECT * FROM podshop.users
             WHERE deleted <> 'Y'`;
             SQLquery += ` ORDER BY firstName`;
 
@@ -430,7 +429,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM users
+            SELECT * FROM podshop.users
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY userId DESC
@@ -454,7 +453,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM users;`;
+            SELECT * FROM podshop.users;`;
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
 
@@ -481,7 +480,7 @@ async function main() {
             const phone = req.body.phone;
 
             const SQLquery = `
-            UPDATE users
+            UPDATE podshop.users
             SET
               user = '${user}',
               podshopId = '${podshopId}',
@@ -523,7 +522,7 @@ async function main() {
               //password = await bcrypt.hash(password, saltRounds);
 
               SQLquery = `
-              UPDATE users
+              UPDATE podshop.users
               SET
                 user = '${user}',
                 lastUpdate = '${lastUpdate}',
@@ -534,7 +533,7 @@ async function main() {
             } else {
 
               SQLquery = `
-              UPDATE users
+              UPDATE podshop.users
               SET
                 user = '${user}',
                 lastUpdate = '${lastUpdate}',
@@ -618,14 +617,13 @@ async function main() {
             const userId = req.body.userId;
 
             // Delete table
-            const SQLquery =
-              `
-                UPDATE users
-          SET
-          deleted = 'Y',
-            lastUpdate = '${lastUpdate}',
-            user = '${user}'
-                  WHERE userId = ${userId};
+            const SQLquery = `
+              UPDATE podshop.users
+              SET
+                deleted = 'Y',
+                lastUpdate = '${lastUpdate}',
+                user = '${user}'
+              WHERE userId = ${userId};
           `;
 
             console.log('SQLquery :', SQLquery);
@@ -647,16 +645,15 @@ async function main() {
           try {
 
             let isValid = false;
-
             const userId = req.body.userId;
             const password = req.body.password;
 
             // get password
             const SQLquery = `
-            SELECT password FROM users
-          WHERE
-          deleted = 'N'
-              AND userId = ${userId}; `;
+              SELECT password FROM podshop.users
+              WHERE
+                deleted = 'N'
+                AND userId = ${userId}; `;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -695,9 +692,9 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM bankaccounts
+            SELECT * FROM podshop.bankaccounts
             WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'
+              AND deleted <> 'Y'
             ORDER BY bankAccountId;
             `;
 
@@ -721,9 +718,9 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM bankaccounts
+            SELECT * FROM podshop.bankaccounts
             WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'
+              AND deleted <> 'Y'
             ORDER BY bankAccountId DESC
             LIMIT 1;`;
 
@@ -754,7 +751,7 @@ async function main() {
             const bankAccountId = req.body.bankAccountId;
 
             const SQLquery = `
-            UPDATE bankaccounts
+            UPDATE podshop.bankaccounts
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -785,7 +782,6 @@ async function main() {
 
             const podshopId = req.body.podshopId;
             const user = req.body.user;
-
             const bankAccount = req.body.bankAccount;
             const name = req.body.name;
             const openingBalanceDate = req.body.openingBalanceDate;
@@ -843,7 +839,7 @@ async function main() {
             // Delete table
             const SQLquery =
               `
-                UPDATE bankaccounts
+                UPDATE podshop.bankaccounts
           SET
           deleted = 'Y',
             lastUpdate = '${lastUpdate}',
@@ -883,7 +879,7 @@ async function main() {
           try {
 
             const SQLquery = `
-            SELECT * FROM podshops
+            SELECT * FROM podshop.podshops
             WHERE deleted <> 'Y'
             ORDER BY podshopId;`;
 
@@ -907,7 +903,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM podshops
+            SELECT * FROM podshop.podshops
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY podshopId DESC
@@ -942,7 +938,7 @@ async function main() {
             const email = req.body.email;
 
             const SQLquery = `        
-            UPDATE podshops
+            UPDATE podshop.podshops
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1032,7 +1028,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE podshops
+            UPDATE podshop.podshops
             SET
               deleted = 'Y',
               user = '${user}',
@@ -1074,7 +1070,7 @@ async function main() {
             const accountId = Number(req.body.accountId);
 
             let SQLquery = `
-              SELECT * FROM budgets
+              SELECT * FROM podshop.budgets
               WHERE podshopId = ${podshopId}
               AND deleted <> 'Y'`;
 
@@ -1111,7 +1107,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM budgets
+            SELECT * FROM podshop.budgets
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY budgetId DESC
@@ -1143,7 +1139,7 @@ async function main() {
 
             // Update row
             const SQLquery = `
-              UPDATE budgets
+              UPDATE podshop.budgets
               SET
                 user = '${user}',
                 lastUpdate = '${lastUpdate}',
@@ -1223,7 +1219,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-              UPDATE budgets
+              UPDATE podshop.budgets
               SET
                 deleted = 'Y',
                 user = '${user}',
@@ -1262,7 +1258,7 @@ async function main() {
             const podshopId = req.body.podshopId;
 
             let SQLquery = `
-            SELECT * FROM dues
+            SELECT * FROM podshop.dues
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY date DESC;
@@ -1288,7 +1284,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM dues
+            SELECT * FROM podshop.dues
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY dueId DESC
@@ -1322,7 +1318,7 @@ async function main() {
 
             // Update row
             const SQLquery = `
-            UPDATE dues
+            UPDATE podshop.dues
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1407,7 +1403,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE dues
+            UPDATE podshop.dues
             SET
               deleted = 'Y',
               user = '${user}',
@@ -1449,7 +1445,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM userbankaccounts
+            SELECT * FROM podshop.userbankaccounts
             WHERE podshopId = ${podshopId}
               AND deleted <> 'Y'`;
             if (userId !== nineNine) SQLquery += ` AND userId = ${userId} `;
@@ -1476,7 +1472,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM userBankAccounts
+            SELECT * FROM podshop.userBankAccounts
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY userBankAccountId DESC
@@ -1507,7 +1503,7 @@ async function main() {
 
             // Update user bank account table
             const SQLquery = `
-            UPDATE userBankAccounts
+            UPDATE podshop.userBankAccounts
             SET
               user = '${user}',
               lastUpdate = '${lastUpdate}',
@@ -1583,7 +1579,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE userbankaccounts
+            UPDATE podshop.userbankaccounts
             SET
               deleted = 'Y',
               lastUpdate = '${lastUpdate}',
@@ -1628,7 +1624,7 @@ async function main() {
 
             const SQLquery =
               `
-          SELECT * FROM suppliers
+          SELECT * FROM podshop.suppliers
                 WHERE podshopId = ${podshopId}
                   AND deleted <> 'Y'
                 ORDER BY supplierId;
@@ -1654,7 +1650,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM suppliers
+            SELECT * FROM podshop.suppliers
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY supplierId DESC
@@ -1696,7 +1692,7 @@ async function main() {
             // Update supplier table
             const SQLquery =
               `
-                UPDATE suppliers
+                UPDATE podshop.suppliers
           SET
           user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -1814,7 +1810,7 @@ async function main() {
             // Delete table
             const SQLquery =
               `
-                UPDATE suppliers
+                UPDATE podshop.suppliers
           SET
           deleted = 'Y',
             lastUpdate = '${lastUpdate}',
@@ -1856,7 +1852,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM transactions 
+            SELECT * FROM podshop.transactions 
             WHERE podshopId = ${podshopId};
             `;
 
@@ -1880,7 +1876,7 @@ async function main() {
           try {
 
             let SQLquery = `
-            SELECT * FROM transactions
+            SELECT * FROM podshop.transactions
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY transactionId DESC
@@ -1915,7 +1911,7 @@ async function main() {
 
             // Update transactions table
             const SQLquery = `
-            UPDATE transactions
+            UPDATE podshop.transactions
             SET
               deleted = 'N',
               user = '${user}',
@@ -2006,7 +2002,7 @@ async function main() {
 
             // Delete table
             const SQLquery = `
-            UPDATE transactions
+            UPDATE podshop.transactions
             SET
               deleted = 'Y',
               lastUpdate = '${lastUpdate}',
@@ -2069,7 +2065,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM remoteheatings
+          SELECT * FROM podshop.remoteheatings
           WHERE podshopId = ${podshopId} 
           AND deleted <> 'Y'
           ORDER BY date DESC;
@@ -2095,7 +2091,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM remoteheatings
+            SELECT * FROM podshop.remoteheatings
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY remoteHeatingId DESC
@@ -2127,7 +2123,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE remoteheatings
+          UPDATE podshop.remoteheatings
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2206,7 +2202,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-          UPDATE remoteheatings
+          UPDATE podshop.remoteheatings
           SET
             deleted = 'Y',
             user = '${user}',
@@ -2247,7 +2243,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM remoteheatingprices
+          SELECT * FROM podshop.remoteheatingprices
           WHERE podshopId = ${podshopId} 
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
@@ -2272,7 +2268,7 @@ async function main() {
         try {
 
           let SQLquery = `
-          SELECT * FROM remoteheatingprices
+          SELECT * FROM podshop.remoteheatingprices
           WHERE podshopId = ${podshopId}
           AND deleted <> 'Y'
           ORDER BY remoteHeatingPriceId DESC
@@ -2302,7 +2298,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE remoteheatingprices
+          UPDATE podshop.remoteheatingprices
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2410,7 +2406,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM commoncosts
+          SELECT * FROM podshop.commoncosts
           WHERE podshopId = ${podshopId}
           AND deleted <> 'Y'`;
           SQLquery += ` ORDER BY year; `;
@@ -2434,7 +2430,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM commoncosts
+            SELECT * FROM podshop.commoncosts
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY podshopId DESC
@@ -2465,7 +2461,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-          UPDATE commoncosts
+          UPDATE podshop.commoncosts
           SET
             user = '${user}',
             lastUpdate = '${lastUpdate}',
@@ -2539,7 +2535,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-          UPDATE commoncosts
+          UPDATE podshop.commoncosts
           SET
             deleted = 'Y',
             user = '${user}',
@@ -2578,7 +2574,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM articles
+          SELECT * FROM podshop.articles
           WHERE podshopId = ${podshopId}
           AND deleted <> 'Y'
           ORDER BY articleId DESC;
@@ -2605,7 +2601,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM articles
+            SELECT * FROM podshop.articles
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY articleId DESC
@@ -2638,7 +2634,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE articles
+            UPDATE podshop.articles
             SET
               user = '${user}',
               deleted = 'N',
@@ -2721,7 +2717,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-            UPDATE articles
+            UPDATE podshop.articles
             SET
               deleted = 'Y',
               user = '${user}',
@@ -2761,7 +2757,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM emptycalendars
+          SELECT * FROM podshop.emptycalendars
           WHERE podshopId = ${podshopId}
           AND deleted <> 'Y'`;
 
@@ -2784,7 +2780,7 @@ async function main() {
         try {
 
           let SQLquery = `
-            SELECT * FROM emptycalendars
+            SELECT * FROM podshop.emptycalendars
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY emptyCalendarId DESC
@@ -2817,7 +2813,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE emptycalendars
+            UPDATE podshop.emptycalendars
             SET
               user = '${user}',
               deleted = 'N',
@@ -2907,7 +2903,7 @@ async function main() {
           /*
           // Delete table
           const SQLquery = `
-            UPDATE emptycalendars
+            UPDATE podshop.emptycalendars
             SET
               deleted = 'Y',
               user = '${user}',
@@ -2953,7 +2949,7 @@ async function main() {
           const podshopId = req.body.podshopId;
 
           let SQLquery = `
-          SELECT * FROM projects
+          SELECT * FROM podshop.projects
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY name ASC; `;
@@ -2977,7 +2973,7 @@ async function main() {
         try {
 
           let SQLquery = `
-          SELECT * FROM projects
+          SELECT * FROM podshop.projects
             WHERE podshopId = ${podshopId}
             AND deleted <> 'Y'
             ORDER BY projectId DESC
@@ -3007,7 +3003,7 @@ async function main() {
 
           // Update row
           const SQLquery = `
-            UPDATE projects
+            UPDATE podshop.projects
           SET
           user = '${user}',
             deleted = 'N',
@@ -3082,7 +3078,7 @@ async function main() {
 
           // Delete table
           const SQLquery = `
-            UPDATE projects
+            UPDATE podshop.projects
           SET
           deleted = 'Y',
             user = '${user}',
