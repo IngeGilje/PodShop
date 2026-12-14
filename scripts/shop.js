@@ -1,6 +1,7 @@
 // Shop
 
 // Activate classes
+console.log('shop.js');
 const today = new Date();
 const objUsers = new Users('users');
 const objArticles = new Articles('articles');
@@ -43,13 +44,6 @@ async function main() {
       window.location.href = URL;
     } else {
 
-      /*
-      // Show vertical menu
-      const html = objArticles.showMenu(objArticles.securityLevel);
-      document.querySelector('.menuVertical').innerHTML = html;
-      */
-
-      //await objUsers.loadUsersTable(objArticles.podshopId);
       await objArticles.loadArticlesTable(objArticles.podshopId);
 
       let articleId = 0;
@@ -58,7 +52,7 @@ async function main() {
       // Show filter
       showFilter(articleId);
 
-      // Show articles
+      // Show shop
       podShop();
 
       // Events
@@ -197,7 +191,7 @@ function showFilter(articleId) {
   document.querySelector(".showFilter").innerHTML = html;
 }
 
-// Show articles
+// Show shop
 function podShop() {
 
   html = objShop.showHeader();

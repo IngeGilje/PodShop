@@ -2,7 +2,7 @@ class Shop extends Podshop {
 
   showHeader() {
 
-  return `
+    return `
   <!-- start showHeader -->
   <header class="shop-header">
     <div class="shop-nav">
@@ -25,6 +25,11 @@ class Shop extends Podshop {
 
   showProduct(article, image, header, description, price) {
 
+    let imageUrl = (objArticles.serverStatus === 1)
+      ? 'http://ingegilje.no/podshop/'
+      : 'http://localhost:8080/';
+    imageUrl = `${imageUrl}images/${image}`;
+
     return `
     <!-- start showProduct -->
     <div 
@@ -36,38 +41,46 @@ class Shop extends Podshop {
         <div 
           class="photo"
         >
-        <img 
-          src="http://localhost:8080/images/${image}"
-          alt="Podbike FRIKAR" 
-          onerror="this.parentElement.textContent='Bilde er ikke tilgjengelig';"
-        >
-            </div>
-            <div class="details">
-              <h2>${header}</h2>
-              <p 
-                class="description"
-              >
-                ${description}
-              </p>
-              <div class="purchase">
-                <div>
-                  <span 
-                    class="price-label"
+          <img 
+            src="${imageUrl}"
+            alt="Podbike FRIKAR" 
+            onerror="this.parentElement.textContent='Bilde er ikke tilgjengelig';"
+          >
+        </div>
+          <div class="details">
+            <h2>
+              ${header}
+            </h2>
+            <p 
+              class="description"
+            >
+              ${description}
+            </p>
+            <div class="purchase">
+              <div>
+                <span 
+                  class="price-label"
+                >
+                  Price
+                </span>
+                <strong 
+                  class="price"
+                >
+                  <output 
+                    class="price${article}"
                   >
-                    Price
-                  </span>
-                  <strong 
-                    class="price"
+                    ${price}
+                  </output>
+                </strong>
+              </div>
+                <div 
+                  class="quantity-control"
+                >
+                  <label
+                    for="quantity${article}"
                   >
-                    <output 
-                      class="price${article}"
-                    >
-                      ${price}
-                    </output>
-                  </strong>
-                </div>
-                <div class="quantity-control">
-                  <label for="quantity${article}">Quantity</label>
+                    Quantity
+                  </label>
                   <div class="stepper">
                     <button
                       class="minus${article}"

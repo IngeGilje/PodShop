@@ -41,13 +41,14 @@ class Podshop {
   // array of horizontal articles menu
   arrayMenuArticles = [
     {
-      applicationName: 'article.html',
+
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
       className: "article",
       text: "Rediger Artikkel",
       securityLevel: 6
     },
     {
-      applicationName: 'article.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
       className: "article",
       text: "Menyvalg",
       securityLevel: 1
@@ -57,19 +58,19 @@ class Podshop {
   // menu array for podShop
   arrayMenuPodShop = [
     {
-      applicationName: 'shop.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/shop.html' : 'shop.html'}`,
       className: "shop",
       text: "Podshop",
       securityLevel: 1
     },
     {
-      applicationName: 'podshop.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
       className: "podshop",
       text: "Rediger podShop",
       securityLevel: 6
     },
     {
-      applicationName: 'podshop.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
       className: "podshop",
       text: "Menyvalg",
       securityLevel: 1
@@ -79,13 +80,13 @@ class Podshop {
   // menu array for user
   arrayMenuUser = [
     {
-      applicationName: 'user.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
       className: "user",
       text: "Rediger Bruker",
       securityLevel: 6
     },
     {
-      applicationName: 'user.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
       className: "user",
       text: "Menyvalg",
       securityLevel: 6
@@ -95,13 +96,13 @@ class Podshop {
   // menu array for Log out
   arrayLogIn = [
     {
-      applicationName: 'login.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
       className: "login",
       text: "Logg ut",
       securityLevel: 1
     },
     {
-      applicationName: 'login.html',
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
       className: "login",
       text: "Menyvalg",
       securityLevel: 1
@@ -425,12 +426,12 @@ class Podshop {
   async checkIfFileExist(fileName) {
 
     const serverURL = this.serverStatus === 1
-    ? "/podshop/api"
-    : "http://localhost:3001";
-    
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
-            const response = await fetch(`${serverURL}/checkIfFileExist`, {
+      const response = await fetch(`${serverURL}/checkIfFileExist`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
