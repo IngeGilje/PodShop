@@ -13,9 +13,9 @@ class Orders extends PodShop {
     if (isClassDefined(className)) {
 
       orderId = Number(document.querySelector(`.${className}`).value);
-      orderId = (orderId === 0) 
-      ? this.arrayOrders.at(-1)?.orderId ?? 0 
-      : orderId;
+      orderId = (orderId === 0)
+        ? this.arrayOrders.at(-1)?.orderId ?? 0
+        : orderId;
     } else {
 
       // Get last id in last object in arrayOrders
@@ -31,7 +31,7 @@ class Orders extends PodShop {
   selectOrderId(orderId, className) {
 
     // Check if orderId exist
-    const rowNumberOrders = this.arrayOrders.findIndex(Orders=> orders.orderId === orderId);
+    const rowNumberOrders = this.arrayOrders.findIndex(Orders => orders.orderId === orderId);
     if (rowNumberOrders !== -1) {
 
       document.querySelector(`.select-${className}`).value =
@@ -123,17 +123,18 @@ class Orders extends PodShop {
     return html;
   }
 
-  
+
   // get Orders
   async loadOrdersTable(podshopId, orderId) {
 
     // Get Orders
-    const URL = (this.serverStatus === 1)
-      ? '/api/orders'
-      : 'http://localhost:3001/orders';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -153,12 +154,14 @@ class Orders extends PodShop {
 
   // Get the highest ID in the table
   async getHighesOrderId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/orders'
-      : 'http://localhost:3001/orders';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
-       const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -174,15 +177,17 @@ class Orders extends PodShop {
       console.log("Error selecting empty calendars:", error);
     }
   }
-  
+
   // Get the highest ID in the table
   async getHighestorderId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/orders'
-      : 'http://localhost:3001/orders';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
-       const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -200,15 +205,16 @@ class Orders extends PodShop {
   }
 
   // update order row in orders table
-  async updateOrdersTable(orderId, user, userId, header, description, image,price) {
+  async updateOrdersTable(orderId, user, userId, header, description, image, price) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/orders'
-      : 'http://localhost:3001/orders';
+ const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+
     try {
 
       // POST request
-      const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -232,13 +238,15 @@ class Orders extends PodShop {
   }
 
   // insert order row in orders table
-  async insertOrdersTable(podshopId, user, userId, header, description, image,price) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/orders'
-      : 'http://localhost:3001/orders';
+  async insertOrdersTable(podshopId, user, userId, header, description, image, price) {
+    
+ const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+
     try {
       // POST request
-      const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -264,12 +272,13 @@ class Orders extends PodShop {
   // delete order row
   async deleteOrdersTable(orderId, user) {
 
-    const URL = (this.serverStatus === 1) 
-    ? '/api/orders' 
-    : 'http://localhost:3001/orders';
+ const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+
     try {
       // POST request
-       const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

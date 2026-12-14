@@ -134,7 +134,7 @@ class Articles extends Podshop {
 
     try {
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -160,7 +160,7 @@ class Articles extends Podshop {
 
     try {
 
-       const response = await fetch(URL, {
+       const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -186,7 +186,7 @@ class Articles extends Podshop {
 
     try {
 
-       const response = await fetch(URL, {
+       const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -213,7 +213,7 @@ class Articles extends Podshop {
     try {
 
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -245,7 +245,7 @@ class Articles extends Podshop {
 
     try {
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -277,7 +277,7 @@ class Articles extends Podshop {
 
     try {
       // POST request
-       const response = await fetch(URL, {
+       const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

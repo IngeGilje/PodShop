@@ -97,7 +97,7 @@ class Users extends Podshop {
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
       : "http://localhost:3001";
-      
+
     try {
 
       // Get users
@@ -121,72 +121,13 @@ class Users extends Podshop {
   // Get the highest ID in the table
   async getHighestUserId(podshopId) {
 
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3001/users';
     try {
 
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -206,13 +147,14 @@ class Users extends Podshop {
   // get all users even they are deleted
   async loadAllUsersTable() {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // Get users
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -232,13 +174,14 @@ class Users extends Podshop {
   // update user row in users table
   async updateUsersTable(podshopId, user, email, userId, firstName, lastName, phone) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -264,13 +207,14 @@ class Users extends Podshop {
   // update user row in users table
   async updateUserPassword(user, userId, securityLevel, password) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -293,12 +237,13 @@ class Users extends Podshop {
   // insert user row in users table
   async insertUsersTable(podshopId, user, email, firstName, lastName, phone, securityLevel, password) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -325,13 +270,13 @@ class Users extends Podshop {
   // delete user row
   async deleteUsersTable(userId, user) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
-      //const response = await fetch(`${URL}:3000/users?action=delete&userId=${userId}&user=${user}`);
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -352,10 +297,11 @@ class Users extends Podshop {
   // validate User
   async validateUser(userId, password) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/login'
-      : 'http://localhost:3001/login';
-    const response = await fetch(URL, {
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
+    const response = await fetch(`${serverURL}/users`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

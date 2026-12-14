@@ -528,34 +528,10 @@ class Podshop {
     return "</tbody>";
   }
 
-  /*
-  // check if server is started
-  async checkServer() {
-
-    
-    const response = await fetch(URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({})
-    });
-
-    console.log("Server URL:", URL);
-    console.log("Server status:", response.status);
-
-    return response.ok;
-
-  } catch(err) {
-
-    console.error("Server connection error:", err);
-    return false;
-  }
-  */
-
   async checkServer() {
 
     console.log("Checking server status checkServer()...");
+
     const serverURL = (this.serverStatus === 1)
       ? "/podshop/api/health"
       : "http://localhost:3001/health";
@@ -589,12 +565,13 @@ class Podshop {
   // check if file exist
   async checkIfFileExist(fileName) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/checkIfFileExist'
-      : 'http://localhost:3001/checkIfFileExist';
+    const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+    
     try {
 
-      const response = await fetch(URL, {
+            const response = await fetch(`${serverURL}/checkIfFileExist`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
