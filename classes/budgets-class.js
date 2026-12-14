@@ -45,9 +45,10 @@ class Budgets extends PodShop {
   // get budgets
   async loadBudgetsTable(podshopId, year, accountId) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/budgets'
-      : 'http://localhost:3001/budgets';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -72,9 +73,11 @@ class Budgets extends PodShop {
 
   // Get the highest ID in the table
   async getHighestBudgetId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/budgets'
-      : 'http://localhost:3001/budgets';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       const response = await fetch(URL, {
@@ -97,9 +100,10 @@ class Budgets extends PodShop {
   // update budget row in budgets table
   async updateBudgetsTable(budgetId, user, accountId, amount, year, text) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/budgets'
-      : 'http://localhost:3001/budgets';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -128,9 +132,10 @@ class Budgets extends PodShop {
   // insert budget row in budgets table
   async insertBudgetsTable(podshopId, user, accountId, amount, year, text) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/budgets'
-      : 'http://localhost:3001/budgets';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -158,9 +163,10 @@ class Budgets extends PodShop {
   // delete budget row
   async deleteBudgetsTable(budgetId, user) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/budgets'
-      : 'http://localhost:3001/budgets';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+      
     try {
 
       // POST request

@@ -59,9 +59,10 @@ class CommonCosts extends PodShop {
   // get commoncosts
   async loadCommonCostsTable(podshopId) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/commoncosts'
-      : 'http://localhost:3001/commoncosts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -85,9 +86,11 @@ class CommonCosts extends PodShop {
 
   // Get the highest ID in the table
   async getHighestCommonCostId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/commoncosts'
-      : 'http://localhost:3001/commoncosts';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       /*
@@ -123,9 +126,10 @@ class CommonCosts extends PodShop {
   // update a commoncosts row
   async updateCommonCostsTable(user, commonCostId, year, commonCostSquareMeter, fixedCostCondo) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/commoncosts'
-      : 'http://localhost:3001/commoncosts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+      
     try {
 
       // POST request
@@ -153,9 +157,10 @@ class CommonCosts extends PodShop {
   // insert commoncosts row
   async insertCommonCostsTable(podshopId, user, year, commonCostSquareMeter, fixedCostCondo) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/commoncosts'
-      : 'http://localhost:3001/commoncosts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       const response = await fetch(URL, {
@@ -182,9 +187,10 @@ class CommonCosts extends PodShop {
   // delete a commoncosts row
   async deleteCommonCostsTable(commonCostId, user) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/commoncosts'
-      : 'http://localhost:3001/commoncosts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // Fetch for sending a message to server(request)

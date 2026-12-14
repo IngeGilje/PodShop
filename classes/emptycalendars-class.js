@@ -127,42 +127,14 @@ class EmptyCalendars extends PodShop {
     return html;
   }
 
-  /*
-  // get emtying calendar table
-  async loadEmptyCalendarsTable(podshopId, orderBy) {
-
-    // Get empty calendar
-    const URL = (this.serverStatus === 1)
-      ? '/api/emptycalendars'
-      : 'http://localhost:3001/emptycalendars';
-    try {
-      // POST request
-      const response = await fetch(URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          action: 'select',
-          podshopId: podshopId,
-          orderBy: orderBy
-        })
-      });
-      if (!response.ok) throw new Error("Network error (emptycalendars)");
-      this.arrayEmptyCalendars = await response.json();
-    } catch (error) {
-      console.log("Error loading empty calendar:", error);
-    }
-  }
-  */
-
   // get emtying calendar table
   async loadEmptyCalendarsTable(podshopId) {
 
     // Get empty calendar
-    const URL = (this.serverStatus === 1)
-      ? '/api/emptycalendars'
-      : 'http://localhost:3001/emptycalendars';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {

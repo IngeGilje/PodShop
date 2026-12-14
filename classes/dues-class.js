@@ -30,9 +30,11 @@ class Dues extends PodShop {
 
   // Get the highest ID in the table
   async getHighestDueId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/dues'
-      : 'http://localhost:3001/dues';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       const response = await fetch(URL, {
@@ -56,9 +58,9 @@ class Dues extends PodShop {
   //async loadDuesTable(podshopId, accountId, appartmentId, fromDate, toDate, alternativArray = false) {
   async loadDuesTable(podshopId) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/dues'
-      : 'http://localhost:3001/dues';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
 
     try {
 
@@ -83,9 +85,11 @@ class Dues extends PodShop {
 
   // Get the highest ID in the table
   async getHighestDueId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/dues'
-      : 'http://localhost:3001/dues';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       const response = await fetch(URL, {
@@ -108,9 +112,10 @@ class Dues extends PodShop {
   // update due row in dues table
   async updateDuesTable(user, dueId, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/dues'
-      : 'http://localhost:3001/dues';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -142,7 +147,10 @@ class Dues extends PodShop {
   // insert due row in dues table
   async insertDuesTable(podshopId, user, appartmentId, accountId, projectId, amount, date, kilowattHour, text) {
 
-    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3001/dues';
+    const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+    
     try {
 
       // POST request
@@ -173,7 +181,10 @@ class Dues extends PodShop {
   // delete due row
   async deleteDuesTable(dueId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/dues' : 'http://localhost:3001/dues';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+      
     try {
 
       // POST request

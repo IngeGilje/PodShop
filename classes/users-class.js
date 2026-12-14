@@ -120,6 +120,67 @@ class Users extends Podshop {
 
   // Get the highest ID in the table
   async getHighestUserId(podshopId) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
     const URL = (this.serverStatus === 1)
       ? '/api/accounts'
       : 'http://localhost:3001/users';

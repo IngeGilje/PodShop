@@ -128,9 +128,10 @@ class Articles extends Podshop {
   async loadArticlesTable(podshopId, articleId) {
 
     // Get Articles
-    const URL = (this.serverStatus === 1)
-      ? '/api/articles'
-      : 'http://localhost:3001/articles';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -153,9 +154,10 @@ class Articles extends Podshop {
 
   // Get the highest ID in the table
   async getHighesArticleId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/articles'
-      : 'http://localhost:3001/articles';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
        const response = await fetch(URL, {
@@ -177,9 +179,11 @@ class Articles extends Podshop {
   
   // Get the highest ID in the table
   async getHighestorderId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/articles'
-      : 'http://localhost:3001/articles';
+    
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
        const response = await fetch(URL, {
@@ -202,9 +206,10 @@ class Articles extends Podshop {
   // update article row in articles table
   async updateArticlesTable(articleId, user, userId, header, description, image,price) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/articles'
-      : 'http://localhost:3001/articles';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       // POST request
@@ -232,10 +237,12 @@ class Articles extends Podshop {
   }
 
   // insert article row in articles table
-  async insertArticlesTable(podshopId, user, userId, header, description, image,price) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/articles'
-      : 'http://localhost:3001/articles';
+  async insertArticlesTable(podshopId, user, userId, header, description, image, price) {
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -264,9 +271,10 @@ class Articles extends Podshop {
   // delete article row
   async deleteArticlesTable(articleId, user) {
 
-    const URL = (this.serverStatus === 1) 
-    ? '/api/articles' 
-    : 'http://localhost:3001/articles';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
        const response = await fetch(URL, {

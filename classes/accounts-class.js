@@ -34,7 +34,7 @@ class Accounts extends PodShop {
 
     // Bank Account <> Condominium Bank Account
     let rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.bankAccount === bankAccountNumber);
-  
+
     // Check user bank account
     const rowNumberUserBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === bankAccountNumber);
     if (rowNumberUserBankAccount !== -1) {
@@ -349,43 +349,14 @@ class Accounts extends PodShop {
     return html;
   }
 
-  /*
-  // get accounts from accounts table
-  async loadAccountsTable(podshopId, fixedCost) {
-
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3001/accounts';
-    try {                                                                                                                                                                                                                                   
-
-      // POST request
-      const response = await fetch(URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          action: 'select',
-          podshopId: podshopId,
-          fixedCost: fixedCost
-        })
-      });
-
-      if (!response.ok) throw new Error("Network error (accounts)");
-      this.arrayAccounts = await response.json();
-    } catch (error) {
-      console.log("Error loading accounts:", error);
-    }
-  }
-  */
 
   // get accounts from accounts table
   async loadAccountsTable(podshopId) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3001/accounts';
-    try {                                                                                                                                                                                                                                   
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+    try {
 
       // POST request
       const response = await fetch(URL, {
@@ -408,9 +379,10 @@ class Accounts extends PodShop {
 
   // Get the highest ID in the table
   async getHighestAccountId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3001/accounts';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
     try {
 
       const response = await fetch(URL, {
@@ -433,7 +405,9 @@ class Accounts extends PodShop {
   // update account row
   async updateAccountsTable(user, accountId, fixedCost, accountName) {
 
-    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3001/accounts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
     try {
 
       // POST request
@@ -460,7 +434,10 @@ class Accounts extends PodShop {
   // insert account row
   async insertAccountsTable(podshopId, user, accountName, fixedCost) {
 
-    const URL = (this.serverStatus === 1) ? '/api/accounts' : 'http://localhost:3001/accounts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -487,9 +464,10 @@ class Accounts extends PodShop {
   // delete account row
   async deleteAccountsTable(accountId, user) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/accounts'
-      : 'http://localhost:3001/accounts';
+   const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+    
     try {
       // POST request
       const response = await fetch(URL, {

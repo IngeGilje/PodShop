@@ -18,7 +18,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const nineNine = 999999998;
-const minusNineNine = -999999998;
 
 // Middleware in an Express.js server.
 // Middleware = functions that run automatically for every request before your route handlers

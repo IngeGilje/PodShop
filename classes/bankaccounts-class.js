@@ -281,7 +281,10 @@ class BankAccounts extends PodShop {
   //async loadBankAccountsTable(podshopId, bankAccountId) {
    async loadBankAccountsTable(podshopId) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3001/bankaccounts';
+const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -303,9 +306,11 @@ class BankAccounts extends PodShop {
 
   // Get the highest ID in the table
   async getHighestBankAccountId(podshopId) {
-    const URL = (this.serverStatus === 1)
-      ? '/api/bankaccounts'
-      : 'http://localhost:3001/bankaccounts';
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
 
       const response = await fetch(URL, {
@@ -328,9 +333,10 @@ class BankAccounts extends PodShop {
   // update bank accounts row
   async updateBankAccountsTable(bankAccountId, user, bankAccount, name, openingBalance, openingBalanceDate, closingBalance, closingBalanceDate) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/bankaccounts'
-      : 'http://localhost:3001/bankaccounts';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -360,7 +366,10 @@ class BankAccounts extends PodShop {
   // insert bank accounts row
   async insertBankAccountsTable(podshopId, user, bankAccount, name, openingBalanceDate, openingBalance, closingBalanceDate, closingBalance) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3001/bankaccounts';
+const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+
     try {
       // POST request
       const response = await fetch(URL, {
@@ -391,7 +400,10 @@ class BankAccounts extends PodShop {
   // delete bankaccounts row
   async deleteBankAccountsTable(bankAccountId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/bankaccounts' : 'http://localhost:3001/bankaccounts';
+const serverURL = this.serverStatus === 1
+    ? "/podshop/api"
+    : "http://localhost:3001";
+        
     try {
       // POST request
       const response = await fetch(URL, {
