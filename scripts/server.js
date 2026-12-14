@@ -1,13 +1,9 @@
 // PodShop
 // Run with: node server.js
 
-// const serverStatus = 1;  // http://ingegilje.no on web server
-// const serverStatus = 2;  // http://localhost on development PC
-const serverStatus = 2;
-
-// const sqlStatus = 1;  // http://localhost on development PC for podShop
-// const sqlStatus = 2;  // http://localhost on web server PC for podShop
-const sqlStatus = 2;
+// const serverStatus = 1;  // web server
+// const serverStatus = 2;  // development PC
+const serverStatus = 1;
 
 import express from "express";
 import session from "express-session";
@@ -67,16 +63,9 @@ app.post(routePath, async (req, res) => {
   }
 });
 
-// Start the server on devolpment PC
 app.listen(3001, () => {
 
-  if (sqlStatus === 1) console.log("🚀 Server running at http://localhost:3001");
-});
-
-// Start the server on web server PC
-app.listen(3006, () => {
-
-  if (sqlStatus === 2) console.log("🚀 Server running at http://localhost:3006");
+  console.log("🚀 Server is running at port 3001");
 });
 
 // Get current user info
@@ -115,29 +104,13 @@ async function main() {
 
   try {
 
-    // Connect mySQL podshop developer PC
-    switch (sqlStatus) {
+    // Connect mySQL podshop web server
+    switch (serverStatus) {
 
       case 1: {
 
-        // Connect to MySQL
-        mySqlDB = mysql.createPool({
-          host: 'localhost',
-          user: 'Inge',
-          password: 'Sommer--2025',
-          database: 'podshop',
-          waitForConnections: true,
-          connectionLimit: 10,
-          queueLimit: 0,
-          port: 3306
-        });
-
-        break;
-      };
-
-      case 2: {
-
-        // Connect to MySQL
+        // Connect mySQL podshop web server
+        console.log("✅ Connected to MySQL on web server");
         mySqlDB = mysql.createPool({
           host: 'localhost',
           user: 'Inge',
@@ -151,9 +124,27 @@ async function main() {
 
         break;
       };
+
+      case 2: {
+
+        // Connect mySQL podshop developer PC
+        console.log("✅ Connected to MySQL on developer PC");
+        mySqlDB = mysql.createPool({
+          host: 'localhost',
+          user: 'Inge',
+          password: 'Sommer--2025',
+          database: 'podshop',
+          waitForConnections: true,
+          connectionLimit: 10,
+          queueLimit: 0,
+          port: 3306
+        });
+
+        break;
+      };
     }
 
-    console.log("✅ Connected to MySQL");
+
     /*
     try {
       await pool.query("SELECT 1");

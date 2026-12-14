@@ -23,9 +23,9 @@ class Podshop {
     return this._applicationName;
   }
 
-  // const serverStatus = 1; // http://ingegilje.no
-  // const serverStatus = 2; // http://localhost
-  serverStatus = 2;
+  // const serverStatus = 1; // Web server
+  // const serverStatus = 2; // development server
+  serverStatus = 1;
 
   inactivityTimeout = false;
 
@@ -53,31 +53,6 @@ class Podshop {
       securityLevel: 1
     },
   ];
-
-  /*
-  // array of horizontal empty calendar menu
-  arrayMenuEmptyCalendar = [
-    {
-      applicationName: 'showemptycalendars.html',
-      className: "showemptycalendars",
-      text: "Vis Tømmekalender",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'emptycalendar.html',
-      className: "emptycalendar",
-      text: "Rediger Tømmekalender",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'emptycalendar.html',
-      className: "emptycalendar",
-      text: "Menyvalg",
-      securityLevel: 1
-    },
-  ];
-  */
-
 
   // menu array for podShop
   arrayMenuPodShop = [
@@ -528,14 +503,6 @@ class Podshop {
     return `</th></tr></thead>`;
   }
 
-  /*
-  // Start body table
-  startTableBody() {
-
-    return "<tbody>";
-  }
-  */
-
   // insert a table row (<tr></td>)
   insertTableRow(style, ...texts) {
 
@@ -561,25 +528,61 @@ class Podshop {
     return "</tbody>";
   }
 
+  /*
   // check if server is started
   async checkServer() {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/health'
-      : 'http://localhost:3001/health';
+    
+    const response = await fetch(URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
+    });
+
+    console.log("Server URL:", URL);
+    console.log("Server status:", response.status);
+
+    return response.ok;
+
+  } catch(err) {
+
+    console.error("Server connection error:", err);
+    return false;
+  }
+  */
+
+  async checkServer() {
+
+    console.log("Checking server status checkServer()...");
+    const serverURL = (this.serverStatus === 1)
+      ? "/podshop/api/health"
+      : "http://localhost:3001/health";
+
+    console.log("Server status mode:", this.serverStatus);
+    console.log("Server URL:", serverURL);
+
     try {
 
-      const response = await fetch(URL, {
+      const response = await fetch(serverURL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({})
       });
+
+      console.log("Response URL:", response.url);
+      console.log("Server status:", response.status);
+
       return response.ok;
+
     } catch (err) {
 
+      console.error("Server connection error:", err);
       return false;
+
     }
   }
 

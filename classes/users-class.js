@@ -94,13 +94,14 @@ class Users extends Podshop {
   // get users
   async loadUsersTable(podshopId) {
 
-    const URL = (this.serverStatus === 1)
-      ? '/api/users'
-      : 'http://localhost:3001/users';
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
+      
     try {
 
       // Get users
-      const response = await fetch(URL, {
+      const response = await fetch(`${serverURL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -113,7 +114,7 @@ class Users extends Podshop {
       if (!response.ok) throw new Error("Network error (users)");
       this.arrayUsers = await response.json();
     } catch (error) {
-      console.log("Error loading users:", error);
+      console.log("Error loading users on web server:", error);
     }
   }
 
@@ -168,7 +169,7 @@ class Users extends Podshop {
   }
 
   // update user row in users table
-  async updateUsersTable(podshopId,user, email, userId,firstName, lastName, phone) {
+  async updateUsersTable(podshopId, user, email, userId, firstName, lastName, phone) {
 
     const URL = (this.serverStatus === 1)
       ? '/api/users'
@@ -231,7 +232,9 @@ class Users extends Podshop {
   // insert user row in users table
   async insertUsersTable(podshopId, user, email, firstName, lastName, phone, securityLevel, password) {
 
-    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3001/users';
+    const URL = (this.serverStatus === 1)
+      ? '/api/users'
+      : 'http://localhost:3001/users';
     try {
 
       const response = await fetch(URL, {
@@ -261,7 +264,9 @@ class Users extends Podshop {
   // delete user row
   async deleteUsersTable(userId, user) {
 
-    const URL = (this.serverStatus === 1) ? '/api/users' : 'http://localhost:3001/users';
+    const URL = (this.serverStatus === 1)
+      ? '/api/users'
+      : 'http://localhost:3001/users';
     try {
 
       //const response = await fetch(`${URL}:3000/users?action=delete&userId=${userId}&user=${user}`);
@@ -375,7 +380,7 @@ class Users extends Podshop {
   }
 
   // Show Users
-  showSelectedUsersNew(className,label,  userId, selectNone, selectAll, enableChanges) {
+  showSelectedUsersNew(className, label, userId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
