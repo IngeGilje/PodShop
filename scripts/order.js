@@ -340,7 +340,7 @@ async function checkLogin() {
 
         // Start to show articles
         const URL = (objUsers.serverStatus === 1)
-          ? 'http://ingegilje.no/article.html'
+          ? 'http://ingegilje.no/podshop/article.html'
           : 'http://localhost:8080/article.html';
         window.location.href = URL;
         return true;

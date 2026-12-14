@@ -297,11 +297,12 @@ class Users extends Podshop {
   // validate User
   async validateUser(userId, password) {
 
+    console.log('validateUser', userId, password);
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
       : "http://localhost:3001";
 
-    const response = await fetch(`${serverURL}/users`, {
+    const response = await fetch(`${serverURL}/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -311,7 +312,7 @@ class Users extends Podshop {
         password: password
       })
     });
-
+    console.log('validateUser - response', response.ok);
     return response.ok;
   }
 

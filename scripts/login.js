@@ -33,7 +33,7 @@ async function events() {
   // check password
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('LogIn')) {
-      
+      console.log('LogIn');
       checkLogin();
     };
   });
@@ -41,7 +41,7 @@ async function events() {
 
 // Show login
 function showLogin() {
-
+console.log('showLogin');
   document.querySelector('.showLogIn').innerHTML = `
   <h2>Logg inn</h2>
   <div 
@@ -99,6 +99,7 @@ function resetValues() {
 // check user and password
 async function checkLogin() {
 
+  console.log('checkLogin');
   // validate email
   const email = document.querySelector('.email').value;
 
@@ -110,6 +111,7 @@ async function checkLogin() {
 
     // get userId
     const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    console.log('rowNumberUser', rowNumberUser);
     if (rowNumberUser !== -1) {
 
       // Check user and password 
@@ -122,8 +124,9 @@ async function checkLogin() {
         window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
 
         // Start to show articles
+        console.log('checkLogin - valid user');
         const URL = (objUsers.serverStatus === 1)
-          ? 'http://ingegilje.no/article.html'
+          ? 'http://ingegilje.no/podshop/article.html'
           : 'http://localhost:8080/article.html';
         window.location.href = URL;
         return true;

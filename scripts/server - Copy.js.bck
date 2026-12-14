@@ -81,7 +81,7 @@ app.listen(3006, () => {
 
 // Get current user info
 routePath = "";
-if (serverStatus === 1) routePath = "/api/me";
+if (serverStatus === 1) routePath = "podshop/api/me";
 if (serverStatus === 2) routePath = "/me";
 app.post(routePath, async (req, res) => {
 
@@ -96,7 +96,7 @@ app.post(routePath, async (req, res) => {
 
 // Destroy / clear session
 routePath = "";
-if (serverStatus === 1) routePath = "/api/logout";
+if (serverStatus === 1) routePath = "podshop/api/logout";
 if (serverStatus === 2) routePath = "/logout";
 app.post(routePath, async (req, res) => {
 
@@ -166,7 +166,7 @@ async function main() {
 
     // validate user
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/login";
+    if (serverStatus === 1) routePath = "podshop/api/login";
     if (serverStatus === 2) routePath = "/login";
     app.post(routePath, async (req, res) => {
 

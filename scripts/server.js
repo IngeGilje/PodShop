@@ -39,7 +39,7 @@ app.use(session({
 
 // Check if server (this server) is running
 let routePath = "";
-if (serverStatus === 1) routePath = "/api/health";
+if (serverStatus === 1) routePath = "/podshop/api/health";
 if (serverStatus === 2) routePath = "/health";
 app.post(routePath, async (req, res) => {
   res.status(200).send('OK');
@@ -47,7 +47,7 @@ app.post(routePath, async (req, res) => {
 
 // Get information from the session
 routePath = "";
-if (serverStatus === 1) routePath = "/api/profile";
+if (serverStatus === 1) routePath = "/podshop/api/profile";
 if (serverStatus === 2) routePath = "/profile";
 app.post(routePath, async (req, res) => {
 
@@ -69,7 +69,7 @@ app.listen(3001, () => {
 
 // Get current user info
 routePath = "";
-if (serverStatus === 1) routePath = "/api/me";
+if (serverStatus === 1) routePath = "/podshop/api/me";
 if (serverStatus === 2) routePath = "/me";
 app.post(routePath, async (req, res) => {
 
@@ -84,7 +84,7 @@ app.post(routePath, async (req, res) => {
 
 // Destroy / clear session
 routePath = "";
-if (serverStatus === 1) routePath = "/api/logout";
+if (serverStatus === 1) routePath = "/podshop/api/logout";
 if (serverStatus === 2) routePath = "/logout";
 app.post(routePath, async (req, res) => {
 
@@ -156,15 +156,18 @@ async function main() {
 
     // validate user
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/login";
+    if (serverStatus === 1) routePath = "/podshop/api/login";
     if (serverStatus === 2) routePath = "/login";
     app.post(routePath, async (req, res) => {
 
+      console.log('login routePath', routePath);
       try {
 
         const userId = req.body.userId;
         const password = req.body.password;
-
+        console.log('login password', password);
+        console.log('login userId', userId);
+        
         // get password
         const SQLquery = `
           SELECT password FROM podshop.users
@@ -189,7 +192,7 @@ async function main() {
 
     // Update voucher file name
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/updateVoucherFileName";
+    if (serverStatus === 1) routePath = "/podshop/api/updateVoucherFileName";
     if (serverStatus === 2) routePath = "/updateVoucherFileName";
     app.post(routePath, async (req, res) => {
 
@@ -223,7 +226,7 @@ async function main() {
 
     // Check if file exist
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/checkIfFileExist";
+    if (serverStatus === 1) routePath = "/podshop/api/checkIfFileExist";
     if (serverStatus === 2) routePath = "/checkIfFileExist";
     app.post(routePath, async (req, res) => {
 
@@ -248,7 +251,7 @@ async function main() {
 
     // Requests for accounts
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/accounts";
+    if (serverStatus === 1) routePath = "/podshop/api/accounts";
     if (serverStatus === 2) routePath = "/accounts";
     app.post(routePath, async (req, res) => {
 
@@ -412,7 +415,7 @@ async function main() {
 
     // Requests for users tabel
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/users";
+    if (serverStatus === 1) routePath = "/podshop/api/users";
     if (serverStatus === 2) routePath = "/users";
     app.post(routePath, async (req, res) => {
 
@@ -698,7 +701,7 @@ async function main() {
 
     // Requests for bank accounts
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/bankaccounts";
+    if (serverStatus === 1) routePath = "/podshop/api/bankaccounts";
     if (serverStatus === 2) routePath = "/bankaccounts";
     app.post(routePath, async (req, res) => {
 
@@ -886,7 +889,7 @@ async function main() {
 
     // Requests for podshops table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/podshops";
+    if (serverStatus === 1) routePath = "/podshop/api/podshops";
     if (serverStatus === 2) routePath = "/podshops";
     app.post(routePath, async (req, res) => {
 
@@ -1072,199 +1075,9 @@ async function main() {
       }
     });
 
-    // Requests for budgets table
-    routePath = "";
-    if (serverStatus === 1) routePath = "/api/budgets";
-    if (serverStatus === 2) routePath = "/budgets";
-    app.post(routePath, async (req, res) => {
-
-      const action = req.body.action;
-      const lastUpdate = today.toISOString();
-
-      switch (action) {
-        case 'select': {
-
-          try {
-
-            const podshopId = req.body.podshopId;
-            const year = Number(req.body.year);
-            const accountId = Number(req.body.accountId);
-
-            let SQLquery = `
-              SELECT * FROM podshop.budgets
-              WHERE podshopId = ${podshopId}
-              AND deleted <> 'Y'`;
-
-            if (year !== nineNine) {
-              SQLquery += `
-              AND year = ${year}`;
-            }
-            if (accountId !== nineNine) {
-              SQLquery += `
-              AND accountId = ${accountId}`;
-            }
-
-            SQLquery += `
-            ORDER BY year, accountId;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-            console.log('SQLquery: ', SQLquery);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'highestBudgetId': {
-
-          const podshopId = Number(req.body.podshopId);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM podshop.budgets
-            WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'
-            ORDER BY budgetId DESC
-            LIMIT 1;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'update': {
-
-          try {
-
-            const budgetId = req.body.budgetId;
-            const user = req.body.user;
-            const accountId = req.body.accountId;
-            const amount = req.body.amount;
-            const year = req.body.year;
-            const text = req.body.text;
-
-            // Update row
-            const SQLquery = `
-              UPDATE podshop.budgets
-              SET
-                user = '${user}',
-                lastUpdate = '${lastUpdate}',
-                accountId = ${accountId},
-                amount = ${amount},
-                year = ${year},
-                text = '${text}'
-              WHERE budgetId = ${budgetId};
-            `;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'insert': {
-
-          try {
-
-            const podshopId = req.body.podshopId;
-            const user = req.body.user;
-
-            const accountId = req.body.accountId;
-            const amount = req.body.amount;
-            const year = req.body.year;
-            const text = req.body.text;
-
-            // Insert new row
-            const SQLquery = `
-              INSERT INTO budgets(
-                deleted,
-                podshopId,
-                user,
-                lastUpdate,
-                accountId,
-                amount,
-                year,
-                text
-              ) VALUES(
-                'N',
-                ${podshopId},
-                '${user}',
-                '${lastUpdate}',
-                ${accountId},
-                ${amount},
-                ${year},
-                '${text}');
-              `;
-
-            console.log('SQLquery: ', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'delete': {
-
-          try {
-
-            const budgetId = req.body.budgetId;
-            const user = req.body.user;
-
-            // Delete table
-            const SQLquery = `
-              UPDATE podshop.budgets
-              SET
-                deleted = 'Y',
-                user = '${user}',
-                lastUpdate = '${lastUpdate}'
-              WHERE budgetId = ${budgetId};
-            `;
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-      }
-    });
-
     // Requests for dues table
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/dues";
+    if (serverStatus === 1) routePath = "/podshop/api/dues";
     if (serverStatus === 2) routePath = "/dues";
     app.post(routePath, async (req, res) => {
 
@@ -1448,7 +1261,7 @@ async function main() {
 
     // Requests for user bank account
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/userbankaccounts";
+    if (serverStatus === 1) routePath = "/podshop/api/userbankaccounts";
     if (serverStatus === 2) routePath = "/userbankaccounts";
     app.post(routePath, async (req, res) => {
 
@@ -1627,7 +1440,7 @@ async function main() {
     // Requests for supplier
     //app.post("/suppliers", async (req, res) => {
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/suppliers";
+    if (serverStatus === 1) routePath = "/podshop/api/suppliers";
     if (serverStatus === 2) routePath = "/suppliers";
     app.post(routePath, async (req, res) => {
 
@@ -1857,7 +1670,7 @@ async function main() {
 
     // Requests for transactions
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/transactions";
+    if (serverStatus === 1) routePath = "/podshop/api/transactions";
     if (serverStatus === 2) routePath = "/transactions";
     app.post(routePath, async (req, res) => {
 
@@ -2048,7 +1861,7 @@ async function main() {
 
     // bank account transaction csv file
     routePath = "";
-    if (serverStatus === 1) routePath = "/api/importFile";
+    if (serverStatus === 1) routePath = "/podshop/api/importFile";
     if (serverStatus === 2) routePath = "/importFile";
     app.post(routePath, async (req, res) => {
 
@@ -2070,7 +1883,7 @@ async function main() {
 
   // Requests for remoteheatings table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/remoteheatings";
+  if (serverStatus === 1) routePath = "/podshop/api/remoteheatings";
   if (serverStatus === 2) routePath = "/remoteheatings";
   app.post(routePath, async (req, res) => {
 
@@ -2248,7 +2061,7 @@ async function main() {
 
   // Requests for remoteheatingprices table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/remoteheatingprices";
+  if (serverStatus === 1) routePath = "/podshop/api/remoteheatingprices";
   if (serverStatus === 2) routePath = "/remoteheatingprices";
   app.post(routePath, async (req, res) => {
 
@@ -2411,7 +2224,7 @@ async function main() {
 
   // Requests for commoncosts table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/commoncosts";
+  if (serverStatus === 1) routePath = "/podshop/api/commoncosts";
   if (serverStatus === 2) routePath = "/commoncosts";
   app.post(routePath, async (req, res) => {
 
@@ -2580,7 +2393,7 @@ async function main() {
 
   // Requests for articles table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/articles";
+  if (serverStatus === 1) routePath = "/podshop/api/articles";
   if (serverStatus === 2) routePath = "/articles";
   app.post(routePath, async (req, res) => {
 
@@ -2762,7 +2575,7 @@ async function main() {
 
   // Requests for emptying calendar table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/emptycalendars";
+  if (serverStatus === 1) routePath = "/podshop/api/emptycalendars";
   if (serverStatus === 2) routePath = "/emptycalendars";
   app.post(routePath, async (req, res) => {
 
@@ -2954,7 +2767,7 @@ async function main() {
 
   // Requests for projects table
   routePath = "";
-  if (serverStatus === 1) routePath = "/api/projects";
+  if (serverStatus === 1) routePath = "/podshop/api/projects";
   if (serverStatus === 2) routePath = "/projects";
   app.post(routePath, async (req, res) => {
 

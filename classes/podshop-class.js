@@ -92,144 +92,6 @@ class Podshop {
     },
   ];
 
-  /*
-  // menu array for accounting
-  arrayMenuAccounting = [
-    {
-      applicationName: 'showtransactions.html',
-      className: "showtransactions",
-      text: "Vis Transaksjoner",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'transaction.html',
-      className: "transaction",
-      text: "Rediger Transaksjon",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'annualaccount.html',
-      className: "annualaccount",
-      text: "Vis Årsregnskap",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'importfile.html',
-      className: "importfile",
-      text: "Hent transaksjoner",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'liquidity.html',
-      className: "liquidity",
-      text: "Vis Likviditet",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'showtransactions.html',
-      className: "showtransactions",
-      text: "Menyvalg",
-      securityLevel: 1
-    },
-  ];
-  */
-
-  /*
-  // menu array for due
-  arrayMenuDue = [
-    {
-      applicationName: 'showdues.html',
-      className: "showdues",
-      text: "Vis Forfall",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'due.html',
-      className: "due",
-      text: "Rediger Forfall",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'supplier.html',
-      className: "supplier",
-      text: "Rediger Leverandør",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'showcommoncosts.html',
-      className: "showcommoncosts",
-      text: "Vis Felleskostnader",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'commoncost.html',
-      className: "commoncost",
-      text: "Rediger Felleskostnad",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'overview.html',
-      className: "overview",
-      text: "Vis Betalingsoversikt",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'showdues.html',
-      className: "showdues",
-      text: "Menyvalg",
-      securityLevel: 1
-    },
-  ];
-  */
-
-  /*
-  // menu array for projects
-  arrayMenuProject = [
-    {
-      applicationName: 'showprojects.html',
-      className: "showprojects",
-      text: "Vis Prosjekt",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'project.html',
-      className: "project",
-      text: "Rediger Prosjekt",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'project.html',
-      className: "project",
-      text: "Menyvalg",
-      securityLevel: 1
-    },
-  ];
-  */
-
-  /*
-  // menu array for budget
-  arrayMenuBudget = [
-    {
-      applicationName: 'showbudgets.html',
-      className: "showbudgets",
-      text: "Vis Budsjett",
-      securityLevel: 1
-    },
-    {
-      applicationName: 'budget.html',
-      className: "budget",
-      text: "Rediger Budsjett",
-      securityLevel: 6
-    },
-    {
-      applicationName: 'budget.html',
-      className: "budget",
-      text: "Menyvalg",
-      securityLevel: 1
-    },
-  ];
-  */
-
   // menu array for Log out
   arrayLogIn = [
     {
@@ -248,7 +110,6 @@ class Podshop {
 
   // Login
 
-  // Show input (<td></td>) with center text
   editTableCellCenter(className, value, maxlength, enableChanges, colspan = 1, rowspan = 1) {
 
     return `
@@ -553,12 +414,10 @@ class Podshop {
       console.log("Server status:", response.status);
 
       return response.ok;
-
     } catch (err) {
 
       console.error("Server connection error:", err);
       return false;
-
     }
   }
 

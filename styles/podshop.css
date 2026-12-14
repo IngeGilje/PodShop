@@ -1016,6 +1016,7 @@ dialog.centered-dialog:not([open]) {
   text-align: right;
   box-sizing: border-box;
 }
+
 /* PodShop catalogue: isolated from other pages and shared controls. */
 .catalogue { --green: #175b49; background: #f4f6f3; color: #172c25; }
 .catalogue .shop-header { background: #fff; border-bottom: 1px solid #e0e7e2; }
