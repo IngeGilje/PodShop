@@ -25,7 +25,7 @@ class Podshop {
 
   // serverStatus = 1; // Web server
   // serverStatus = 2; // development server
-  serverStatus = 2;
+  serverStatus = 1;
 
   inactivityTimeout = false;
 
@@ -392,7 +392,7 @@ class Podshop {
 
   async checkServer() {
 
-    console.log("Checking server status checkServer()");
+    console.log("Checking server status checkServer(this.serverStatus)");
 
     const serverURL = (this.serverStatus === 1)
       ? "/podshop/api/health"

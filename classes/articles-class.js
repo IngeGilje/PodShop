@@ -153,7 +153,7 @@ class Articles extends Podshop {
   }
 
   // Get the highest ID in the table
-  async getHighesArticleId(podshopId) {
+  async getHighestArticleId(podshopId) {
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
       : "http://localhost:3001";

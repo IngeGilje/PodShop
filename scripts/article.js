@@ -169,11 +169,11 @@ function podshop(articleId) {
 
   // header
   const header = objArticles.arrayArticles[rowNumberArticles]?.header ?? '';
-  html += inputGridWideText('header', "Overskrift", header, 45, 1);
+  html += inputGridWideText('header', "Overskrift", header, 255, 1);
 
   // description
   const description = objArticles.arrayArticles[rowNumberArticles]?.description ?? '';
-  html += inputGridWideText('description', "Innhold", description, 250, 10);
+  html += inputGridWideText('description', "Innhold", description, 5120, 10);
 
   html += endGrid();
 
