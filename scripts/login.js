@@ -1,6 +1,7 @@
 // Login
 
 // Activate classes
+console.log('login.js');
 const objUsers = new Users('users');
 
 sessionStorage.clear();
@@ -10,6 +11,7 @@ main();
 async function main() {
 
   // Check if server is running
+  console.log('checkServer');
   if (await objUsers.checkServer()) {
 
     const podshopId = objUsers.nineNine;
