@@ -1057,3 +1057,131 @@ dialog.centered-dialog:not([open]) {
   .catalogue .details { padding: 20px; }
   .catalogue .shop-nav { padding: 16px; }
 }
+
+
+/* Image gallery */
+
+.image-gallery {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-gallery .gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery-prev,
+.gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  color: var(--green, var(--primary));
+  font-size: 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.gallery-prev {
+  left: 12px;
+}
+
+.gallery-next {
+  right: 12px;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover {
+  transform: translateY(-50%);
+  background: white;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 16px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Image gallery */
+
+.catalogue .image-gallery {
+  position: relative;
+  overflow: hidden;
+}
+
+.catalogue .gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Previous and next buttons */
+
+.catalogue .gallery-prev,
+.catalogue .gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.catalogue .gallery-prev {
+  left: 12px;
+}
+
+.catalogue .gallery-next {
+  right: 12px;
+}
+
+.catalogue .gallery-prev:hover,
+.catalogue .gallery-next:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: translateY(-50%);
+}
+
+/* Image counter */
+
+.catalogue .gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 13px;
+}

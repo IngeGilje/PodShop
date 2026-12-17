@@ -205,7 +205,7 @@ class Orders extends PodShop {
   }
 
   // update order row in orders table
-  async updateOrdersTable(orderId, user, userId, header, description, image, price) {
+  async updateOrdersTable(orderId, user, userId, header, description, price) {
 
  const serverURL = this.serverStatus === 1
     ? "/podshop/api"
@@ -226,8 +226,7 @@ class Orders extends PodShop {
           userId: userId,
           price: price,
           header: header,
-          description: description,
-          image: image
+          description: description
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");

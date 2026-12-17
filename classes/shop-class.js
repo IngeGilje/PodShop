@@ -4,18 +4,52 @@ class Shop extends Podshop {
 
     return `
   <!-- start showHeader -->
-  <header class="shop-header">
-    <div class="shop-nav">
-      <span class="shop-logo">PodShop.</span>
-      <span class="shop-count"><i class="bi bi-bag" aria-hidden="true"></i> <output id="itemCount">0</output>
-        selected</span>
+  <header 
+    class="shop-header"
+  >
+    <div 
+      class="shop-nav"
+    >
+      <span 
+        class="shop-logo"
+      >
+        PodShop.
+      </span>
+      <span 
+        class="shop-count"
+      >
+        <i
+          class="bi bi-bag"
+          aria-hidden="true"
+        >
+        </i>
+          <output
+            id="itemCount"
+          >
+            0
+          </output>
+          selected
+        </span>
     </div>
   </header>
   <main class="page">
-    <section class="intro" aria-labelledby="heading">
-      <span class="eyebrow">Podbike FRIKAR</span>
-      <h1 id="heading">Explore our products.</h1>
-      <p>Select your products and choose the quantity.</p>
+    <section 
+      class="intro" 
+      aria-labelledby="heading"
+    >
+      <span 
+        class="eyebrow"
+      >
+        Podbike FRIKAR
+      </span>
+      <h1 
+        id="heading"
+      >
+        Explore our products.
+      </h1>
+      <p>
+        Select your products and choose the quantity.
+      </p>
     </section>
     <form id="productForm">
       <div class="grid grid-form">
@@ -23,7 +57,7 @@ class Shop extends Podshop {
   `;
   }
 
-  showProduct(article, image, header, description, price) {
+  showProduct(articleId, image, header, description, price, numberOfImages) {
 
     let imageUrl = (objArticles.serverStatus === 1)
       ? 'http://ingegilje.no/podshop/'
@@ -31,31 +65,71 @@ class Shop extends Podshop {
     imageUrl = `${imageUrl}images/${image}`;
 
     return `
-    <!-- start showProduct -->
-    <div 
-      class="field"
-    >
-      <article
-        class="product"
-      >
+        <!-- start showProduct -->
         <div 
-          class="photo"
+          class="field"
         >
-          <img 
-            src="${imageUrl}"
-            alt="Podbike FRIKAR" 
-            onerror="this.parentElement.textContent='Bilde er ikke tilgjengelig';"
+          <article
+            class="product"
           >
-        </div>
-          <div class="details">
-            <h2>
-              ${header}
-            </h2>
-            <p 
-              class="description"
+
+            <div 
+              class="photo image-gallery"
             >
-              ${description}
-            </p>
+              <img
+                class="gallery-image${articleId} gallery-image"
+                src="${imageUrl}"
+                alt="Product image"
+              >
+
+              <button
+                type="button"
+                class="gallery-prev${articleId} gallery-prev"
+                aria-label="Previous image"
+              >
+                <i 
+                  class="bi bi-chevron-left"
+                >
+                </i>
+              </button>
+
+              <button
+                type="button"
+                class="gallery-next${articleId} gallery-next"
+                aria-label="Next image"
+              >
+                <i 
+                  class="bi bi-chevron-right"
+                >
+                </i>
+              </button>
+
+            <div
+              class="gallery-counter${articleId} gallery-counter"
+              aria-live="polite"
+            >
+              <span>
+                <output 
+                  class="imageNumber${articleId}"
+                >
+                  ${(numberOfImages === 0) ? 0 : 1} 
+                </output>
+                <output>
+                  of ${numberOfImages} 
+                </output>
+              </span>
+          </div>
+        </div>
+
+        <div class="details">
+          <h2>
+            ${header}
+          </h2>
+          <p 
+            class="description"
+          >
+            ${description}
+          </p>
             <div class="purchase">
               <div>
                 <span 
@@ -67,53 +141,53 @@ class Shop extends Podshop {
                   class="price"
                 >
                   <output 
-                    class="price${article}"
+                    class="price${articleId}"
                   >
                     ${price}
                   </output>
                 </strong>
               </div>
-                <div 
-                  class="quantity-control"
+              <div 
+                class="quantity-control"
+              >
+                <label
+                  for="quantity${articleId}"
                 >
-                  <label
-                    for="quantity${article}"
+                  Quantity
+                </label>
+              <div class="stepper">
+                <button
+                  class="minus${articleId}"
+                  type="button"
+                  data-step="-1"
+                  aria-label="Decrease quantity: Customer Service"
+                >
+                  −
+                </button>
+                <input 
+                  class="quantity${articleId} number"
+                  id="quantity${articleId}"
+                  type="number"
+                  min="0"
+                  max="25"
+                  step="1"
+                  value="0"
+                >
+                  <button 
+                    class="plus${articleId}"
+                    type="button"
+                    data-step="1"
+                    aria-label="Increase quantity: Customer Service"
                   >
-                    Quantity
-                  </label>
-                  <div class="stepper">
-                    <button
-                      class="minus${article}"
-                      type="button"
-                      data-step="-1"
-                      aria-label="Decrease quantity: Customer Service"
-                    >
-                      −
-                    </button>
-                    <input 
-                      class="quantity${article} number"
-                      id="quantity${article}"
-                      type="number"
-                      min="0"
-                      max="25"
-                      step="1"
-                      value="0"
-                    >
-                    <button 
-                      class="plus${article}"
-                      type="button"
-                      data-step="1"
-                      aria-label="Increase quantity: Customer Service"
-                    >
-                      +
-                    </button>
-                  </div>
+                    +
+                  </button>
                 </div>
               </div>
             </div>
-          </article>
-        </div>
-    <!-- end showProduct -->
+          </div>
+        </article>
+      </div>
+      <!-- end showProduct -->
   `;
   }
 
@@ -122,7 +196,10 @@ class Shop extends Podshop {
     return `
       <!-- start showSelection -->
       </div>
-      <section class="summary" aria-label="Selection summary">
+      <section 
+        class="summary" 
+        aria-label="Selection summary"
+      >
         <div>
           <strong>
             Your selection
@@ -159,5 +236,28 @@ class Shop extends Podshop {
   <footer class="shop-footer">PodShop · Podbike FRIKAR</footer>
     <!-- end footer -->
   `;
+  }
+
+  // get number of articles
+  getNumberOfArticles(articleId) {
+
+    let numberOfImages = 0;
+
+    const rowNumberArticles = objArticles.arrayArticles.findIndex((article) => (article.articleId === articleId));
+    if (rowNumberArticles !== -1) {
+
+      for (let imageNumber = 1; imageNumber < 6; imageNumber++) {
+
+        let image = "";
+        if (imageNumber === 1) image = objArticles.arrayArticles[rowNumberArticles].image01;
+        if (imageNumber === 2) image = objArticles.arrayArticles[rowNumberArticles].image02;
+        if (imageNumber === 3) image = objArticles.arrayArticles[rowNumberArticles].image03;
+        if (imageNumber === 4) image = objArticles.arrayArticles[rowNumberArticles].image04;
+        if (imageNumber === 5) image = objArticles.arrayArticles[rowNumberArticles].image05;
+
+        if (image !== "" && image !== null ) numberOfImages++;
+      }
+    }
+    return numberOfImages;
   }
 }

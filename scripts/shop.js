@@ -1,7 +1,6 @@
 // Shop
 
 // Activate classes
-console.log('shop.js');
 const today = new Date();
 const objUsers = new Users('users');
 const objArticles = new Articles('articles');
@@ -53,7 +52,7 @@ async function main() {
       showFilter(articleId);
 
       // Show shop
-      podShop();
+      showArticles();
 
       // Events
       events();
@@ -73,8 +72,98 @@ async function events() {
     if (event.target.classList.contains('filterArticleId')) {
 
       const articleId = Number(document.querySelector('.filterArticleId').value);
-      podShop();
+      showArticles();
     };
+  });
+
+  // show next image
+  document.addEventListener('click', async (event) => {
+
+    const button = event.target.closest('.gallery-next');
+    if (!button) return;
+
+    // Find the class containing the articleId
+    const className = [...button.classList].find(
+      cls => /^gallery-next\d+$/.test(cls)
+    );
+    if (!className) return;
+
+    // Extract articleId
+    const articleId = Number(
+      className.replace('gallery-next', '')
+    );
+
+    // get image
+    const rowNumberArticles = objArticles.arrayArticles.findIndex(article => article.articleId === articleId);
+    if (rowNumberArticles !== -1) {
+
+      let imageNumber = Number(document.querySelector(`.imageNumber${articleId}`).textContent.trim());
+      let image = "";
+      imageNumber++;
+      if (imageNumber > 5) imageNumber = 1;
+      if (imageNumber === 1) image = objArticles.arrayArticles[rowNumberArticles].image01;
+      if (imageNumber === 2) image = objArticles.arrayArticles[rowNumberArticles].image02;
+      if (imageNumber === 3) image = objArticles.arrayArticles[rowNumberArticles].image03;
+      if (imageNumber === 4) image = objArticles.arrayArticles[rowNumberArticles].image04;
+      if (imageNumber === 5) image = objArticles.arrayArticles[rowNumberArticles].image05;
+
+      if (image === "") {
+        image = objArticles.arrayArticles[rowNumberArticles].image01;
+        imageNumber = 1;
+      }
+      document.querySelector(`.imageNumber${articleId}`).textContent = String(imageNumber);
+
+      let imageUrl = (objArticles.serverStatus === 1)
+        ? 'http://ingegilje.no/podshop/'
+        : 'http://localhost:8080/';
+      imageUrl = `${imageUrl}images/${image}`;
+      document.querySelector(`.gallery-image${articleId}`).src = imageUrl;
+    }
+  });
+
+  // show previous image
+  document.addEventListener('click', async (event) => {
+
+    const button = event.target.closest('.gallery-prev');
+    if (!button) return;
+
+    // Find the class containing the articleId
+    const className = [...button.classList].find(
+      cls => /^gallery-prev\d+$/.test(cls)
+    );
+    if (!className) return;
+
+    // Extract articleId
+    const articleId = Number(
+      className.replace('gallery-prev', '')
+    );
+
+    // get image
+    const rowNumberArticles = objArticles.arrayArticles.findIndex(article => article.articleId === articleId);
+    if (rowNumberArticles !== -1) {
+
+      let imageNumber = Number(document.querySelector(`.imageNumber${articleId}`).textContent.trim());
+      let image = "";
+      imageNumber--;
+      if (imageNumber < 0) imageNumber = 1;
+      if (imageNumber === 1) image = objArticles.arrayArticles[rowNumberArticles].image01;
+      if (imageNumber === 2) image = objArticles.arrayArticles[rowNumberArticles].image02;
+      if (imageNumber === 3) image = objArticles.arrayArticles[rowNumberArticles].image03;
+      if (imageNumber === 4) image = objArticles.arrayArticles[rowNumberArticles].image04;
+      if (imageNumber === 5) image = objArticles.arrayArticles[rowNumberArticles].image05;
+
+      if (image === "") {
+        image = objArticles.arrayArticles[rowNumberArticles].image01;
+        imageNumber = 1;
+      }
+      document.querySelector(`.imageNumber${articleId}`).textContent = String(imageNumber);
+
+      let imageUrl = (objArticles.serverStatus === 1)
+        ? 'http://ingegilje.no/podshop/'
+        : 'http://localhost:8080/';
+      imageUrl = `${imageUrl}images/${image}`;
+      document.querySelector(`.gallery-image${articleId}`).src = imageUrl;
+    }
   });
 
   // add quantity
@@ -133,7 +222,7 @@ async function events() {
       // quantity
       let quantity = Number(document.querySelector(`.quantity${articleId}`).value);
       if (quantity > 0) {
-        
+
         quantity--;
         document.querySelector(`.quantity${articleId}`).value = String(quantity);
 
@@ -192,15 +281,18 @@ function showFilter(articleId) {
 }
 
 // Show shop
-function podShop() {
+function showArticles() {
 
   html = objShop.showHeader();
 
   // articles array
   objArticles.arrayArticles.forEach((article) => {
 
+    const numberOfAricles = objShop.getNumberOfArticles(article.articleId);
+
     const price = formatNumberToNorAmount(article.price);
-    html += objShop.showProduct(article.articleId, article.image, article.header, article.description, price);
+    html += objShop.showProduct(article.articleId, article.image01, article.header, article.description, price,numberOfAricles);
+
   });
 
   html += objShop.showSelection();

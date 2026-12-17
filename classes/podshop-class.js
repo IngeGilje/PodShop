@@ -25,7 +25,7 @@ class Podshop {
 
   // serverStatus = 1; // Web server
   // serverStatus = 2; // development server
-  serverStatus = 1;
+  serverStatus = 2;
 
   inactivityTimeout = false;
 
@@ -110,7 +110,6 @@ class Podshop {
   ];
 
   // Login
-
   editTableCellCenter(className, value, maxlength, enableChanges, colspan = 1, rowspan = 1) {
 
     return `
@@ -392,14 +391,9 @@ class Podshop {
 
   async checkServer() {
 
-    console.log("Checking server status checkServer(this.serverStatus)");
-
     const serverURL = (this.serverStatus === 1)
       ? "/podshop/api/health"
       : "http://localhost:3001/health";
-
-    console.log("Server status mode:", this.serverStatus);
-    console.log("Server URL:", serverURL);
 
     try {
 
@@ -410,9 +404,6 @@ class Podshop {
         },
         body: JSON.stringify({})
       });
-
-      console.log("Response URL:", response.url);
-      console.log("Server status:", response.status);
 
       return response.ok;
     } catch (err) {

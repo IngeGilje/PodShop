@@ -13,9 +13,9 @@ class Articles extends Podshop {
     if (isClassDefined(className)) {
 
       articleId = Number(document.querySelector(`.${className}`).value);
-      articleId = (articleId === 0) 
-      ? this.arrayArticles.at(-1)?.articleId ?? 0 
-      : articleId;
+      articleId = (articleId === 0)
+        ? this.arrayArticles.at(-1)?.articleId ?? 0
+        : articleId;
     } else {
 
       // Get last id in last object in arrayArticles
@@ -31,7 +31,7 @@ class Articles extends Podshop {
   selectArticleId(articleId, className) {
 
     // Check if articleId exist
-    const rowNumberArticles = this.arrayArticles.findIndex(Articles=> articles.articleId === articleId);
+    const rowNumberArticles = this.arrayArticles.findIndex(Articles => articles.articleId === articleId);
     if (rowNumberArticles !== -1) {
 
       document.querySelector(`.select-${className}`).value =
@@ -123,7 +123,7 @@ class Articles extends Podshop {
     return html;
   }
 
-  
+
   // get Articles
   async loadArticlesTable(podshopId, articleId) {
 
@@ -160,7 +160,7 @@ class Articles extends Podshop {
 
     try {
 
-       const response = await fetch(`${serverURL}/articles`, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -176,17 +176,17 @@ class Articles extends Podshop {
       console.log("Error selecting empty calendars:", error);
     }
   }
-  
+
   // Get the highest ID in the table
   async getHighestorderId(podshopId) {
-    
+
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
       : "http://localhost:3001";
 
     try {
 
-       const response = await fetch(`${serverURL}/articles`, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -204,7 +204,7 @@ class Articles extends Podshop {
   }
 
   // update article row in articles table
-  async updateArticlesTable(articleId, user, userId, header, description, image,price) {
+  async updateArticlesTable(articleId, user, userId, header, description, image01, image02, image03, image04, image05, price) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -226,7 +226,11 @@ class Articles extends Podshop {
           price: price,
           header: header,
           description: description,
-          image: image
+          image01: image01,
+          image02: image02,
+          image03: image03,
+          image04: image04,
+          image05: image05
         })
       });
       if (!response.ok) throw new Error("Network error (articles)");
@@ -237,7 +241,7 @@ class Articles extends Podshop {
   }
 
   // insert article row in articles table
-  async insertArticlesTable(podshopId, user, userId, header, description, image, price) {
+  async insertArticlesTable(podshopId, user, userId, header, description, image01, image02, image03, image04, image05, price) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -258,7 +262,12 @@ class Articles extends Podshop {
           userId: userId,
           header: header,
           description: description,
-          image: image
+          image01: image01,
+          image02: image02,
+          image03: image03,
+          image04: image04,
+          image05: image05
+
         })
       });
       if (!response.ok) throw new Error("Network error (articles)");
@@ -277,7 +286,7 @@ class Articles extends Podshop {
 
     try {
       // POST request
-       const response = await fetch(`${serverURL}/articles`, {
+      const response = await fetch(`${serverURL}/articles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

@@ -3,7 +3,7 @@
 
 // serverStatus = 1;  // web server
 // serverStatus = 2;  // development PC
-const serverStatus = 1;
+const serverStatus = 2;
 
 import express from "express";
 import session from "express-session";
@@ -109,7 +109,6 @@ async function main() {
       case 1: {
 
         // Connect mySQL podshop web server
-        console.log("✅ Connected to MySQL on web server");
         mySqlDB = mysql.createPool({
           host: 'localhost',
           user: 'Inge',
@@ -126,8 +125,7 @@ async function main() {
 
       case 2: {
 
-        // Connect mySQL podshop developer PC
-        console.log("✅ Connected to MySQL on developer PC");
+        // Connect mySQL podshop development PC
         mySqlDB = mysql.createPool({
           host: 'localhost',
           user: 'Inge',
@@ -143,16 +141,13 @@ async function main() {
       };
     }
 
-
-    /*
     try {
-      await pool.query("SELECT 1");
+      await mySqlDB.query("SELECT 1");
       console.log("✅ Connected to MySQL");
     } catch (error) {
       console.error("❌ MySQL connection failed:", error.message);
       process.exit(1);
     }
-    */
 
     // validate user
     routePath = "";
@@ -160,14 +155,11 @@ async function main() {
     if (serverStatus === 2) routePath = "/login";
     app.post(routePath, async (req, res) => {
 
-      console.log('login routePath', routePath);
       try {
 
         const userId = req.body.userId;
         const password = req.body.password;
-        console.log('login password', password);
-        console.log('login userId', userId);
-        
+
         // get password
         const SQLquery = `
           SELECT password FROM podshop.users
@@ -1166,7 +1158,11 @@ async function main() {
           const articleId = req.body.articleId;
           const user = req.body.user;
           const header = req.body.header;
-          const image = req.body.image;
+          const image01 = req.body.image01;
+          const image02 = req.body.image02;
+          const image03 = req.body.image03;
+          const image04 = req.body.image04;
+          const image05 = req.body.image05;
           const price = req.body.price;
           const description = req.body.description;
           const userId = req.body.userId;
@@ -1182,7 +1178,11 @@ async function main() {
               header = '${header}',
               price = ${price},
               description = '${description}',
-              image = '${image}'
+              image01 = '${image01}',
+              image02 = '${image02}',
+              image03 = '${image03}',
+              image04 = '${image04}',
+              image05 = '${image05}'
             WHERE articleId = ${articleId};`;
 
           console.log('SQLquery: ', SQLquery);
@@ -1208,7 +1208,11 @@ async function main() {
           const header = req.body.header;
           const price = req.body.price;
           const description = req.body.description;
-          const image = req.body.image;
+          const image01 = req.body.image01;
+          const image02 = req.body.image02;
+          const image03 = req.body.image03;
+          const image04 = req.body.image04;
+          const image05 = req.body.image05;
 
           // Insert new row
           const SQLquery = `
@@ -1221,7 +1225,11 @@ async function main() {
               userId,
               description,
               price,
-              image
+              image01,
+              image02,
+              image03,
+              image04,
+              image05
             ) VALUES(
               'N',
               ${podshopId},
@@ -1231,7 +1239,11 @@ async function main() {
               ${userId},
               '${description}',
               ${price},
-              '${image}');
+              '${image01}',
+              '${image02}',
+              '${image03}',
+              '${image04}',
+              '${image05}');
           `;
 
           console.log('SQLquery:', SQLquery);

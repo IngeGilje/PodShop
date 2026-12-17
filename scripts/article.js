@@ -43,7 +43,7 @@ async function main() {
       showFilter(articleId);
 
       // Show articles
-      podshop(articleId);
+      showArticle(articleId);
 
       // Events
       events();
@@ -62,7 +62,7 @@ async function events() {
     if (event.target.classList.contains('filterArticleId')) {
 
       const articleId = Number(document.querySelector('.filterArticleId').value);
-      podshop(articleId);
+      showArticle(articleId);
     };
   });
 
@@ -143,8 +143,8 @@ function showFilter(articleId) {
   document.querySelector(".showFilter").innerHTML = html;
 }
 
-// Show articles
-function podshop(articleId) {
+// Show a article
+function showArticle(articleId) {
 
   // row number articles array
   const rowNumberArticles = objArticles.arrayArticles.findIndex(articles => articles.articleId === articleId);
@@ -156,9 +156,25 @@ function podshop(articleId) {
   html += objUsers.showSelectedUsersNew('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
   html += "<div></div>";
 
-  // image
-  const image = objArticles.arrayArticles[rowNumberArticles]?.image ?? 0;
-  html += inputText('image', "Bilde", image, 255, enableChanges);
+  // image01
+  const image01 = objArticles.arrayArticles[rowNumberArticles]?.image01 ?? "";
+  html += inputText('image01', "Bilde 1", image01, 255, enableChanges);
+
+   // image02
+  const image02 = objArticles.arrayArticles[rowNumberArticles]?.image02 ?? "";
+  html += inputText('image02', "Bilde 2", image02, 255, enableChanges);
+
+   // image03
+  const image03 = objArticles.arrayArticles[rowNumberArticles]?.image03 ?? "";
+  html += inputText('image03', "Bilde 3", image03, 255, enableChanges);
+
+   // image04
+  const image04 = objArticles.arrayArticles[rowNumberArticles]?.image04 ?? "";
+  html += inputText('image04', "Bilde 4", image04, 255, enableChanges);
+
+ // image05
+  const image05 = objArticles.arrayArticles[rowNumberArticles]?.image05 ?? "";
+  html += inputText('image05', "Bilde 5", image05, 255, enableChanges);
   html += "<div></div>";
 
   // price
@@ -185,7 +201,6 @@ function podshop(articleId) {
 
     html += inputButton("update secondary", "Oppdater", "submit");
     html += inputButton("insert secondary", "Ny", "button");
-    //html += inputButton("cancel secondary", "Angre", "reset");
     html += inputButton("delete danger", "Slett", "button");
 
     // End buttons
@@ -210,9 +225,25 @@ async function updateArticlesRow(articleId) {
   const price = formatNorAmountToNumber(document.querySelector('.price').value);
   const validPrice = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 0, objArticles.nineNine);
 
-  // validate image
-  let image = document.querySelector('.image').value;
-  const validImage = validateText('image', 'Ugyldig Bilde', image, 0, 512);
+  // validate image01
+  let image01 = document.querySelector('.image01').value;
+  const validImage01 = validateText('image01', 'Ugyldig Bilde', image01, 0, 45);
+
+   // validate image02
+  let image02 = document.querySelector('.image02').value;
+  const validImage02 = validateText('image02', 'Ugyldig Bilde', image02, 0, 45);
+
+   // validate image03
+  let image03 = document.querySelector('.image03').value;
+  const validImage03 = validateText('image03', 'Ugyldig Bilde', image03, 0, 45);
+
+   // validate image04
+  let image04 = document.querySelector('.image04').value;
+  const validImage04 = validateText('image04', 'Ugyldig Bilde', image04, 0, 45);
+
+   // validate image05
+  let image05 = document.querySelector('.image05').value;
+  const validImage05 = validateText('image05', 'Ugyldig Bilde', image05, 0, 45);
 
   // description
   let description = document.querySelector('.description').value.trim();
@@ -222,7 +253,8 @@ async function updateArticlesRow(articleId) {
   const header = document.querySelector('.header').value.trim();
   const validHeader = validateText('header', 'Ugyldig Overskrift', header, 3, 45);
 
-  if (validHeader && validUserId && validContent && validImage && validPrice) {
+  if (validHeader && validUserId && validContent && validPrice
+    && validImage01 && validImage02 && validImage03 && validImage04 && validImage05 ) {
 
     document.querySelector('.showMessage').style.display = "none";
 
@@ -231,11 +263,11 @@ async function updateArticlesRow(articleId) {
     if (rowNumberArticles !== -1) {
 
       // update the articles row
-      await objArticles.updateArticlesTable(articleId, objArticles.user, userId, header, description, image, price);
+      await objArticles.updateArticlesTable(articleId, objArticles.user, userId, header, description, image01, image02,image03,image04,image05, price);
     } else {
 
       // Insert a articles row
-      await objArticles.insertArticlesTable(objArticles.podshopId, objArticles.user, userId, header, description, image, price);
+      await objArticles.insertArticlesTable(objArticles.podshopId, objArticles.user, userId, header, description, image01, image02,image03,image04,image05, price);
       await objArticles.getHighestArticleId(objArticles.podshopId);
       articleId = objArticles.arrayArticles.at(-1)?.articleId ?? 0;
     }
@@ -252,7 +284,7 @@ async function updateArticlesRow(articleId) {
     showFilter(articleId);
 
     // Show articles
-    podshop(articleId);
+    showArticle(articleId);
   }
 }
 
@@ -265,8 +297,20 @@ function resetValues() {
   // userId
   document.querySelector('.userId').value = '';
 
-  // image
-  document.querySelector('.image').value = '';
+  // image01
+  document.querySelector('.image01').value = '';
+
+    // image02
+  document.querySelector('.image02').value = '';
+
+    // image03
+  document.querySelector('.image03').value = '';
+
+    // image04
+  document.querySelector('.image04').value = '';
+
+    // image05
+  document.querySelector('.image05').value = '';
 
   // price
   document.querySelector('.price').value = '';
@@ -308,5 +352,5 @@ async function deleteItemRow(articleId) {
   showFilter(articleId);
 
   // Show articles
-  podshop(articleId);
+  showArticle(articleId);
 }
