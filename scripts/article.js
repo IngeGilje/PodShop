@@ -120,7 +120,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objArticles.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -136,7 +136,7 @@ function showFilter(articleId) {
 
   // Show articles
   const className = "filterArticleId";
-  html += objArticles.showSelectedArticlesNew(className, '', articleId, 'Velg Artikkel', '', enableChanges);
+  html += objArticles.showSelectedArticles(className, '', articleId, 'Velg Artikkel', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
@@ -153,7 +153,7 @@ function showArticle(articleId) {
 
   // userId
   const userId = objArticles.arrayArticles[rowNumberArticles]?.userId ?? 0;
-  html += objUsers.showSelectedUsersNew('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
+  html += objUsers.showSelectedUsers('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
   html += "<div></div>";
 
   // image01
@@ -215,15 +215,15 @@ async function updateArticlesRow(articleId) {
 
   if (articleId === '') articleId = -1
   articleId = Number(articleId);
-  const validArticleId = validateIntervalNew('articleId', 'Ugyldig artikkel', articleId, 0, objArticles.nineNine);
+  const validArticleId = validateInterval('articleId', 'Ugyldig artikkel', articleId, 0, objArticles.nineNine);
 
   // validate userId  
   const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objArticles.nineNine);
+  const validUserId = validateInterval('userId', 'Ugyldig Bruker', userId, 1, objArticles.nineNine);
 
   // validate price
   const price = formatNorAmountToNumber(document.querySelector('.price').value);
-  const validPrice = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 0, objArticles.nineNine);
+  const validPrice = validateInterval('userId', 'Ugyldig Bruker', userId, 0, objArticles.nineNine);
 
   // validate image01
   let image01 = document.querySelector('.image01').value;

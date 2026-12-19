@@ -243,7 +243,7 @@ async function events() {
 
       // shopping cart
       let url = (objArticles.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}order.html`;
       window.location.href = url;
@@ -255,7 +255,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objArticles.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -273,7 +273,7 @@ function showFilter(articleId) {
 
   // Show articles
   const className = "filterArticleId";
-  html += objArticles.showSelectedArticlesNew(className, '', articleId, 'Velg Artikkel', '', enableChanges);
+  html += objArticles.showSelectedArticles(className, '', articleId, 'Velg Artikkel', '', enableChanges);
 
   // End filter
   html += endBoxFilter();

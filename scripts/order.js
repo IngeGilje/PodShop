@@ -120,7 +120,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objOrders.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -136,7 +136,7 @@ function showFilter(orderId) {
 
   // Show orders
   const className = "filterorderId";
-  html += objOrders.showSelectedOrdersNew(className, '', orderId, 'Velg Artikkel', '', enableChanges);
+  html += objOrders.showSelectedArticles(className, '', orderId, 'Velg Artikkel', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
@@ -153,7 +153,7 @@ function podshop(orderId) {
 
   // userId
   const userId = objOrders.arrayOrders[rowNumberOrders]?.userId ?? 0;
-  html += objUsers.showSelectedUsersNew('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
+  html += objUsers.showSelectedUsers('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
   html += "<div></div>";
 
   // image
@@ -200,15 +200,15 @@ async function updateOrdersRow(orderId) {
 
   if (orderId === '') orderId = -1
   orderId = Number(orderId);
-  const validorderId = validateIntervalNew('orderId', 'Ugyldig artikkel', orderId, 0, objOrders.nineNine);
+  const validorderId = validateInterval('orderId', 'Ugyldig artikkel', orderId, 0, objOrders.nineNine);
 
   // validate userId  
   const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 1, objOrders.nineNine);
+  const validUserId = validateInterval('userId', 'Ugyldig Bruker', userId, 1, objOrders.nineNine);
 
   // validate price
   const price = formatNorAmountToNumber(document.querySelector('.price').value);
-  const validPrice = validateIntervalNew('userId', 'Ugyldig Bruker', userId, 0, objOrders.nineNine);
+  const validPrice = validateInterval('userId', 'Ugyldig Bruker', userId, 0, objOrders.nineNine);
 
   // validate image
   let image = document.querySelector('.image').value;

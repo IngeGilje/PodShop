@@ -44,12 +44,12 @@ class Orders extends PodShop {
   }
 
   // Show orders
-  showSelectedOrdersNew(className, label, orderId, selectNone, selectAll, enableChanges) {
+  showSelectedArticles(className, label, orderId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedOrdersNew -->
+    <!-- start showSelectedArticles -->
     <div 
       class="field"
     >
@@ -117,7 +117,7 @@ class Orders extends PodShop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedOrdersNew -->
+    <!-- end showSelectedArticles -->
     `;
 
     return html;

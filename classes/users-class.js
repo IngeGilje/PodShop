@@ -315,84 +315,13 @@ class Users extends Podshop {
     return response.ok;
   }
 
-  // Show all selected users
-  showSelectedUsers(className, style, userId, selectNone, selectAll, enableChanges) {
-
-    let selectedValue = false;
-
-    let html = `
-    <td
-      class="one-line left"
-    >
-      <select 
-        class="${className} center"
-        ${(style) ? `style="${style}"` : ""}
-        ${(enableChanges) ? '' : 'disabled'}
-      >`;
-
-    // Check if users array is empty
-    if (this.arrayUsers.length > 0) {
-      this.arrayUsers.forEach((user) => {
-
-        html += `
-        <option 
-          value=${user.userId}
-          ${(user.userId === userId) ? 'selected' : ''}
-        >
-          ${user.firstName.slice(0, 15)}
-        </option>`;
-        if (user.userId === userId) selectedValue = true;
-      });
-    } else {
-
-      html += `
-      <option value="0" 
-        selected
-      >
-        Ingen brukere
-      </option>`;
-      selectedValue = true;
-    }
-
-    // Select all
-    if (selectAll && (this.arrayUsers.length > 0)) {
-
-      html += `
-      <option 
-        value=${this.nineNine}
-        ${(selectedValue) ? '' : 'selected'} 
-      >
-        ${selectAll}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    // Select none
-    if (selectNone && (this.arrayUsers.length > 0)) {
-      html += `
-      <option 
-        value=0
-        ${(!selectedValue) ? 'selected' : ''}
-      >
-        ${selectNone}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    html += `
-      </select >
-    </td>`;
-
-    return html;
-  }
-
   // Show Users
-  showSelectedUsersNew(className, label, userId, selectNone, selectAll, enableChanges) {
+  showSelectedUsers(className, label, userId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedUsersNew -->
+    <!-- start showSelectedUsers -->
     <div 
       class="field"
     >
@@ -460,7 +389,7 @@ class Users extends Podshop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedUsersNew -->
+    <!-- end showSelectedUsers -->
     `;
 
     return html;

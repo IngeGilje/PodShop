@@ -115,7 +115,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objPodshops.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -128,6 +128,9 @@ function showFilter(podshopId) {
 
   // Start filter
   let html = startBoxFilter("podShop");
+
+  // Show all selected podshops rows
+  showSelectedPodshops('filterPodshopId', label, podshopId, '', 'Velg podShop', enableChanges)
 
   // End filter
   html += endBoxFilter();
@@ -210,7 +213,7 @@ async function updatePodshopRow(podshopId) {
 
   // validate postalCode
   const postalCode = document.querySelector('.postalCode').value;
-  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig Postnummer', Number(postalCode), 1, objPodshops.nineNine);
+  const validPostalCode = validateInterval('postalCode', 'Ugyldig Postnummer', Number(postalCode), 1, objPodshops.nineNine);
 
   // validate city
   const city = document.querySelector('.city').value;
@@ -218,7 +221,7 @@ async function updatePodshopRow(podshopId) {
 
   // validate phone
   const phone = document.querySelector('.phone').value;
-  const validPhone = validatePhoneNew('phone', phone, "Ugyldig Telefonnummer");
+  const validPhone = validatePhone('phone', phone, "Ugyldig Telefonnummer");
 
   // validate email
   const email = document.querySelector('.email').value;
