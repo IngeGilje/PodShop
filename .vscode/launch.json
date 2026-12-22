@@ -7,13 +7,6 @@
       "name": "Show PodShop",
       "url": "http://localhost:8080/podshop.html",
       "webRoot": "${workspaceFolder}"
-    },
-    {
-      "type": "chrome",
-      "request": "launch",
-      "name": "Maintenance of PodShop",
-      "url": "http://localhost:8080/login.html",
-      "webRoot": "${workspaceFolder}"
     }
   ]
 }
