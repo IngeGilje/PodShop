@@ -42,17 +42,13 @@ class Podshop {
   arrayMenuArticles = [
     {
 
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/article.html'
-        : 'article.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
       className: "article",
       text: "Rediger Artikkel",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/article.html'
-        : 'article.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
       className: "article",
       text: "Menyvalg",
       securityLevel: 1
@@ -62,33 +58,19 @@ class Podshop {
   // menu array for podShop
   arrayMenuPodShop = [
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/shop.html'
-        : 'shop.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/shop.html' : 'shop.html'}`,
       className: "shop",
       text: "Podshop",
       securityLevel: 1
     },
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/order.html'
-        : 'order.html'}`,
-      className: "order",
-      text: "Order",
-      securityLevel: 1
-    },
-    {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/podshop.html'
-        : 'podshop.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
       className: "podshop",
       text: "Rediger podShop",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/podshop.html'
-        : 'podshop.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
       className: "podshop",
       text: "Menyvalg",
       securityLevel: 1
@@ -98,17 +80,13 @@ class Podshop {
   // menu array for user
   arrayMenuUser = [
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/user.html'
-        : 'user.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
       className: "user",
       text: "Rediger Bruker",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/user.html'
-        : 'user.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
       className: "user",
       text: "Menyvalg",
       securityLevel: 6
@@ -118,22 +96,64 @@ class Podshop {
   // menu array for Log out
   arrayLogIn = [
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/login.html'
-        : 'login.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
       className: "login",
       text: "Logg ut",
       securityLevel: 1
     },
     {
-      applicationName: `${(this.serverStatus === 1)
-        ? 'podshop/login.html'
-        : 'login.html'}`,
+      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
       className: "login",
       text: "Menyvalg",
       securityLevel: 1
     },
   ];
+
+  // Login
+  editTableCellCenter(className, value, maxlength, enableChanges, colspan = 1, rowspan = 1) {
+
+    return `
+    <td 
+      class="center" 
+      colspan="${colspan}" 
+      rowspan="${rowspan}"
+    >
+      <input
+        class="${className} center one-line"
+        type="text"
+        maxlength="${maxlength}"
+        value="${(value ?? '').trim()}"
+        ${(enableChanges) ? '' : 'readonly'}
+      >
+    </td>`;
+  }
+
+  // Show password input
+  inputTableCellPassword(className, value, maxlength) {
+
+    return `
+    <td class="center">
+      <input
+        class="${className} center one-line"
+        type="password"
+        maxlength="${maxlength}"
+        value="${(value ?? '').trim()}"
+      >
+    </td>`;
+  }
+
+  // Show password
+  inputTablePassword(className, value, maxlength) {
+    return `
+    <td class="center">
+      <input
+        class="${className} center one-line"
+        type="password"
+        maxlength="${maxlength}"
+        value="${(value ?? '').trim()}"
+      >
+    </td>`;
+  }
 
   // Select choices like Yes, No, Ignore
   showSelectedValues(className, enableChanges, selected, ...choices) {
@@ -165,6 +185,85 @@ class Podshop {
     </td>`;
 
     return html;
+  }
+
+  // get text file name
+  getFileName(className) {
+
+    const fileInput = document.querySelector(`.input-'${className}`);
+    const fileNameDisplay = document.getElementById(`.input-'${className}`);
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        const fileName = fileInput.files[0].name;
+        fileNameDisplay.textContent = `Selected file: ${fileName}`;
+      } else {
+        fileNameDisplay.textContent = 'No file selected';
+      }
+    });
+  }
+
+  // get bank account name
+  getBankAccountName(bankAccountNumber) {
+
+    let bankAccountName = '';
+
+    // Bank account name from bank account table 
+    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.bankAccount === bankAccountNumber);
+    /*
+    if (rowNumberBankAccount !== -1) {
+  
+      bankAccountName = objBankAccounts.arrayBankAccounts[rowNumberBankAccount].name;
+    }
+    */
+    bankAccountName = objBankAccounts.arrayBankAccounts[rowNumberBankAccount]?.name ?? '';
+    if (!bankAccountName) {
+
+      // Bank account name from supplier table
+      const rowNumberSupplier = objSuppliers.arraySuppliers.findIndex(supplier => supplier.bankAccount === bankAccountNumber);
+      if (rowNumberSupplier !== -1) {
+
+        bankAccountName = objSuppliers.arraySuppliers[rowNumberSupplier].name;
+      }
+    }
+
+    if (!bankAccountName) {
+
+      // Bank account name from user bank account
+      const rowNumberBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === bankAccountNumber);
+      if (rowNumberBankAccount !== -1) {
+
+        bankAccountName = objUserBankAccounts.arrayUserBankAccounts[rowNumberBankAccount].name;
+      }
+    }
+
+    bankAccountName = (bankAccountName) ? bankAccountName : bankAccountNumber;
+    //return (bankAccountName) ? bankAccountName : "-";
+    return (bankAccountName);
+  }
+
+  // get appartment Id from From Bank Account
+  getAppartmentId(fromBankAccount) {
+
+    let appartmentId = 0;
+
+    // Validate Bank Account
+    const bankAccountPattern = /^\d{11}$/;
+    if ((bankAccountPattern.test(fromBankAccount))) {
+
+      const rowNumberBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === fromBankAccount);
+      if (rowNumberBankAccount !== -1) {
+
+        const userId = Number(objUserBankAccounts.arrayUserBankAccounts[rowNumberBankAccount].userId);
+
+        if (userId >= 0) {
+
+          const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === userId);
+          if (rowNumberUser !== -1) appartmentId = Number(objUsers.arrayUsers[rowNumberUser].appartmentId);
+        }
+      }
+    }
+    return appartmentId;
   }
 
   // Show icon
@@ -236,10 +335,35 @@ class Podshop {
     return "</tbody>";
   }
 
+  /*
   async checkServer() {
 
     const serverURL = (this.serverStatus === 1)
-      ? "/podshop/api/health"
+      ? "https://ingegilje.no/api/health"
+      : "http://localhost:3001/health";
+
+    try {
+
+      const response = await fetch(serverURL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+      });
+
+      return response.ok;
+    } catch (err) {
+
+      console.error("Server connection error:", err);
+      return false;
+    }
+  }
+  */
+  async checkServer() {
+
+    const serverURL = (this.serverStatus === 1)
+      ? "https://ingegilje.no/podshop/api/health"
       : "http://localhost:3001/health";
 
     try {

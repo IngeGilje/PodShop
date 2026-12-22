@@ -35,30 +35,33 @@ async function main() {
       }
     }
 
+    /*
     // Validate LogIn
     if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
 
       // LogIn is not valid
       const URL = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/login.html'
+        ? 'http://ingegilje.no/podshop/login.html'
         : 'http://localhost:8080/login.html';
       window.location.href = URL;
     } else {
+    */
 
-      await objArticles.loadArticlesTable(objArticles.podshopId);
+    await objArticles.loadArticlesTable(objArticles.podshopId);
 
-      let articleId = 0;
-      if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
+    let articleId = 0;
+    if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
 
-      // Show filter
-      showFilter(articleId);
+    // Show filter
+    showFilter(articleId);
 
-      // Show shop
-      showArticles();
+    // Show shop
+    showArticles();
 
-      // Events
-      events();
-    }
+    // Events
+    events();
+
+    //}
 
   } else {
 
