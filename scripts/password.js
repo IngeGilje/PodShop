@@ -101,7 +101,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -119,7 +119,7 @@ function showFilter(userId) {
   let html = startBoxFilter("Tømmekalender");
 
   // Show users
-  html += objUsers.showSelectedUsersNew('filterUserId', 'Bruker', userId, '', '', true);
+  html += objUsers.showSelectedUsers('filterUserId', 'Bruker', userId, '', '', true);
 
   // End filter
   html += endBoxFilter();
@@ -176,11 +176,11 @@ async function updateUserRow(userId) {
   // UserId
   if (userId === '') userId = -1
   userId = Number(userId);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, -1, objUsers.nineNine);
+  const validUserId = validateInterval('userId', 'Ugyldig Bruker', userId, -1, objUsers.nineNine);
 
   // securityLevel
   const securityLevel = Number(document.querySelector('.securityLevel').value);
-  const validSecurityLevel = validateIntervalNew('securityLevel', 'Ugyldig sikkerhetsnivå',  securityLevel, 1, 9);
+  const validSecurityLevel = validateInterval('securityLevel', 'Ugyldig sikkerhetsnivå',  securityLevel, 1, 9);
 
   // validate password
   let password = document.querySelector('.password').value;

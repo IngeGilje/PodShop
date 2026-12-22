@@ -155,40 +155,6 @@ class Podshop {
     </td>`;
   }
 
-  // Select months
-  showSelectedMonths(className, style, selectedMonth, enableChanges) {
-
-    selectedMonth = Number(selectedMonth);
-    let selectedValue = false;
-
-    let html = `
-    <td
-      class="one-line left"
-    >
-      <select 
-        class="${className} center"
-        ${(style) ? `style="${style}"` : ""}
-        ${(enableChanges) ? '' : 'disabled'}
-      >`;
-    for (let month = 1; month < 13; month++) {
-
-      html += `
-      <option 
-        value="${month}"
-        ${month === selectedMonth ? 'selected' : ''}
-      >
-        ${findNameOfMonth(month).trim()}
-      </option>`;
-    };
-
-    html += `
-        </select >
-      </td>
-    `;
-
-    return html;
-  }
-
   // Select choices like Yes, No, Ignore
   showSelectedValues(className, enableChanges, selected, ...choices) {
 
@@ -308,26 +274,6 @@ class Podshop {
     inputElement.style.backgroundRepeat = `no-repeat`;
 
     inputElement.style.backgroundImage = `url('icons/${iconName}')`;
-  }
-
-  // Validate phone number 
-  validatePhone(className, phone) {
-
-    // Validate phone number
-    phone = phone.replace(/\s+/g, "");
-    const isValid = /^\d{8,15}$/.test(phone);
-
-    // Invalid/ isValid phone number
-    if (this.isClassDefined(className)) {
-
-      const inputElement = document.querySelector(`.${className}`);
-      if (inputElement) {
-
-        // remove/ add 'input-error' class
-        if (inputElement) inputElement.classList.toggle('input-error', !isValid);
-      }
-    }
-    return isValid;
   }
 
   // Validate filename
@@ -543,7 +489,7 @@ class Podshop {
   showVerticalMenu(className, arrayMenu, label, securityLevel) {
 
     const URL = (this.serverStatus === 1)
-      ? 'http://ingegilje.no/'
+      ? 'http://ingegilje.no/podshop/'
       : 'http://localhost:8080/';
 
     let html = `
@@ -725,10 +671,10 @@ function endButtons() {
 }
 
 // Show all months for a year (1-12) with selected month
-function showSelectedMonthsNew(className, label, selectedMonth, enableChanges) {
+function showSelectedMonths(className, label, selectedMonth, enableChanges) {
 
   let html = `
-    <!-- start showSelectedMonthsNew -->
+    <!-- start showSelectedMonths -->
     <div 
       class="field"
     >
@@ -756,7 +702,7 @@ function showSelectedMonthsNew(className, label, selectedMonth, enableChanges) {
   html += `
       </select >
     </div>
-    <!-- end showSelectedMonthsNew -->
+    <!-- end showSelectedMonths -->
   `;
 
   return html;
@@ -838,18 +784,6 @@ function formatNumberToISODate(date) {
 function emptyLine() {
 
   return `<p>&nbsp;</p>`;
-}
-
-// Show button
-function showButtonNew(className, text) {
-
-  return `
-  <button 
-    class="${className} filter-btn primary"
-    style="width:250px;margin-left: 35px;background-color: #38bdf8"
-  >
-    ${text}
-  </button>`;
 }
 
 // Show selected values 
@@ -1285,39 +1219,13 @@ function inputDate(className, label, value, enableChanges) {
         class="${className}"
         id="${className}" 
         value="${value}"
-        ${(enableChanges) ? '' : 'readonly'}
-      >
-    </div>
-    <!-- end inputDate -->
-  `;
-  return html;
-}
-
-// input date
-function inputDateNew(className, label, value, enableChanges) {
-
-  const html = `
-    <!-- start inputDateNew -->
-    <div
-      class="field"
-    >
-      <label
-        for="${className}"
-      >
-        ${label}
-      </label>
-      <input 
-        type="date"
-        class="${className}"
-        id="${className}" 
-        value="${value}"
         ${(enableChanges)
       ? ''
       : 'readonly'
     }
       >
     </div>
-    <!-- end inputDateNew -->
+    <!-- end inputDate -->
   `;
   return html;
 }
@@ -1447,13 +1355,13 @@ function inputLineFilterText(className, label, value, maxlenght, enableChanges) 
 // Validation
 
 // Validate E-mail
-function validateEmail(className, emMail, message) {
+function validateEmail(className, eMail, message) {
 
   let isValid = false;
 
-  // Validate email
+  // Validate eMail
   const eMailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (eMailPattern.test(emMail)) isValid = true;
+  if (eMailPattern.test(eMail)) isValid = true;
 
   const inputElement = document.querySelector(`.${className}`);
   if (inputElement) {
@@ -1468,7 +1376,7 @@ function validateEmail(className, emMail, message) {
 }
 
 // Validate organization number
-function validateOrganizationNumberNew(className, organizationNumber, message) {
+function validateOrganizationNumber(className, organizationNumber, message) {
 
   let isValid = false;
 
@@ -1490,7 +1398,7 @@ function validateOrganizationNumberNew(className, organizationNumber, message) {
 }
 
 // Validate phone number 
-function validatePhoneNew(className, phone, errorMessage) {
+function validatePhone(className, phone, errorMessage) {
 
   // Validate phone number
   phone = phone.replace(/\s+/g, "");
@@ -1509,7 +1417,7 @@ function validatePhoneNew(className, phone, errorMessage) {
 }
 
 // validate bank account
-function validateBankAccountNew(className, bankAccount, errorMessage) {
+function validateBankAccount(className, bankAccount, errorMessage) {
 
   const bankAccountPattern = /^\d{11}$/;
   const isValid = bankAccountPattern.test(bankAccount);
@@ -1527,7 +1435,7 @@ function validateBankAccountNew(className, bankAccount, errorMessage) {
 }
 
 // Validate values ('Yes','No','Ignore')
-function validateValuesNew(className, errorMessage, selectedValue, ...values) {
+function validateValues(className, errorMessage, selectedValue, ...values) {
 
   let isValid = false;
 
@@ -1548,48 +1456,8 @@ function validateValuesNew(className, errorMessage, selectedValue, ...values) {
   return isValid;
 }
 
-/*
-// validate the iso date format yyyy-mm-dd
-function validateISODate(className, date, errorMessage) {
- 
-  let isValid = true;
- 
-  // Check for isValid date String
-  if (date === '' || typeof date === 'undefined') isValid = false;
-  if (isValid) {
- 
-    // Regular expression for valuating the yyyy-mm-dd format
-    const regex = /^(\d{4})\-(\d{2})\-(\d{2})$/
-    const match = date.match(regex);
-    if (!match) isValid = false;
- 
-    if (isValid) {
- 
-      // Extract day, month, and year
-      const [year, month, day] = date.split('-');
- 
-      // Check if month is between 1 and 12
-      if (day < 1 || day > 31) isValid = false;
-      if (month < 1 || month > 12) isValid = false;
-      if (year < 1900 || year > 2099) isValid = false;
-    }
-  }
- 
-  const inputElement = document.querySelector(`.${className}`);
-  if (inputElement) {
- 
-    (isValid)
-      ? inputElement.style.backgroundColor = "white"
-      : inputElement.style.backgroundColor = " #ffe5e5";
-  }
- 
-  if (!isValid && errorMessage.length > 0) showMessage(errorMessage);
-  return isValid;
-}
-*/
-
 // Validate number
-function validateIntervalNew(className, errorMessage, number, minNumber, maxNumber) {
+function validateInterval(className, errorMessage, number, minNumber, maxNumber) {
 
   number = Number(number);
   let isValid = (Number(number) >= Number(minNumber) && Number(number) <= Number(maxNumber));

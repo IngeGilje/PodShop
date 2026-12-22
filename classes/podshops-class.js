@@ -80,7 +80,7 @@ class Podshops extends Podshop {
 
   // update podshops row in podshops table
   async updatePodshopsTable(user, podshopId, name, street, address2,
-    postalCode, city, phone, email) {
+    postalCode, city, phone, eMail) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -103,7 +103,7 @@ class Podshops extends Podshop {
           postalCode: postalCode,
           city: city,
           phone: phone,
-          email: email
+          eMail: eMail
         })
       });
       if (!response.ok) throw new Error("Network error (podshops)");
@@ -114,7 +114,7 @@ class Podshops extends Podshop {
   }
 
   // insert podshops row in users table
-  async insertPodshopsTable(user, name, street, address2, postalCode, city, phone, email) {
+  async insertPodshopsTable(user, name, street, address2, postalCode, city, phone, eMail) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -137,7 +137,7 @@ class Podshops extends Podshop {
           postalCode: postalCode,
           city: city,
           phone: phone,
-          email: email
+          eMail: eMail
         })
       });
       if (!response.ok) throw new Error("Network error (podshops)");
@@ -174,84 +174,13 @@ class Podshops extends Podshop {
     }
   }
 
-  // Show all selected podshops rows
-  showSelectedPodshops(className, style, podshopId, selectNone, selectAll, enableChanges) {
-
-    let selectedValue = false;
-
-    let html = `
-    <td
-      class="one-line left"
-    >
-      <select 
-        class="${className} center"
-        ${(style) ? `style="${style}"` : ""}
-        ${(enableChanges) ? '' : 'disabled'}
-      >`;
-
-    // Check if podShop array is empty
-    if (Number(this.arrayPodshops.length) > 0) {
-      this.arrayPodshops.forEach((podShop) => {
-
-        html += `
-        <option 
-          value=${podShop.podshopId}
-          ${(podShop.podshopId === podshopId) ? 'selected' : ''}
-        >
-          ${podShop.name}
-        </option>`;
-        if (podShop.podshopId === podshopId) selectedValue = true;
-      });
-    } else {
-
-      html += `
-      <option value="0" 
-        selected
-      >
-        Ingen podShop
-      </option>`;
-      selectedValue = true;
-    }
-
-    // Select all
-    if (selectAll && (this.arrayPodshops.length > 0)) {
-
-      html += `
-      <option 
-        value=${this.nineNine}
-        ${(selectAll) ? '' : 'selected'}
-      >
-        ${selectAll}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    // Select none
-    if (selectNone && (this.arrayPodshops.length > 1)) {
-      html += `
-      <option 
-        value=0
-        ${(!selectedValue) ? 'selected' : ''}
-      >
-        ${selectNone}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    html += `
-      </select >
-    </td>`;
-
-    return html;
-  }
-
   // Show podshops
-  showSelectedPodshopsNew(className, label, podshopId, selectNone, selectAll, enableChanges) {
+  showSelectedPodshops(className, label, podshopId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedPodshopsNew -->
+    <!-- start showSelectedPodshops -->
     <div 
       class="field"
     >
@@ -319,7 +248,7 @@ class Podshops extends Podshop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedPodshopsNew -->
+    <!-- end showSelectedPodshops -->
     `;
 
     return html;

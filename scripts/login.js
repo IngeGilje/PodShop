@@ -55,7 +55,7 @@ function showLogin() {
     </label>
     <input 
       type="text" 
-      class="email one-line center"
+      class="eMail one-line center"
       autocomplete="off"
     >
   </div>
@@ -88,7 +88,7 @@ function showLogin() {
 function resetValues() {
 
   // user
-  document.querySelector('.email').value = '';
+  document.querySelector('.eMail').value = '';
 
   // password
   document.querySelector('.password').value = '';
@@ -99,8 +99,8 @@ function resetValues() {
 // check user and password
 async function checkLogin() {
 
-  // validate email
-  const email = document.querySelector('.email').value;
+  // validate eMail
+  const eMail = document.querySelector('.eMail').value;
 
   // validate password
   const password = document.querySelector('.password').value;
@@ -109,7 +109,7 @@ async function checkLogin() {
   if (objUsers.arrayUsers.length > 0) {
 
     // get userId
-    const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.eMail.toLowerCase() === eMail.toLowerCase());
     if (rowNumberUser !== -1) {
 
       // Check user and password 

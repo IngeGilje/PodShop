@@ -44,12 +44,12 @@ class Articles extends Podshop {
   }
 
   // Show articles
-  showSelectedArticlesNew(className, label, articleId, selectNone, selectAll, enableChanges) {
+  showSelectedArticles(className, label, articleId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedArticlesNew -->
+    <!-- start showSelectedArticles -->
     <div 
       class="field"
     >
@@ -117,7 +117,7 @@ class Articles extends Podshop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedArticlesNew -->
+    <!-- end showSelectedArticles -->
     `;
 
     return html;
@@ -178,7 +178,7 @@ class Articles extends Podshop {
   }
 
   // Get the highest ID in the table
-  async getHighestorderId(podshopId) {
+  async getHighestArticleId(podshopId) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"

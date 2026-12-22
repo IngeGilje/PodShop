@@ -115,7 +115,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objPodshops.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -128,6 +128,9 @@ function showFilter(podshopId) {
 
   // Start filter
   let html = startBoxFilter("podShop");
+
+  // Show all selected podshops rows
+  showSelectedPodshops('filterPodshopId', label, podshopId, '', 'Velg podShop', enableChanges)
 
   // End filter
   html += endBoxFilter();
@@ -167,9 +170,9 @@ function showPodshop(podshopId) {
   const phone = objPodshops.arrayPodshops[rowNumberPodshop]?.phone.trim() ?? '';
   html += inputText("phone", "Telefonnummer", phone, 20, enableChanges);
 
-  // email
-  const email = objPodshops.arrayPodshops[rowNumberPodshop]?.email.trim() ?? '';
-  html += inputText("email", "E-mail", email, 45, enableChanges);
+  // eMail
+  const eMail = objPodshops.arrayPodshops[rowNumberPodshop]?.eMail.trim() ?? '';
+  html += inputText("eMail", "E-mail", eMail, 45, enableChanges);
 
   html += endGrid();
 
@@ -210,7 +213,7 @@ async function updatePodshopRow(podshopId) {
 
   // validate postalCode
   const postalCode = document.querySelector('.postalCode').value;
-  const validPostalCode = validateIntervalNew('postalCode', 'Ugyldig Postnummer', Number(postalCode), 1, objPodshops.nineNine);
+  const validPostalCode = validateInterval('postalCode', 'Ugyldig Postnummer', Number(postalCode), 1, objPodshops.nineNine);
 
   // validate city
   const city = document.querySelector('.city').value;
@@ -218,12 +221,11 @@ async function updatePodshopRow(podshopId) {
 
   // validate phone
   const phone = document.querySelector('.phone').value;
-  const validPhone = validatePhoneNew('phone', phone, "Ugyldig Telefonnummer");
+  const validPhone = validatePhone('phone', phone, "Ugyldig Telefonnummer");
 
-  // validate email
-  const email = document.querySelector('.email').value;
-  //const validEmail = objPodshops.validateEmail('email', email, objPodshop, '', 'Ugyldig mail');
-  const validEmail = validateEmail('email', email, 'Ugyldig mail')
+  // validate eMail
+  const eMail = document.querySelector('.eMail').value;
+  const validEmail = validateEmail('eMail', eMail, 'Ugyldig mail')
 
   if (validName && validStreet && validAddress2 && validPostalCode && validCity && validPhone && validEmail) {
 
@@ -234,11 +236,11 @@ async function updatePodshopRow(podshopId) {
     if (rowNumberPodshop !== -1) {
 
       // update a podshops row
-      await objPodshops.updatePodshopsTable(objPodshops.user, podshopId, name, street, address2, postalCode, city, phone, email);
+      await objPodshops.updatePodshopsTable(objPodshops.user, podshopId, name, street, address2, postalCode, city, phone, eMail);
     } else {
 
       // Insert a podshops row
-      await objPodshops.insertPodshopsTable(objPodshops.user, name, street, address2, postalCode, city, phone, email);
+      await objPodshops.insertPodshopsTable(objPodshops.user, name, street, address2, postalCode, city, phone, eMail);
       await objPodshops.getHighestpodshopId(podshopId);
       podshopId = objPodshops.arrayPodshops[0].podshopId;
     }
@@ -307,8 +309,8 @@ function resetValues() {
   // phone number
   document.querySelector('.phone').value = '';
 
-  // email
-  document.querySelector('.email').value = '';
+  // eMail
+  document.querySelector('.eMail').value = '';
 
   // Buttons
   if (enableChanges) {

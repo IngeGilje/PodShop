@@ -172,7 +172,7 @@ class Users extends Podshop {
   }
 
   // update user row in users table
-  async updateUsersTable(podshopId, user, email, userId, firstName, lastName, phone) {
+  async updateUsersTable(podshopId, user, eMail, userId, firstName, lastName, phone) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -190,7 +190,7 @@ class Users extends Podshop {
           action: 'update',
           user: user,
           podshopId: podshopId,
-          email: email,
+          eMail: eMail,
           userId: userId,
           firstName: firstName,
           lastName: lastName,
@@ -235,7 +235,7 @@ class Users extends Podshop {
   }
 
   // insert user row in users table
-  async insertUsersTable(podshopId, user, email, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(podshopId, user, eMail, firstName, lastName, phone, securityLevel, password) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -252,7 +252,7 @@ class Users extends Podshop {
           action: 'insert',
           podshopId: podshopId,
           user: user,
-          email: email,
+          eMail: eMail,
           firstName: firstName,
           lastName: lastName,
           phone: phone,
@@ -315,84 +315,13 @@ class Users extends Podshop {
     return response.ok;
   }
 
-  // Show all selected users
-  showSelectedUsers(className, style, userId, selectNone, selectAll, enableChanges) {
-
-    let selectedValue = false;
-
-    let html = `
-    <td
-      class="one-line left"
-    >
-      <select 
-        class="${className} center"
-        ${(style) ? `style="${style}"` : ""}
-        ${(enableChanges) ? '' : 'disabled'}
-      >`;
-
-    // Check if users array is empty
-    if (this.arrayUsers.length > 0) {
-      this.arrayUsers.forEach((user) => {
-
-        html += `
-        <option 
-          value=${user.userId}
-          ${(user.userId === userId) ? 'selected' : ''}
-        >
-          ${user.firstName.slice(0, 15)}
-        </option>`;
-        if (user.userId === userId) selectedValue = true;
-      });
-    } else {
-
-      html += `
-      <option value="0" 
-        selected
-      >
-        Ingen brukere
-      </option>`;
-      selectedValue = true;
-    }
-
-    // Select all
-    if (selectAll && (this.arrayUsers.length > 0)) {
-
-      html += `
-      <option 
-        value=${this.nineNine}
-        ${(selectedValue) ? '' : 'selected'} 
-      >
-        ${selectAll}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    // Select none
-    if (selectNone && (this.arrayUsers.length > 0)) {
-      html += `
-      <option 
-        value=0
-        ${(!selectedValue) ? 'selected' : ''}
-      >
-        ${selectNone}
-      </option>`;
-      if (!selectedValue) selectedValue = true;
-    }
-
-    html += `
-      </select >
-    </td>`;
-
-    return html;
-  }
-
   // Show Users
-  showSelectedUsersNew(className, label, userId, selectNone, selectAll, enableChanges) {
+  showSelectedUsers(className, label, userId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedUsersNew -->
+    <!-- start showSelectedUsers -->
     <div 
       class="field"
     >
@@ -460,26 +389,26 @@ class Users extends Podshop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedUsersNew -->
+    <!-- end showSelectedUsers -->
     `;
 
     return html;
   }
 
-  // Check for unique email
-  checkUiqueEmail(email, message) {
+  // Check for unique eMail
+  checkUiqueEmail(eMail, message) {
 
-    // Check if email exist in users table
-    const rowNumberUser = this.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    // Check if eMail exist in users table
+    const rowNumberUser = this.arrayUsers.findIndex(user => user.eMail.toLowerCase() === eMail.toLowerCase());
     if (rowNumberUser !== -1) {
 
-      // not unique email
+      // not unique eMail
       showMessage(message);
 
       return false;
     } else {
 
-      // unique email
+      // unique eMail
       return true;
     }
   }

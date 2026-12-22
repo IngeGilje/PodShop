@@ -241,170 +241,6 @@ async function main() {
       }
     });
 
-    // Requests for accounts
-    routePath = "";
-    if (serverStatus === 1) routePath = "/podshop/api/accounts";
-    if (serverStatus === 2) routePath = "/accounts";
-    app.post(routePath, async (req, res) => {
-
-      const action = req.body.action;
-      const lastUpdate = today.toISOString();
-
-      switch (action) {
-
-        case 'select': {
-
-          const podshopId = Number(req.body.podshopId);
-          //const fixedCost = req.body.fixedCost;
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM podshop.accounts
-            WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'`;
-            SQLquery += ` ORDER BY name ASC, accountId ASC;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'highestAccountId': {
-
-          const podshopId = Number(req.body.podshopId);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM podshop.accounts
-            WHERE podshopId = ${podshopId}
-            AND deleted <> 'Y'
-            ORDER BY accountId DESC
-            LIMIT 1;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'update': {
-
-          try {
-
-            const accountId = req.body.accountId;
-            const user = req.body.user;
-            const fixedCost = req.body.fixedCost;
-            const accountName = req.body.accountName;
-
-            const SQLquery = `
-            UPDATE podshop.accounts
-            SET 
-              user = '${user}',
-              lastUpdate = '${lastUpdate}',
-              name = '${accountName}',
-              fixedCost = '${fixedCost}'
-            WHERE accountId = ${accountId};`;
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'insert': {
-
-          try {
-
-            const podshopId = req.body.podshopId;
-            const user = req.body.user;
-            const accountName = req.body.accountName;
-            const fixedCost = req.body.fixedCost;
-
-            // Insert new row
-            const SQLquery = `
-                INSERT INTO accounts (
-                  deleted,
-                  podshopId,
-                  user,
-                  lastUpdate,
-                  name,
-                  fixedCost
-                ) 
-                VALUES (
-                  'N',
-                  ${podshopId},
-                  '${user}',
-                  '${lastUpdate}',
-                  '${accountName}',
-                  '${fixedCost}'
-                  );
-              `;
-
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-
-        }
-
-        case 'delete': {
-
-          try {
-
-            const user = req.body.user;
-            const accountId = req.body.accountId;
-
-            // Delete table
-            const SQLquery = `
-            UPDATE podshop.accounts
-              SET 
-                deleted = 'Y',
-                lastUpdate = '${lastUpdate}',
-                user = '${user}'
-              WHERE accountId = ${accountId};`;
-
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-      }
-    });
-
     // Requests for users tabel
     routePath = "";
     if (serverStatus === 1) routePath = "/podshop/api/users";
@@ -490,7 +326,7 @@ async function main() {
             const userId = req.body.userId;
             const user = req.body.user;
             const podshopId = req.body.podshopId;
-            const email = req.body.email;
+            const eMail = req.body.eMail;
             const firstName = req.body.firstName;
             const lastName = req.body.lastName;
             const phone = req.body.phone;
@@ -501,7 +337,7 @@ async function main() {
               user = '${user}',
               podshopId = '${podshopId}',
               lastUpdate = '${lastUpdate}',
-              email = '${email}',
+              eMail = '${eMail}',
               firstName = '${firstName}',
               lastName = '${lastName}',
               phone = '${phone}'
@@ -576,8 +412,7 @@ async function main() {
 
             const podshopId = req.body.podshopId;
             const user = req.body.user;
-
-            const email = req.body.email;
+            const eMail = req.body.eMail;
             const firstName = req.body.firstName;
             const lastName = req.body.lastName;
             const phone = req.body.phone;
@@ -587,29 +422,29 @@ async function main() {
             // Insert new row
             const SQLquery = `
             INSERT INTO users(
-            deleted,
-            podshopId,
-            user,
-            lastUpdate,
-            email,
-            firstName,
-            lastName,
-            phone,
-            securityLevel,
-            password
-          )
-          VALUES(
-            'N',
-            ${podshopId},
-            '${user}',
-            '${lastUpdate}',
-            '${email}',
-            '${firstName}',
-            '${lastName}',
-            '${phone}',
-            ${securityLevel},
-            '${password}'
-          ); `;
+              deleted,
+              podshopId,
+              user,
+              lastUpdate,
+              eMail,
+              firstName,
+              lastName,
+              phone,
+              securityLevel,
+              password
+            )
+            VALUES(
+              'N',
+              ${podshopId},
+              '${user}',
+              '${lastUpdate}',
+              '${eMail}',
+              '${firstName}',
+              '${lastName}',
+              '${phone}',
+              ${securityLevel},
+              '${password}'
+            );`;
 
             console.log('SQLquery :', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
@@ -691,194 +526,6 @@ async function main() {
       }
     });
 
-    // Requests for bank accounts
-    routePath = "";
-    if (serverStatus === 1) routePath = "/podshop/api/bankaccounts";
-    if (serverStatus === 2) routePath = "/bankaccounts";
-    app.post(routePath, async (req, res) => {
-
-      const action = req.body.action;
-      const lastUpdate = today.toISOString();
-
-      switch (action) {
-
-        case 'select': {
-          const podshopId = Number(req.body.podshopId);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM podshop.bankaccounts
-            WHERE podshopId = ${podshopId}
-              AND deleted <> 'Y'
-            ORDER BY bankAccountId;
-            `;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'highestBankAccountId': {
-
-          const podshopId = Number(req.body.podshopId);
-
-          try {
-
-            let SQLquery = `
-            SELECT * FROM podshop.bankaccounts
-            WHERE podshopId = ${podshopId}
-              AND deleted <> 'Y'
-            ORDER BY bankAccountId DESC
-            LIMIT 1;`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'update': {
-
-          try {
-
-            const user = req.body.user;
-            const bankAccount = req.body.bankAccount;
-            const name = req.body.name;
-            const openingBalance = req.body.openingBalance;
-            const openingBalanceDate = req.body.openingBalanceDate;
-            const closingBalance = req.body.closingBalance;
-            const closingBalanceDate = req.body.closingBalanceDate;
-            const bankAccountId = req.body.bankAccountId;
-
-            const SQLquery = `
-            UPDATE podshop.bankaccounts
-            SET
-              user = '${user}',
-              lastUpdate = '${lastUpdate}',
-              bankAccount = '${bankAccount}',
-              name = '${name}',
-              openingBalance = '${openingBalance}',
-              openingBalanceDate = '${openingBalanceDate}',
-              closingBalance = '${closingBalance}',
-              closingBalanceDate = '${closingBalanceDate}'
-            WHERE bankAccountId = ${bankAccountId};`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'insert': {
-
-          try {
-
-            const podshopId = req.body.podshopId;
-            const user = req.body.user;
-            const bankAccount = req.body.bankAccount;
-            const name = req.body.name;
-            const openingBalanceDate = req.body.openingBalanceDate;
-            const openingBalance = req.body.openingBalance;
-            const closingBalanceDate = req.body.closingBalanceDate;
-            const closingBalance = req.body.closingBalance;
-
-            // Insert new row
-            const SQLquery = `
-            INSERT INTO bankaccounts(
-              deleted,
-              podshopId,
-              user,
-              lastUpdate,
-              bankAccount,
-              name,
-              openingBalance,
-              openingBalanceDate,
-              closingBalance,
-              closingBalanceDate
-            ) VALUES(
-              'N',
-              ${podshopId},
-              '${user}',
-              '${lastUpdate}',
-              '${bankAccount}',
-              '${name}',
-              '${openingBalance}',
-              '${openingBalanceDate}',
-              '${closingBalance}',
-              '${closingBalanceDate}'
-            );`;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-
-        case 'delete': {
-
-          try {
-
-            const user = req.body.user;
-
-            const bankAccountId = req.body.bankAccountId;
-
-            // Delete table
-            const SQLquery =
-              `
-                UPDATE podshop.bankaccounts
-          SET
-          deleted = 'Y',
-            lastUpdate = '${lastUpdate}',
-            user = '${user}'
-                  WHERE bankAccountId = ${bankAccountId};
-          `;
-
-            console.log('SQLquery :', SQLquery);
-            const [rows] = await mySqlDB.query(SQLquery);
-
-            // Send a JSON response to the client containing the data
-            res.json(rows);
-            console.log('SQLquery: ', SQLquery);
-          } catch (err) {
-
-            console.log(`Database error in ${routePath}:`, err.message);
-            res.status(500).json({ error: err.message });
-          }
-          break;
-        }
-      }
-    });
-
     // Requests for podshops table
     routePath = "";
     if (serverStatus === 1) routePath = "/podshop/api/podshops";
@@ -951,7 +598,7 @@ async function main() {
             const postalCode = req.body.postalCode;
             const city = req.body.city;
             const phone = req.body.phone;
-            const email = req.body.email;
+            const eMail = req.body.eMail;
 
             const SQLquery = `        
             UPDATE podshop.podshops
@@ -964,7 +611,7 @@ async function main() {
               postalCode = '${postalCode}',
               city = '${city}',
               phone = '${phone}',
-              email = '${email}'
+              eMail = '${eMail}'
             WHERE podshopId = ${podshopId};`;
 
             console.log('SQLquery :', SQLquery);
@@ -992,7 +639,7 @@ async function main() {
             const postalCode = req.body.postalCode;
             const city = req.body.city;
             const phone = req.body.phone;
-            const email = req.body.email;
+            const eMail = req.body.eMail;
 
             // Insert new row
             const SQLquery = `
@@ -1006,7 +653,7 @@ async function main() {
               postalCode,
               city,
               phone,
-              email
+              eMail
             ) VALUES(
               'N',
               '${user}',
@@ -1017,7 +664,7 @@ async function main() {
               '${postalCode}',
               '${city}',
               '${phone}',
-              '${email}');
+              '${eMail}');
             `;
 
             console.log('SQLquery :', SQLquery);
@@ -1064,23 +711,6 @@ async function main() {
           }
           break;
         }
-      }
-    });
-
-    // bank account transaction csv file
-    routePath = "";
-    if (serverStatus === 1) routePath = "/podshop/api/importFile";
-    if (serverStatus === 2) routePath = "/importFile";
-    app.post(routePath, async (req, res) => {
-
-      try {
-
-        const fileName = req.body.fileName;
-        const data = await fs.readFile(fileName, "utf8");
-        res.json({ description: data });
-      } catch (err) {
-
-        res.status(500).json({ error: err.message });
       }
     });
 
@@ -1274,6 +904,386 @@ async function main() {
               user = '${user}',
               lastUpdate = '${lastUpdate}'
             WHERE articleId = ${articleId};`;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+    }
+  });
+
+  // Requests for orders table
+  routePath = "";
+  if (serverStatus === 1) routePath = "/podshop/api/orders";
+  if (serverStatus === 2) routePath = "/orders";
+  app.post(routePath, async (req, res) => {
+
+    const action = req.body.action;
+    const lastUpdate = today.toISOString();
+    switch (action) {
+
+      case 'select': {
+
+        try {
+
+          const podshopId = req.body.podshopId;
+
+          let SQLquery = `
+          SELECT * FROM podshop.orders
+          WHERE podshopId = ${podshopId}
+          AND deleted <> 'Y'
+          ORDER BY orderId DESC;
+          `;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+          console.log('SQLquery: ', SQLquery);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'highestOrderId': {
+
+        const podshopId = Number(req.body.podshopId);
+
+        try {
+
+          let SQLquery = `
+            SELECT * FROM podshop.orders
+            WHERE podshopId = ${podshopId}
+            AND deleted <> 'Y'
+            ORDER BY orderId DESC
+            LIMIT 1;`;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'update': {
+
+        try {
+          const orderId = req.body.orderId;
+          const user = req.body.user;
+          const firstName = req.body.firstName;
+          const lastName = req.body.lastName;
+          const address = req.body.address;
+          const address2 = req.body.address2;
+          const postCode = req.body.postCode;
+          const city = req.body.city;
+          const phone = req.body.phone;
+          const eMail = req.body.eMail;
+
+          // Update row
+          const SQLquery = `
+            UPDATE podshop.orders
+            SET
+              user = '${user}',
+              deleted = 'N',
+              lastUpdate = '${lastUpdate}',
+              firstName = '${firstName}',
+              lastName = '${lastName}',
+              address = '${address}',
+              address2 = '${address2}',
+              postCode = '${postCode}',
+              city = '${city}',
+              phone = '${phone}',
+              eMail = '${eMail}'
+            WHERE orderId = ${orderId};`;
+
+          console.log('SQLquery: ', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'insert': {
+
+        try {
+
+          const podshopId = req.body.podshopId;
+          const user = req.body.user;
+          const firstName = req.body.firstName;
+          const lastName = req.body.lastName;
+          const address = req.body.address;
+          const address2 = req.body.address2;
+          const postCode = req.body.postCode;
+          const city = req.body.city;
+          const phone = req.body.phone;
+          const eMail = req.body.eMail;
+
+          // Insert new row
+          const SQLquery = `
+            INSERT INTO orders(
+              deleted,
+              podshopId,
+              user,
+              lastUpdate,
+              firstName,
+              lastName,
+              address,
+              address2,
+              postCode,
+              city,
+              phone,
+              eMail
+            ) VALUES (
+              'N',
+              ${podshopId},
+              '${user}',
+              '${lastUpdate}',
+              '${firstName}',
+              '${lastName}',
+              '${address}',
+              '${address2}',
+              '${postCode}',
+              '${city}',
+              '${phone}',
+              '${eMail}');
+          `;
+
+          console.log('SQLquery:', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'delete': {
+
+        try {
+
+          const orderId = req.body.orderId;
+          const user = req.body.user;
+
+          // Delete table
+          const SQLquery = `
+            UPDATE podshop.orders
+            SET
+              deleted = 'Y',
+              user = '${user}',
+              lastUpdate = '${lastUpdate}'
+            WHERE orderId = ${orderId};`;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+    }
+  });
+
+  // Requests for orderlines table
+  routePath = "";
+  if (serverStatus === 1) routePath = "/podshop/api/orderlines";
+  if (serverStatus === 2) routePath = "/orderlines";
+  app.post(routePath, async (req, res) => {
+
+    const action = req.body.action;
+    const lastUpdate = today.toISOString();
+    switch (action) {
+
+      case 'select': {
+
+        try {
+
+          const podshopId = req.body.podshopId;
+
+          let SQLquery = `
+          SELECT * FROM podshop.orderlines
+          WHERE podshopId = ${podshopId}
+          AND deleted <> 'Y'
+          ORDER BY orderlineId DESC;
+          `;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+          console.log('SQLquery: ', SQLquery);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'highestOrderlineId': {
+
+        const podshopId = Number(req.body.podshopId);
+
+        try {
+
+          let SQLquery = `
+            SELECT * FROM podshop.orderlines
+            WHERE podshopId = ${podshopId}
+            AND deleted <> 'Y'
+            ORDER BY orderlineId DESC
+            LIMIT 1;`;
+
+          console.log('SQLquery :', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'update': {
+
+        try {
+          const orderlineId = req.body.orderlineId;
+          const user = req.body.user;
+          const orderId = req.body.orderId;
+          const articleId = req.body.articleId;
+          const quantity = req.body.quantity;
+          const price = req.body.price;
+          const postCode = req.body.postCode;
+          const city = req.body.city;
+          const phone = req.body.phone;
+          const eMail = req.body.eMail;
+
+          // Update row
+          const SQLquery = `
+            UPDATE podshop.orderlines
+            SET
+              user = '${user}',
+              deleted = 'N',
+              lastUpdate = '${lastUpdate}',
+              orderId = '${orderId}',
+              articleId = '${articleId}',
+              quantity = '${quantity}',
+              price = ${price},
+              postCode = '${postCode}',
+              city = '${city}',
+              phone = '${phone}',
+              eMail = '${eMail}'
+            WHERE orderlineId = ${orderlineId};`;
+
+          console.log('SQLquery: ', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'insert': {
+
+        try {
+
+          const podshopId = req.body.podshopId;
+          const user = req.body.user;
+          const orderId = req.body.orderId;
+          const articleId = req.body.articleId;
+          const quantity = req.body.quantity;
+          const price = req.body.price;
+
+          // Insert new row
+          const SQLquery = `
+            INSERT INTO orderlines(
+              deleted,
+              podshopId,
+              user,
+              lastUpdate,
+              orderId,
+              articleId,
+              quantity,
+              price
+            ) VALUES (
+              'N',
+              ${podshopId},
+              '${user}',
+              '${lastUpdate}',
+              '${orderId}',
+              '${articleId}',
+              '${quantity}',
+              ${price});
+          `;
+
+          console.log('SQLquery:', SQLquery);
+          const [rows] = await mySqlDB.query(SQLquery);
+
+          // Send a JSON response to the client containing the data
+          res.json(rows);
+        } catch (err) {
+
+          console.log(`Database error in ${routePath}:`, err.message);
+          res.status(500).json({ error: err.message });
+        }
+        break;
+      }
+
+      case 'delete': {
+
+        try {
+
+          const orderlineId = req.body.orderlineId;
+          const user = req.body.user;
+
+          // Delete table
+          const SQLquery = `
+            UPDATE podshop.orderlines
+            SET
+              deleted = 'Y',
+              user = '${user}',
+              lastUpdate = '${lastUpdate}'
+            WHERE orderlineId = ${orderlineId};`;
 
           console.log('SQLquery :', SQLquery);
           const [rows] = await mySqlDB.query(SQLquery);

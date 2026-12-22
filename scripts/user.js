@@ -90,7 +90,7 @@ async function events() {
   document.addEventListener('click', async (event) => {
     if (event.target.classList.contains('update')) {
 
-      // Because of check of unique email
+      // Because of check of unique eMail
       await objUsers.loadAllUsersTable();
 
       const userId = document.querySelector('.filterUserId').value;
@@ -152,7 +152,7 @@ async function events() {
     if (event.target.classList.contains('logOut')) {
 
       let url = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/'
+        ? 'http://ingegilje.no/podshop/'
         : 'http://localhost:8080/';
       url = `${url}login.html`;
       window.location.href = url;
@@ -167,7 +167,7 @@ function showFilter(podshopId, userId) {
   let html = startBoxFilter();
 
   // Show users
-  html += objUsers.showSelectedUsersNew('filterUserId', 'Bruker', userId, '', '', true);
+  html += objUsers.showSelectedUsers('filterUserId', 'Bruker', userId, '', '', true);
 
   // End filter
   html += endBoxFilter();
@@ -182,9 +182,9 @@ function showUser(userId) {
 
   let html = startGrid('Bruker');
 
-  // email
-  const email = objUsers.arrayUsers[rowNumberUser]?.email ?? '';
-  html += inputText('email', 'E-mail', email, 45, enableChanges);
+  // eMail
+  const eMail = objUsers.arrayUsers[rowNumberUser]?.eMail ?? '';
+  html += inputText('eMail', 'E-mail', eMail, 45, enableChanges);
   html += "<div></div>";
 
   // first Name
@@ -232,34 +232,34 @@ async function updateUserRow(userId) {
   // UserId
   if (userId === '') userId = -1;
   userId = Number(userId);
-  const validUserId = validateIntervalNew('userId', 'Ugyldig Bruker', userId, -1, objUsers.nineNine);
+  const validUserId = validateInterval('userId', 'Ugyldig Bruker', userId, -1, objUsers.nineNine);
 
-  // email
-  const email = document.querySelector('.email').value;
-  //let validEmail = validateEmail('email', email, objUser, 'Ugyldig mail');
-  let validEmail = validateEmail('email', email, 'Ugyldig mail');
+  // eMail
+  const eMail = document.querySelector('.eMail').value;
+  let validEmail = validateEmail('eMail', eMail, 'Ugyldig mail');
 
   if (validEmail) {
 
-    // Check for duplicate email
+    // Check for duplicate eMail
     const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === userId);
     if (rowNumberUser === -1) {
 
       // user does not exist
-      // check for unique email
-      validEmail = objUsers.checkUiqueEmail(email, 'E-mail finnes fra før.')
+      // check for unique eMail
+      validEmail = objUsers.checkUiqueEmail(eMail, 'E-mail finnes fra før.')
     } else {
 
       // user exist
-      // check for unique email
-      if (objUsers.arrayUsers[rowNumberUser].email.toLowerCase() !== email.toLowerCase()) {
-        // check if email exist
-        validEmail = objUsers.checkUiqueEmail(email, objUser, '', 'Ugyldig e-mail. Finnes fra før.');
+      // check for unique eMail
+      if (objUsers.arrayUsers[rowNumberUser].eMail.toLowerCase() !== eMail.toLowerCase()) {
+
+        // check if eMail exist
+        validEmail = objUsers.checkUiqueEmail(eMail, objUser, '', 'Ugyldig e-mail. Finnes fra før.');
       }
     }
   } else {
 
-    showMessage('Ugyldig email.');
+    showMessage('Ugyldig eMail.');
   }
 
   // validate firstName
@@ -276,7 +276,7 @@ async function updateUserRow(userId) {
 
   // security level
   const securityLevel = Number(document.querySelector('.securityLevel').value);
-  const validSecurityLevel = validateIntervalNew('securityLevel', 'Ugyldig Sikkerhestnivå', securityLevel, 1, 9);
+  const validSecurityLevel = validateInterval('securityLevel', 'Ugyldig Sikkerhestnivå', securityLevel, 1, 9);
 
   // validate password
   const password = document.querySelector('.password').value;
@@ -292,11 +292,11 @@ async function updateUserRow(userId) {
     if (rowNumberUser !== -1) {
 
       // update the users row
-      await objUsers.updateUsersTable(objUsers.podshopId, objUsers.user, email, userId, firstName, lastName, phone);
+      await objUsers.updateUsersTable(objUsers.podshopId, objUsers.user, eMail, userId, firstName, lastName, phone);
     } else {
 
       // Insert a accounts row
-      await objUsers.insertUsersTable(objUsers.podshopId, objUsers.user, email, firstName, lastName, phone, securityLevel, password);
+      await objUsers.insertUsersTable(objUsers.podshopId, objUsers.user, eMail, firstName, lastName, phone, securityLevel, password);
       await objUsers.getHighestUserId(objUsers.userId);
       userId = objUsers.arrayUsers.at(-1)?.userId ?? 0;
     }
@@ -350,7 +350,7 @@ function resetValues() {
   document.querySelector('.filterUserId').value = 0;
 
   // reset e-mail
-  document.querySelector('.email').value = '';
+  document.querySelector('.eMail').value = '';
 
   // reset first name
   document.querySelector('.firstName').value = '';
