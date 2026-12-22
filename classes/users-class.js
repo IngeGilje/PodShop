@@ -172,7 +172,7 @@ class Users extends Podshop {
   }
 
   // update user row in users table
-  async updateUsersTable(podshopId, user, email, userId, firstName, lastName, phone) {
+  async updateUsersTable(podshopId, user, eMail, userId, firstName, lastName, phone) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -190,7 +190,7 @@ class Users extends Podshop {
           action: 'update',
           user: user,
           podshopId: podshopId,
-          email: email,
+          eMail: eMail,
           userId: userId,
           firstName: firstName,
           lastName: lastName,
@@ -235,7 +235,7 @@ class Users extends Podshop {
   }
 
   // insert user row in users table
-  async insertUsersTable(podshopId, user, email, firstName, lastName, phone, securityLevel, password) {
+  async insertUsersTable(podshopId, user, eMail, firstName, lastName, phone, securityLevel, password) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -252,7 +252,7 @@ class Users extends Podshop {
           action: 'insert',
           podshopId: podshopId,
           user: user,
-          email: email,
+          eMail: eMail,
           firstName: firstName,
           lastName: lastName,
           phone: phone,
@@ -395,20 +395,20 @@ class Users extends Podshop {
     return html;
   }
 
-  // Check for unique email
-  checkUiqueEmail(email, message) {
+  // Check for unique eMail
+  checkUiqueEmail(eMail, message) {
 
-    // Check if email exist in users table
-    const rowNumberUser = this.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    // Check if eMail exist in users table
+    const rowNumberUser = this.arrayUsers.findIndex(user => user.eMail.toLowerCase() === eMail.toLowerCase());
     if (rowNumberUser !== -1) {
 
-      // not unique email
+      // not unique eMail
       showMessage(message);
 
       return false;
     } else {
 
-      // unique email
+      // unique eMail
       return true;
     }
   }

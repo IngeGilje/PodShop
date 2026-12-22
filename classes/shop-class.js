@@ -18,13 +18,18 @@ class Shop extends Podshop {
       <span 
         class="shop-count"
       >
-        <i
-          class="bi bi-bag"
-          aria-hidden="true"
+        <button
+          class="shoppingCart"
         >
-        </i>
+          <i
+            class="bi bi-bag"
+            aria-hidden="true"
+          >
+          </i>
+        </button>
           <output
             id="itemCount"
+            class="selectedArticles"
           >
             0
           </output>
@@ -70,7 +75,7 @@ class Shop extends Podshop {
           class="field"
         >
           <article
-            class="product"
+            class="product${articleId} product"
           >
 
             <div 

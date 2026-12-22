@@ -1,5 +1,5 @@
 // PodShop
-class Orders extends PodShop {
+class Orders extends Podshop {
 
   // Orders
   arrayOrders = [];
@@ -44,12 +44,12 @@ class Orders extends PodShop {
   }
 
   // Show orders
-  showSelectedArticles(className, label, orderId, selectNone, selectAll, enableChanges) {
+  showSelectedOrders(className, label, orderId, selectNone, selectAll, enableChanges) {
 
     let selectedValue = false;
 
     let html = `
-    <!-- start showSelectedArticles -->
+    <!-- start showSelectedOrders -->
     <div 
       class="field"
     >
@@ -72,7 +72,7 @@ class Orders extends PodShop {
           value=${order.orderId}
           ${(order.orderId === orderId) ? 'selected' : ''}
         >
-          ${order.header.trim()}
+          ${order.address.trim()}
         </option>`;
         if (order.orderId === orderId) selectedValue = true;
       });
@@ -84,7 +84,7 @@ class Orders extends PodShop {
         value=0 
          ${(selectedValue) ? '' : 'selected'} 
       >
-        Ingen Artikler
+        Ingen Ordre
       </option>`;
       if (!selectedValue) selectedValue = true;
     }
@@ -117,7 +117,7 @@ class Orders extends PodShop {
     html += `
       </select >
     </div>
-    <!-- end showSelectedArticles -->
+    <!-- end showSelectedOrders -->
     `;
 
     return html;
@@ -161,7 +161,7 @@ class Orders extends PodShop {
 
     try {
 
-            const response = await fetch(`${serverURL}/orders`, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -179,7 +179,7 @@ class Orders extends PodShop {
   }
 
   // Get the highest ID in the table
-  async getHighestorderId(podshopId) {
+  async getHighestOrderId(podshopId) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -187,7 +187,7 @@ class Orders extends PodShop {
 
     try {
 
-            const response = await fetch(`${serverURL}/orders`, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -205,16 +205,16 @@ class Orders extends PodShop {
   }
 
   // update order row in orders table
-  async updateOrdersTable(orderId, user, userId, header, description, price) {
+  async updateOrdersTable(orderId, user, firstName, lastName, address, address2, postCode, city, phone, eMail) {
 
- const serverURL = this.serverStatus === 1
-    ? "/podshop/api"
-    : "http://localhost:3001";
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
 
     try {
 
       // POST request
-            const response = await fetch(`${serverURL}/orders`, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -223,10 +223,14 @@ class Orders extends PodShop {
           action: 'update',
           orderId: orderId,
           user: user,
-          userId: userId,
-          price: price,
-          header: header,
-          description: description
+          firstName: firstName,
+          lastName: lastName,
+          address: address,
+          address2: address2,
+          postCode: postCode,
+          city: city,
+          phone: phone,
+          eMail: eMail
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");
@@ -237,15 +241,15 @@ class Orders extends PodShop {
   }
 
   // insert order row in orders table
-  async insertOrdersTable(podshopId, user, userId, header, description, image, price) {
-    
- const serverURL = this.serverStatus === 1
-    ? "/podshop/api"
-    : "http://localhost:3001";
+  async insertOrdersTable(podshopId, user, firstName, lastName, address, address2, postCode, city, phone, eMail) {
+
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
 
     try {
       // POST request
-            const response = await fetch(`${serverURL}/orders`, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -254,11 +258,15 @@ class Orders extends PodShop {
           action: 'insert',
           podshopId: podshopId,
           user: user,
-          price: price,
-          userId: userId,
-          header: header,
-          description: description,
-          image: image
+          firstName: firstName,
+          lastName: lastName,
+          address: address,
+          address2: address2,
+          postCode: postCode,
+          city: city,
+          eMail: eMail,
+          phone: phone
+
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");
@@ -271,13 +279,13 @@ class Orders extends PodShop {
   // delete order row
   async deleteOrdersTable(orderId, user) {
 
- const serverURL = this.serverStatus === 1
-    ? "/podshop/api"
-    : "http://localhost:3001";
+    const serverURL = this.serverStatus === 1
+      ? "/podshop/api"
+      : "http://localhost:3001";
 
     try {
       // POST request
-            const response = await fetch(`${serverURL}/orders`, {
+      const response = await fetch(`${serverURL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

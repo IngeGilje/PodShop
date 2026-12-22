@@ -1355,13 +1355,13 @@ function inputLineFilterText(className, label, value, maxlenght, enableChanges) 
 // Validation
 
 // Validate E-mail
-function validateEmail(className, emMail, message) {
+function validateEmail(className, eMail, message) {
 
   let isValid = false;
 
-  // Validate email
+  // Validate eMail
   const eMailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (eMailPattern.test(emMail)) isValid = true;
+  if (eMailPattern.test(eMail)) isValid = true;
 
   const inputElement = document.querySelector(`.${className}`);
   if (inputElement) {

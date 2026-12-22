@@ -80,7 +80,7 @@ class Podshops extends Podshop {
 
   // update podshops row in podshops table
   async updatePodshopsTable(user, podshopId, name, street, address2,
-    postalCode, city, phone, email) {
+    postalCode, city, phone, eMail) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -103,7 +103,7 @@ class Podshops extends Podshop {
           postalCode: postalCode,
           city: city,
           phone: phone,
-          email: email
+          eMail: eMail
         })
       });
       if (!response.ok) throw new Error("Network error (podshops)");
@@ -114,7 +114,7 @@ class Podshops extends Podshop {
   }
 
   // insert podshops row in users table
-  async insertPodshopsTable(user, name, street, address2, postalCode, city, phone, email) {
+  async insertPodshopsTable(user, name, street, address2, postalCode, city, phone, eMail) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -137,7 +137,7 @@ class Podshops extends Podshop {
           postalCode: postalCode,
           city: city,
           phone: phone,
-          email: email
+          eMail: eMail
         })
       });
       if (!response.ok) throw new Error("Network error (podshops)");

@@ -4,6 +4,8 @@
 const today = new Date();
 const objUsers = new Users('users');
 const objArticles = new Articles('articles');
+const objOrders = new Orders('orders');
+const objOrderlines = new Orderlines('orderlines');
 const objShop = new Shop('shop');
 
 const enableChanges = (objArticles.securityLevel > 5);
@@ -25,11 +27,11 @@ async function main() {
     if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
 
       // get userId
-      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === "guest@guest.guest");
+      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.eMail.toLowerCase() === "guest@guest.guest");
       if (rowNumberUser !== -1) {
 
         objArticles.podshopId = objUsers.arrayUsers[rowNumberUser].podshopId;
-        objArticles.user = objUsers.arrayUsers[rowNumberUser].email;
+        objArticles.user = objUsers.arrayUsers[rowNumberUser].eMail;
       }
     }
 
@@ -197,6 +199,11 @@ async function events() {
       // Sum
       let sum = quantity * price;
       document.querySelector(".orderTotal").textContent = String(sum).trim();
+
+      // number articles selected
+      let selectedArticles = Number(document.querySelector('.selectedArticles').textContent.trim());
+      selectedArticles++;
+      document.querySelector('.selectedArticles').textContent = String(selectedArticles);
     };
   });
 
@@ -233,20 +240,35 @@ async function events() {
         // Sum
         let sum = quantity * price;
         document.querySelector(".orderTotal").textContent = String(sum).trim();
+
+        // number articles selected
+        let selectedArticles = Number(document.querySelector('.selectedArticles').textContent.trim());
+        selectedArticles--;
+        if (selectedArticles < 0) selectedArticles = 0;
+        document.querySelector('.selectedArticles').textContent = String(selectedArticles);
       }
     };
   });
 
-  // shopping cart
+  // start order
   document.addEventListener('click', async (event) => {
-    if (event.target.classList.contains('shoppingcart')) {
+    if (event.target.classList.contains('shoppingCart')
+      || event.target.classList.contains('bi-bag')) {
 
-      // shopping cart
-      let url = (objArticles.serverStatus === 1)
-        ? 'http://ingegilje.no/podshop/'
-        : 'http://localhost:8080/';
-      url = `${url}order.html`;
-      window.location.href = url;
+      // number articles selected
+      const selectedArticles = Number(document.querySelector('.selectedArticles').textContent.trim());
+      if (selectedArticles > 0) {
+
+        // Create order
+        await createOrder();
+
+        // maintain order
+        let url = (objArticles.serverStatus === 1)
+          ? 'http://ingegilje.no/podshop/'
+          : 'http://localhost:8080/';
+        url = `${url}order.html`;
+        window.location.href = url;
+      }
     };
   });
 
@@ -291,7 +313,7 @@ function showArticles() {
     const numberOfAricles = objShop.getNumberOfArticles(article.articleId);
 
     const price = formatNumberToNorAmount(article.price);
-    html += objShop.showProduct(article.articleId, article.image01, article.header, article.description, price,numberOfAricles);
+    html += objShop.showProduct(article.articleId, article.image01, article.header, article.description, price, numberOfAricles);
 
   });
 
@@ -299,4 +321,28 @@ function showArticles() {
 
   html += objShop.showFooter();
   document.querySelector('.showArticles').innerHTML = html;
+}
+
+// Create order
+async function createOrder() {
+
+  // Insert a orders row
+  await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, "", "", "", "", "", "", "", "");
+  await objOrders.getHighestOrderId(objShop.podshopId);
+  const orderId = objOrders.arrayOrders.at(-1)?.orderId ?? 0;
+  await objOrders.loadOrdersTable(objOrders.podshopId);
+
+  // Insert article lines
+  objArticles.arrayArticles.forEach(async (article) => {
+
+    // quantity
+    const quantity = Number(document.querySelector(`.quantity${article.articleId}`).value);
+    if (quantity > 0) {
+
+      // Insert a orderlines row
+      let price = document.querySelector(`.price${article.articleId}`).textContent.trim();
+      price = formatNorAmountToNumber(price);
+      await objOrderlines.insertOrderlinesTable(objShop.podshopId, objShop.user, orderId, article.articleId, quantity, price);
+    }
+  });
 }

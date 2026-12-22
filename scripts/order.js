@@ -4,6 +4,7 @@
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
+const objOrderlines = new Orderlines('orderlines');
 const objOrders = new Orders('orders');
 
 const enableChanges = (objOrders.securityLevel > 5);
@@ -35,6 +36,7 @@ async function main() {
 
       await objUsers.loadUsersTable(objOrders.podshopId);
       await objOrders.loadOrdersTable(objOrders.podshopId);
+      await objOrderlines.loadOrderlinesTable(objOrders.podshopId);
 
       let orderId = 0;
       if (objOrders.arrayOrders.length > 0) orderId = objOrders.arrayOrders[0].orderId;
@@ -42,8 +44,11 @@ async function main() {
       // Show filter
       showFilter(orderId);
 
-      // Show orders
-      podshop(orderId);
+      // Show order
+      showOrder(orderId);
+
+      // Show orderlines
+      showOrderlines(orderId);
 
       // Events
       events();
@@ -62,7 +67,7 @@ async function events() {
     if (event.target.classList.contains('filterorderId')) {
 
       const orderId = Number(document.querySelector('.filterorderId').value);
-      podshop(orderId);
+      showOrder(orderId);
     };
   });
 
@@ -136,7 +141,7 @@ function showFilter(orderId) {
 
   // Show orders
   const className = "filterorderId";
-  html += objOrders.showSelectedArticles(className, '', orderId, 'Velg Artikkel', '', enableChanges);
+  html += objOrders.showSelectedOrders(className, '', orderId, 'Velg Ordre', '', enableChanges);
 
   // End filter
   html += endBoxFilter();
@@ -144,36 +149,44 @@ function showFilter(orderId) {
 }
 
 // Show orders
-function podshop(orderId) {
+function showOrder(orderId) {
 
   // row number orders array
   const rowNumberOrders = objOrders.arrayOrders.findIndex(orders => orders.orderId === orderId);
 
   let html = startGrid('Artikler');
 
-  // userId
-  const userId = objOrders.arrayOrders[rowNumberOrders]?.userId ?? 0;
-  html += objUsers.showSelectedUsers('userId', 'Bruker', userId, 'Velg Bruker', '', enableChanges);
-  html += "<div></div>";
+  // firstName
+  const firstName = objOrders.arrayOrders[rowNumberOrders]?.firstName ?? "";
+  html += inputText('firstName', "First Name", firstName, 45, true);
 
-  // image
-  const image = objOrders.arrayOrders[rowNumberOrders]?.image ?? 0;
-  html += inputText('image', "Bilde", image, 255, enableChanges);
-  html += "<div></div>";
+  // lastName
+  const lastName = objOrders.arrayOrders[rowNumberOrders]?.lastName ?? "";
+  html += inputText('lastName', "Last Name", lastName, 45, true);
 
-  // price
-  let price = objOrders.arrayOrders[rowNumberOrders]?.price ?? 0;
-  price = formatNumberToNorAmount(price);
-  html += inputText('price', 'Pris', price, 11, enableChanges)
-  html += "<div></div>";
+  // address
+  let address = objOrders.arrayOrders[rowNumberOrders]?.address ?? "";
+  html += inputText('address', 'Street', address, 45, true)
 
-  // header
-  const header = objOrders.arrayOrders[rowNumberOrders]?.header ?? '';
-  html += inputGridWideText('header', "Overskrift", header, 45, 1);
+  // address2
+  const address2 = objOrders.arrayOrders[rowNumberOrders]?.address2 ?? '';
+  html += inputText('address2', "Address", address2, 45, true);
 
-  // description
-  const description = objOrders.arrayOrders[rowNumberOrders]?.description ?? '';
-  html += inputGridWideText('description', "Innhold", description, 250, 10);
+  // postCode
+  const postCode = objOrders.arrayOrders[rowNumberOrders]?.postCode ?? '';
+  html += inputText('postCode', "Post Code", postCode, 45, true);
+
+  // city
+  const city = objOrders.arrayOrders[rowNumberOrders]?.city ?? '';
+  html += inputText('city', "City", city, 45, true);
+
+  // phone
+  const phone = objOrders.arrayOrders[rowNumberOrders]?.phone ?? '';
+  html += inputText('phone', "Phone", phone, 45, true);
+
+  // eMail
+  const eMail = objOrders.arrayOrders[rowNumberOrders]?.eMail ?? '';
+  html += inputText('eMail', "eMail", eMail, 45, true);
 
   html += endGrid();
 
@@ -185,7 +198,6 @@ function podshop(orderId) {
 
     html += inputButton("update secondary", "Oppdater", "submit");
     html += inputButton("insert secondary", "Ny", "button");
-    //html += inputButton("cancel secondary", "Angre", "reset");
     html += inputButton("delete danger", "Slett", "button");
 
     // End buttons
@@ -200,44 +212,57 @@ async function updateOrdersRow(orderId) {
 
   if (orderId === '') orderId = -1
   orderId = Number(orderId);
-  const validorderId = validateInterval('orderId', 'Ugyldig artikkel', orderId, 0, objOrders.nineNine);
+  const validOrderId = validateInterval('orderId', 'Ugyldig artikkel', orderId, 0, objOrders.nineNine);
 
-  // validate userId  
-  const userId = Number(document.querySelector('.userId').value);
-  const validUserId = validateInterval('userId', 'Ugyldig Bruker', userId, 1, objOrders.nineNine);
+  // validate firstName  
+  const firstName = document.querySelector('.firstName').value;
+  const validFirstName = validateText('firstName', 'Invalid First Name', firstName, 3, 45);
 
-  // validate price
-  const price = formatNorAmountToNumber(document.querySelector('.price').value);
-  const validPrice = validateInterval('userId', 'Ugyldig Bruker', userId, 0, objOrders.nineNine);
+  // validate lastName
+  const lastName = document.querySelector('.lastName').value;
+  const validLastName = validateText('lastName', 'Invalid Last Name', lastName, 3, 45);
 
-  // validate image
-  let image = document.querySelector('.image').value;
-  const validImage = validateText('image', 'Ugyldig Bilde', image, 0, 512);
+  // validate address
+  const address = document.querySelector('.address').value;
+  const validAddress = validateText('address', 'Invalid Street', address, 3, 45);
 
-  // description
-  let description = document.querySelector('.description').value.trim();
-  const validContent = validateText('description', 'Ugyldig innhold', description, 3, 512);
+  // validate address2
+  const address2 = document.querySelector('.address2').value.trim();
+  const validAddress2 = validateText('address2', 'Invalid Address', address2, 0, 45);
 
-  // validate header
-  const header = document.querySelector('.header').value.trim();
-  const validHeader = validateText('header', 'Ugyldig Overskrift', header, 3, 45);
+  // postCode
+  const postCode = document.querySelector('.postCode').value.trim();
+  const validPostCode = validateText('postCode', 'Invalid Post Code', postCode, 3, 512);
 
-  if (validHeader && validUserId && validContent && validImage && validPrice) {
+  // validate city
+  const city = document.querySelector('.city').value.trim();
+  const validCity = validateText('city', 'Invalid City', city, 3, 45);
+
+  // validate phone
+  const phone = document.querySelector('.phone').value.trim();
+  const validPhone = validateText('phone', 'Invalid phone', phone, 3, 45);
+
+  // validate eMail
+  const eMail = document.querySelector('.eMail').value.trim();
+  const valideMail = validateEmail('eMail', eMail, 'Invalid eMail');
+
+  if (validLastName && validFirstName && validLastName && validAddress && validAddress2
+    && validPostCode && validCity && valideMail && validPhone) {
 
     document.querySelector('.showMessage').style.display = "none";
 
     // Check if the orders row exist
-    const rowNumberOrders = objOrders.arrayOrders.findIndex(orders => orders.orderId === orderId);
+    const rowNumberOrders = objOrders.arrayOrders.findIndex(order => order.orderId === orderId);
     if (rowNumberOrders !== -1) {
 
       // update the orders row
-      await objOrders.updateOrdersTable(orderId, objOrders.user, userId, header, description, image, price);
+      await objOrders.updateOrdersTable(orderId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail);
     } else {
 
       // Insert a orders row
-      await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, userId, header, description, image, price);
-      await objOrders.getHighestorderId(objOrders.podshopId);
-      orderId = objOrders.arrayOrders.at(-1)?.orderId ?? 0;
+      await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail);
+      await objOrders.getHighestOrderId(objOrders.podshopId);
+      orderId = await objOrders.arrayOrders.at(-1)?.orderId ?? 0;
     }
 
     await objOrders.loadOrdersTable(objOrders.podshopId);
@@ -252,7 +277,7 @@ async function updateOrdersRow(orderId) {
     showFilter(orderId);
 
     // Show orders
-    podshop(orderId);
+    showOrder(orderId);
   }
 }
 
@@ -262,20 +287,29 @@ function resetValues() {
   // Filter
   document.querySelector('.filterorderId').value = '';
 
-  // userId
-  document.querySelector('.userId').value = '';
+  // firstName
+  document.querySelector('.firstName').value = '';
 
-  // image
-  document.querySelector('.image').value = '';
+  // lastName
+  document.querySelector('.lastName').value = '';
 
-  // price
-  document.querySelector('.price').value = '';
+  // address
+  document.querySelector('.address').value = '';
 
-  // header
-  document.querySelector('.header').value = '';
+  // address2
+  document.querySelector('.address2').value = '';
 
-  //  description
-  document.querySelector('.description').value = '';
+  //  postCode
+  document.querySelector('.postCode').value = '';
+
+  //  city
+  document.querySelector('.city').value = '';
+
+  //  phone
+  document.querySelector('.phone').value = '';
+
+  //  eMail
+  document.querySelector('.eMail').value = '';
 
   document.querySelector('.filterorderId').disabled = true;
 
@@ -308,15 +342,15 @@ async function deleteItemRow(orderId) {
   showFilter(orderId);
 
   // Show orders
-  podshop(orderId);
+  showOrder(orderId);
 }
 
 
 // check user and password
 async function checkLogin() {
 
-  // validate email
-  const email = document.querySelector('.email').value;
+  // validate eMail
+  const eMail = document.querySelector('.eMail').value;
 
   // validate password
   const password = document.querySelector('.password').value;
@@ -324,19 +358,19 @@ async function checkLogin() {
   // Check if array is empty
   if (objUsers.arrayUsers.length > 0) {
 
-    // get userId
-    const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.email.toLowerCase() === email.toLowerCase());
+    // get firstName
+    const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.eMail.toLowerCase() === eMail.toLowerCase());
     if (rowNumberUser !== -1) {
 
       // Check user and password 
-      if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].userId), password)) {
+      if (await objUsers.validateUser(Number(objUsers.arrayUsers[rowNumberUser].firstName), password)) {
 
         // The sessionStorage object stores data for only one session
         window.sessionStorage.setItem("podshopId", objUsers.arrayUsers[rowNumberUser].podshopId);
         //window.sessionStorage.setItem(objUsers.arrayUsers[rowNumberUser].podshopId);
         window.sessionStorage.setItem("user", objUsers.arrayUsers[rowNumberUser].user);
         window.sessionStorage.setItem("securityLevel", objUsers.arrayUsers[rowNumberUser].securityLevel);
-        window.sessionStorage.setItem("userId", objUsers.arrayUsers[rowNumberUser].userId);
+        window.sessionStorage.setItem("firstName", objUsers.arrayUsers[rowNumberUser].firstName);
 
         // Start to show articles
         const URL = (objUsers.serverStatus === 1)
@@ -361,4 +395,36 @@ async function checkLogin() {
     resetValues();
     return false;
   }
+}
+
+// Show orderlines
+function showOrderlines(orderId) {
+
+  // Start table
+  let html = startTable("Order Lines", "");
+  html += tableHeader('Article', 'Quantity', 'Price', 'Amount');
+
+  /*
+  objOrderlines.arrayOrderlines.forEach((orderline) => {
+
+    if (orderline.orderId === orderId) {
+      html += objOrderlines.insertTableRow('');
+
+      // article
+      const name = orderline.articleId;
+      className = `articleId${orderline.orderlineId}`;
+      html += showTableText(className, name);
+
+      // Show button for maintnance
+      className = `edit${orderline.orderlineId}`;
+      html += showTableButton(className, 'Rediger');
+
+      html += "</tr>";
+    }
+  });
+  */
+
+  // The end of the table
+  html += endTable();
+  document.querySelector(".showOrderlines").innerHTML = html;
 }
