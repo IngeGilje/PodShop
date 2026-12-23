@@ -4,6 +4,7 @@
 // Activate classes
 const today = new Date();
 const objUsers = new Users('users');
+const objArticles = new Articles('articles');
 const objOrderlines = new Orderlines('orderlines');
 const objOrders = new Orders('orders');
 
@@ -35,6 +36,7 @@ async function main() {
       document.querySelector('.menuVertical').innerHTML = html;
 
       await objUsers.loadUsersTable(objOrders.podshopId);
+      await objArticles.loadArticlesTable(objOrders.podshopId);
       await objOrders.loadOrdersTable(objOrders.podshopId);
       await objOrderlines.loadOrderlinesTable(objOrders.podshopId);
 
@@ -404,25 +406,48 @@ function showOrderlines(orderId) {
   let html = startTable("Order Lines", "");
   html += tableHeader('Article', 'Quantity', 'Price', 'Amount');
 
-  /*
+   let totalAmount = 0;
+
   objOrderlines.arrayOrderlines.forEach((orderline) => {
 
     if (orderline.orderId === orderId) {
+
       html += objOrderlines.insertTableRow('');
 
-      // article
-      const name = orderline.articleId;
-      className = `articleId${orderline.orderlineId}`;
-      html += showTableText(className, name);
+      // article name
+      const rowNumberArticles = objArticles.arrayArticles.findIndex(article => article.articleId === orderline.articleId);
+      const articleName = objArticles.arrayArticles[rowNumberArticles]?.description ?? '';
+      let className = `name${orderline.articleId}`;
+      html += showTableText(className, articleName);
+
+      // quantity
+      className = `quantity${orderline.articleId}`;
+      html += showTableText(className, orderline.quantity);
+
+      // price
+      const price = formatNumberToNorAmount(orderline.price);
+      className = `price${orderline.articleId}`;
+      html += showTableText(className, price);
+
+      // amount
+      const amount = formatNumberToNorAmount(orderline.quantity * orderline.price);
+      className = `quantity${orderline.articleId}`;
+      html += showTableText(className, amount);
+
+      // accumulate
+      totalAmount += formatNorAmountToNumber(amount);
 
       // Show button for maintnance
-      className = `edit${orderline.orderlineId}`;
-      html += showTableButton(className, 'Rediger');
+      //className = `edit${orderline.orderlineId}`;
+      //html += showTableButton(className, 'Rediger');
 
       html += "</tr>";
     }
-  });
-  */
+   });
+
+   totalAmount = formatNumberToNorAmount(totalAmount);
+    html += objOrderlines.insertTableRow('', 'Sum', '','', totalAmount);
+    html += "</tr>";
 
   // The end of the table
   html += endTable();

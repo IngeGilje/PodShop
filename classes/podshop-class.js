@@ -25,7 +25,7 @@ class Podshop {
 
   // serverStatus = 1; // Web server
   // serverStatus = 2; // development server
-  serverStatus = 1;
+  serverStatus = 2;
 
   inactivityTimeout = false;
 
@@ -219,69 +219,6 @@ class Podshop {
         fileNameDisplay.textContent = 'No file selected';
       }
     });
-  }
-
-  // get bank account name
-  getBankAccountName(bankAccountNumber) {
-
-    let bankAccountName = '';
-
-    // Bank account name from bank account table 
-    const rowNumberBankAccount = objBankAccounts.arrayBankAccounts.findIndex(bankAccount => bankAccount.bankAccount === bankAccountNumber);
-    /*
-    if (rowNumberBankAccount !== -1) {
-  
-      bankAccountName = objBankAccounts.arrayBankAccounts[rowNumberBankAccount].name;
-    }
-    */
-    bankAccountName = objBankAccounts.arrayBankAccounts[rowNumberBankAccount]?.name ?? '';
-    if (!bankAccountName) {
-
-      // Bank account name from supplier table
-      const rowNumberSupplier = objSuppliers.arraySuppliers.findIndex(supplier => supplier.bankAccount === bankAccountNumber);
-      if (rowNumberSupplier !== -1) {
-
-        bankAccountName = objSuppliers.arraySuppliers[rowNumberSupplier].name;
-      }
-    }
-
-    if (!bankAccountName) {
-
-      // Bank account name from user bank account
-      const rowNumberBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === bankAccountNumber);
-      if (rowNumberBankAccount !== -1) {
-
-        bankAccountName = objUserBankAccounts.arrayUserBankAccounts[rowNumberBankAccount].name;
-      }
-    }
-
-    bankAccountName = (bankAccountName) ? bankAccountName : bankAccountNumber;
-    //return (bankAccountName) ? bankAccountName : "-";
-    return (bankAccountName);
-  }
-
-  // get appartment Id from From Bank Account
-  getAppartmentId(fromBankAccount) {
-
-    let appartmentId = 0;
-
-    // Validate Bank Account
-    const bankAccountPattern = /^\d{11}$/;
-    if ((bankAccountPattern.test(fromBankAccount))) {
-
-      const rowNumberBankAccount = objUserBankAccounts.arrayUserBankAccounts.findIndex(userBankAccount => userBankAccount.bankAccount === fromBankAccount);
-      if (rowNumberBankAccount !== -1) {
-
-        const userId = Number(objUserBankAccounts.arrayUserBankAccounts[rowNumberBankAccount].userId);
-
-        if (userId >= 0) {
-
-          const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.userId === userId);
-          if (rowNumberUser !== -1) appartmentId = Number(objUsers.arrayUsers[rowNumberUser].appartmentId);
-        }
-      }
-    }
-    return appartmentId;
   }
 
   // Show icon

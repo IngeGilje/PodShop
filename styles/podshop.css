@@ -347,8 +347,10 @@ th {
 }
 
 .transaction-table {
-  min-width: 960px;
+  width: 100%;
+  min-width: 0;
   font-size: 14px;
+  table-layout: auto;
 }
 
 .transaction-table th,
