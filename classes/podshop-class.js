@@ -42,13 +42,17 @@ class Podshop {
   arrayMenuArticles = [
     {
 
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/article.html'
+        : 'article.html'}`,
       className: "article",
       text: "Rediger Artikkel",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/article.html' : 'article.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/article.html'
+        : 'article.html'}`,
       className: "article",
       text: "Menyvalg",
       securityLevel: 1
@@ -58,19 +62,25 @@ class Podshop {
   // menu array for podShop
   arrayMenuPodShop = [
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/shop.html' : 'shop.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/shop.html'
+        : 'shop.html'}`,
       className: "shop",
       text: "Podshop",
       securityLevel: 1
     },
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/podshop.html'
+        : 'podshop.html'}`,
       className: "podshop",
       text: "Rediger podShop",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/podshop.html' : 'podshop.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/podshop.html'
+        : 'podshop.html'}`,
       className: "podshop",
       text: "Menyvalg",
       securityLevel: 1
@@ -80,13 +90,17 @@ class Podshop {
   // menu array for user
   arrayMenuUser = [
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/user.html'
+        : 'user.html'}`,
       className: "user",
       text: "Rediger Bruker",
       securityLevel: 6
     },
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/user.html' : 'user.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/user.html'
+        : 'user.html'}`,
       className: "user",
       text: "Menyvalg",
       securityLevel: 6
@@ -96,13 +110,17 @@ class Podshop {
   // menu array for Log out
   arrayLogIn = [
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/login.html'
+        : 'login.html'}`,
       className: "login",
       text: "Logg ut",
       securityLevel: 1
     },
     {
-      applicationName: `${(this.serverStatus === 1) ? 'podshop/login.html' : 'login.html'}`,
+      applicationName: `${(this.serverStatus === 1)
+        ? 'podshop/login.html'
+        : 'login.html'}`,
       className: "login",
       text: "Menyvalg",
       securityLevel: 1
@@ -491,14 +509,9 @@ class Podshop {
       >
     `;
 
-    //html += this.showVerticalMenu('emptycalendar', this.arrayMenuEmptyCalendar, "Tømmekalender", securityLevel);
     html += this.showVerticalMenu('podShop', this.arrayMenuPodShop, "podShop", securityLevel);
     html += this.showVerticalMenu('articles', this.arrayMenuArticles, "Artikler", securityLevel);
     html += this.showVerticalMenu('user', this.arrayMenuUser, "Bruker", securityLevel);
-    //html += this.showVerticalMenu('transaction', this.arrayMenuAccounting, "Transaksjoner", securityLevel);
-    //html += this.showVerticalMenu('due', this.arrayMenuDue, "Forfall", securityLevel);
-    //html += this.showVerticalMenu('project', this.arrayMenuProject, "Prosjekt", securityLevel);
-    //html += this.showVerticalMenu('project', this.arrayMenuBudget, "Budsjett", securityLevel);
     html += this.showVerticalMenu('logIn', this.arrayLogIn, "Logg Ut", securityLevel);
 
     html += `
@@ -514,7 +527,7 @@ class Podshop {
   showVerticalMenu(className, arrayMenu, label, securityLevel) {
 
     const URL = (this.serverStatus === 1)
-      ? 'http://ingegilje.no/podshop/'
+      ? 'http://ingegilje.no/'
       : 'http://localhost:8080/';
 
     let html = `
