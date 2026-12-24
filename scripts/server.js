@@ -996,6 +996,7 @@ async function main() {
           const city = req.body.city;
           const phone = req.body.phone;
           const eMail = req.body.eMail;
+          const status = req.body.status;
 
           // Update row
           const SQLquery = `
@@ -1011,7 +1012,8 @@ async function main() {
               postCode = '${postCode}',
               city = '${city}',
               phone = '${phone}',
-              eMail = '${eMail}'
+              eMail = '${eMail}',
+              status = '${status}'
             WHERE orderId = ${orderId};`;
 
           console.log('SQLquery: ', SQLquery);
@@ -1041,6 +1043,7 @@ async function main() {
           const city = req.body.city;
           const phone = req.body.phone;
           const eMail = req.body.eMail;
+          const status = req.body.status;
 
           // Insert new row
           const SQLquery = `
@@ -1056,7 +1059,8 @@ async function main() {
               postCode,
               city,
               phone,
-              eMail
+              eMail,
+              status
             ) VALUES (
               'N',
               ${podshopId},
@@ -1069,7 +1073,9 @@ async function main() {
               '${postCode}',
               '${city}',
               '${phone}',
-              '${eMail}');
+              '${eMail}',
+              '${status}'
+            );
           `;
 
           console.log('SQLquery:', SQLquery);

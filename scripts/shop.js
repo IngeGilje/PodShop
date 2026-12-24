@@ -8,7 +8,7 @@ const objOrders = new Orders('orders');
 const objOrderlines = new Orderlines('orderlines');
 const objShop = new Shop('shop');
 
-const enableChanges = (objArticles.securityLevel > 5);
+const enableChanges = (objShop.securityLevel > 5);
 const applicationName = "article";
 
 // Exit application if no activity for 1 hour
@@ -21,17 +21,18 @@ async function main() {
   // Check if server is running
   if (await objUsers.checkServer()) {
 
-    await objUsers.loadUsersTable(objArticles.podshopId);
+    await objUsers.loadUsersTable(objShop.podshopId);
 
     // Check for valid user
-    if ((objArticles.podshopId === 0) || (objArticles.user === null)) {
+    if ((objShop.podshopId === 0) || (objShop.user === null)) {
 
       // get userId
       const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.eMail.toLowerCase() === "guest@guest.guest");
       if (rowNumberUser !== -1) {
 
-        objArticles.podshopId = objUsers.arrayUsers[rowNumberUser].podshopId;
-        objArticles.user = objUsers.arrayUsers[rowNumberUser].eMail;
+        objShop.podshopId = objUsers.arrayUsers[rowNumberUser].podshopId;
+        objShop.user = objUsers.arrayUsers[rowNumberUser].eMail;
+        objShop.securityLevel = objUsers.arrayUsers[rowNumberUser].securityLevel;
       }
     }
 
@@ -47,7 +48,7 @@ async function main() {
     } else {
     */
 
-    await objArticles.loadArticlesTable(objArticles.podshopId);
+    await objArticles.loadArticlesTable(objShop.podshopId);
 
     let articleId = 0;
     if (objArticles.arrayArticles.length > 0) articleId = objArticles.arrayArticles[0].articleId;
@@ -330,10 +331,10 @@ function showArticles() {
 async function createOrder() {
 
   // Insert a orders row
-  await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, "", "", "", "", "", "", "", "");
+  await objOrders.insertOrdersTable(objShop.podshopId, objShop.user, "", "", "", "", "", "", "", "",'N');
   await objOrders.getHighestOrderId(objShop.podshopId);
   const orderId = objOrders.arrayOrders.at(-1)?.orderId ?? 0;
-  await objOrders.loadOrdersTable(objOrders.podshopId);
+  await objOrders.loadOrdersTable(objShop.podshopId);
 
   // Insert article lines
   objArticles.arrayArticles.forEach(async (article) => {

@@ -84,7 +84,7 @@ class Orderlines extends Podshop {
         value=0 
          ${(selectedValue) ? '' : 'selected'} 
       >
-        Ingen Ordre
+        No Orders
       </option>`;
       if (!selectedValue) selectedValue = true;
     }

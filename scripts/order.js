@@ -22,39 +22,43 @@ async function main() {
   if (await objUsers.checkServer()) {
 
     // Validate LogIn
+    await objUsers.loadUsersTable(objOrders.podshopId);
     if ((objOrders.podshopId === 0) || (objOrders.user === null)) {
 
-      // LogIn is not valid
-      const URL = (objUsers.serverStatus === 1)
-        ? 'http://ingegilje.no/login.html'
-        : 'http://localhost:8080/login.html';
-      window.location.href = URL;
-    } else {
+      // get userId
+      const rowNumberUser = objUsers.arrayUsers.findIndex(user => user.eMail.toLowerCase() === "guest@guest.guest");
+      if (rowNumberUser !== -1) {
 
-      // Show vertical menu
+        objOrders.podshopId = objUsers.arrayUsers[rowNumberUser].podshopId;
+        objOrders.user = objUsers.arrayUsers[rowNumberUser].eMail;
+        objOrders.securityLevel = objUsers.arrayUsers[rowNumberUser].securityLevel;
+      }
+    }
+
+    // Show vertical menu
+    if (objOrders.securityLevel > 5) {
       const html = objOrders.showMenu(objOrders.securityLevel);
       document.querySelector('.menuVertical').innerHTML = html;
-
-      await objUsers.loadUsersTable(objOrders.podshopId);
-      await objArticles.loadArticlesTable(objOrders.podshopId);
-      await objOrders.loadOrdersTable(objOrders.podshopId);
-      await objOrderlines.loadOrderlinesTable(objOrders.podshopId);
-
-      let orderId = 0;
-      if (objOrders.arrayOrders.length > 0) orderId = objOrders.arrayOrders[0].orderId;
-
-      // Show filter
-      showFilter(orderId);
-
-      // Show order
-      showOrder(orderId);
-
-      // Show orderlines
-      showOrderlines(orderId);
-
-      // Events
-      events();
     }
+
+    await objArticles.loadArticlesTable(objOrders.podshopId);
+    await objOrders.loadOrdersTable(objOrders.podshopId);
+    await objOrderlines.loadOrderlinesTable(objOrders.podshopId);
+
+    let orderId = 0;
+    if (objOrders.arrayOrders.length > 0) orderId = objOrders.arrayOrders[0].orderId;
+
+    // Show filter
+    showFilter(orderId);
+
+    // Show order
+    showOrder(orderId);
+
+    // Show orderlines
+    showOrderlines(orderId);
+
+    // Events
+    events();
   } else {
 
     showMessage('Server er ikke startet.');
@@ -97,7 +101,6 @@ async function events() {
 
       let orderId = Number(document.querySelector('.filterorderId').value);
       await deleteItemRow(orderId);
-      //document.querySelector('.showDialog').style.display = "none";
       const dialog = document.querySelector('.dialog');
       dialog.close();
     };
@@ -193,18 +196,16 @@ function showOrder(orderId) {
   html += endGrid();
 
   // Buttons
-  if (enableChanges) {
 
-    // Start buttons
-    html += startButtons();
+  // Start buttons
+  html += startButtons();
 
-    html += inputButton("update secondary", "Oppdater", "submit");
-    html += inputButton("insert secondary", "Ny", "button");
-    html += inputButton("delete danger", "Slett", "button");
+  html += inputButton("update secondary", "Update", "submit");
+  html += inputButton("insert secondary", "New", "button");
+  html += inputButton("delete danger", "Delete", "button");
 
-    // End buttons
-    html += endButtons();
-  }
+  // End buttons
+  html += endButtons();
 
   document.querySelector('.showOrder').innerHTML = html;
 }
@@ -258,15 +259,14 @@ async function updateOrdersRow(orderId) {
     if (rowNumberOrders !== -1) {
 
       // update the orders row
-      await objOrders.updateOrdersTable(orderId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail);
+      await objOrders.updateOrdersTable(orderId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail, 'V');
     } else {
 
       // Insert a orders row
-      await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail);
+      await objOrders.insertOrdersTable(objOrders.podshopId, objOrders.user, firstName, lastName, address, address2, postCode, city, phone, eMail, 'V');
       await objOrders.getHighestOrderId(objOrders.podshopId);
       orderId = await objOrders.arrayOrders.at(-1)?.orderId ?? 0;
     }
-
     await objOrders.loadOrdersTable(objOrders.podshopId);
 
     removeMessage();
@@ -406,7 +406,7 @@ function showOrderlines(orderId) {
   let html = startTable("Order Lines", "");
   html += tableHeader('Article', 'Quantity', 'Price', 'Amount');
 
-   let totalAmount = 0;
+  let totalAmount = 0;
 
   objOrderlines.arrayOrderlines.forEach((orderline) => {
 
@@ -443,11 +443,11 @@ function showOrderlines(orderId) {
 
       html += "</tr>";
     }
-   });
+  });
 
-   totalAmount = formatNumberToNorAmount(totalAmount);
-    html += objOrderlines.insertTableRow('', 'Sum', '','', totalAmount);
-    html += "</tr>";
+  totalAmount = formatNumberToNorAmount(totalAmount);
+  html += objOrderlines.insertTableRow('', 'Sum', '', '', totalAmount);
+  html += "</tr>";
 
   // The end of the table
   html += endTable();

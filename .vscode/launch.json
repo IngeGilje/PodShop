@@ -4,9 +4,17 @@
     {
       "type": "chrome",
       "request": "launch",
-      "name": "Show PodShop",
+      "name": "Maintain PodShop",
       "url": "http://localhost:8080/podshop.html",
       //"url": "http://ingegilje.no/podshop/login.html",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Show PodShop",
+      "url": "http://localhost:8080/shop.html",
+      //"url": "http://ingegilje.no/podshop/shop.html",
       "webRoot": "${workspaceFolder}"
     }
   ]

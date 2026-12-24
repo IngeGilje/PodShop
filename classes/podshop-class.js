@@ -1582,7 +1582,7 @@ function showMessage(message) {
      `;
 
   // Show message
-  html += inputText('message', 'Feilmelding', message, 45, false);
+  html += inputText('message', 'Error', message, 45, false);
 
   // End message
   html += `

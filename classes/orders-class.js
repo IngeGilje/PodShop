@@ -67,15 +67,19 @@ class Orders extends Podshop {
     if (this.arrayOrders.length > 0) {
       this.arrayOrders.forEach((order) => {
 
-        html += `
-        <option 
-          value=${order.orderId}
-          ${(order.orderId === orderId) ? 'selected' : ''}
-        >
-          ${order.address.trim()}
-        </option>`;
-        if (order.orderId === orderId) selectedValue = true;
+        if (order.status !== 'N') {
+          html += `
+          <option 
+            value=${order.orderId}
+            ${(order.orderId === orderId) ? 'selected' : ''}
+          >
+            ${order.lastName.trim()}
+          </option>
+        `;
+          if (order.orderId === orderId) selectedValue = true;
+        }
       });
+
     } else {
 
       // No orders
@@ -84,7 +88,7 @@ class Orders extends Podshop {
         value=0 
          ${(selectedValue) ? '' : 'selected'} 
       >
-        Ingen Ordre
+        No Orders
       </option>`;
       if (!selectedValue) selectedValue = true;
     }
@@ -205,7 +209,7 @@ class Orders extends Podshop {
   }
 
   // update order row in orders table
-  async updateOrdersTable(orderId, user, firstName, lastName, address, address2, postCode, city, phone, eMail) {
+  async updateOrdersTable(orderId, user, firstName, lastName, address, address2, postCode, city, phone, eMail, status) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -230,7 +234,8 @@ class Orders extends Podshop {
           postCode: postCode,
           city: city,
           phone: phone,
-          eMail: eMail
+          eMail: eMail,
+          status: status
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");
@@ -241,7 +246,7 @@ class Orders extends Podshop {
   }
 
   // insert order row in orders table
-  async insertOrdersTable(podshopId, user, firstName, lastName, address, address2, postCode, city, phone, eMail) {
+  async insertOrdersTable(podshopId, user, firstName, lastName, address, address2, postCode, city, phone, eMail, status) {
 
     const serverURL = this.serverStatus === 1
       ? "/podshop/api"
@@ -265,8 +270,8 @@ class Orders extends Podshop {
           postCode: postCode,
           city: city,
           eMail: eMail,
-          phone: phone
-
+          phone: phone,
+          status: status
         })
       });
       if (!response.ok) throw new Error("Network error (orders)");
