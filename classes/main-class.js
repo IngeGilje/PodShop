@@ -25,7 +25,7 @@ class Podshop {
 
   // serverStatus = 1; // Web server
   // serverStatus = 2; // development server
-  serverStatus = 1;
+  serverStatus = 2;
 
   inactivityTimeout = false;
 

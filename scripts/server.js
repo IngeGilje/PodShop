@@ -3,7 +3,7 @@
 
 // serverStatus = 1;  // web server
 // serverStatus = 2;  // development PC
-const serverStatus = 1;
+const serverStatus = 2;
 
 import express from "express";
 import session from "express-session";

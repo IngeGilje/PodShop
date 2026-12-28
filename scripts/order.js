@@ -201,8 +201,12 @@ function showOrder(orderId) {
   html += startButtons();
 
   html += inputButton("update secondary", "Update", "submit");
-  html += inputButton("insert secondary", "New", "button");
-  html += inputButton("delete danger", "Delete", "button");
+
+  if (objOrders.securityLevel > 5) {
+
+    html += inputButton("insert secondary", "New", "button");
+    html += inputButton("delete danger", "Delete", "button");
+  }
 
   // End buttons
   html += endButtons();
