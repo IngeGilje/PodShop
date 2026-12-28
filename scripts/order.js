@@ -141,16 +141,19 @@ async function events() {
 // Show filter
 function showFilter(orderId) {
 
-  // Start filter
-  let html = startBoxFilter("Artikler");
+  if (objOrders.securityLevel > 5) {
+    
+    // Start filter
+    let html = startBoxFilter("Artikler");
 
-  // Show orders
-  const className = "filterorderId";
-  html += objOrders.showSelectedOrders(className, '', orderId, 'Velg Ordre', '', enableChanges);
+    // Show orders
+    const className = "filterorderId";
+    html += objOrders.showSelectedOrders(className, '', orderId, 'Velg Ordre', '', enableChanges);
 
-  // End filter
-  html += endBoxFilter();
-  document.querySelector(".showFilter").innerHTML = html;
+    // End filter
+    html += endBoxFilter();
+    document.querySelector(".showFilter").innerHTML = html;
+  }
 }
 
 // Show orders
