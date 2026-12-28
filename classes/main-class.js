@@ -1,6 +1,6 @@
 // PodShop
 // class for all applications for the PodShop system
-class Podshop {
+class Main {
 
   constructor(applicationName) {
 
@@ -25,7 +25,7 @@ class Podshop {
 
   // serverStatus = 1; // Web server
   // serverStatus = 2; // development server
-  serverStatus = 1; // Web server
+  serverStatus = 2; // Web server
 
   inactivityTimeout = false;--
 

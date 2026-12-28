@@ -3,7 +3,7 @@
 
 // serverStatus = 1;  // web server
 // serverStatus = 2;  // development PC
-const serverStatus = 1;
+const serverStatus = 2;
 
 import express from "express";
 import session from "express-session";
@@ -259,7 +259,6 @@ async function main() {
             let SQLquery = `
             SELECT * FROM podshop.users
             WHERE deleted <> 'Y'`;
-            SQLquery += ` ORDER BY firstName`;
 
             console.log('SQLquery: ', SQLquery);
             const [rows] = await mySqlDB.query(SQLquery);
