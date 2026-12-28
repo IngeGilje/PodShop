@@ -1,5 +1,5 @@
 // class for user
-class Users extends Podshop {
+class Users extends Main {
 
   // users information
   arrayUsers = Array;

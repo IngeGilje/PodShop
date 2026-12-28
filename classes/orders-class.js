@@ -1,5 +1,5 @@
 // PodShop
-class Orders extends Podshop {
+class Orders extends Main {
 
   // Orders
   arrayOrders = [];

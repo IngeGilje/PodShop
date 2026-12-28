@@ -1,4 +1,4 @@
-class Shop extends Podshop {
+class Shop extends Main {
 
   showHeader() {
 
